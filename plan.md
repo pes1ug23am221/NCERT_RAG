@@ -1,86 +1,85 @@
 # Hybrid Agentic RAG (Gemini API) — Engineering Plan
 
-## 1. Goal & Scope
+## 1. Goal & Architecture Style
 
-Extend the existing **NCERT Hybrid RAG** into a **Gemini-powered Hybrid Agentic RAG** with a clean boundary between the **retrieval engine** and the **agent layer**:
-- **Retrieval Engine (existing packages):** Keep `pdf_processing/`, `chunking/`, `embeddings/`, `faiss_store/`, `bm25_search/` intact as the core search layer, adding only **metadata filtering** (`filters` param in `hybrid_search()`) and a **raw page store** (`pages/{book_id}.jsonl`). No FAISS/BM25 index rebuild required.
-- **Agent & Generation Layer (new `agent/` package + Gemini API):** Uses **Gemini API** (native structured outputs & function calling) for intent routing, query decomposition, gap checking, and grade-tailored cited answers.
+Extend the existing **NCERT Hybrid RAG** into a **Gemini-powered Hybrid Pipeline** with a single, clear execution model:
+- **Deterministic Pipeline with Constrained LLM Steps** (not an open-ended tool-calling loop). Gemini is used for **structured JSON routing**, **optional single-retry gap refinement**, and **grounded answer generation**—while Python code deterministically handles filtering, retrieval, reranking, and page expansion.
+- **Retrieval Core:** Keep `faiss_store/`, `bm25_search/`, `embeddings/` intact, adding metadata filtering (`filters`) to `hybrid_search()`, a warm-loaded cross-encoder reranker, and a raw page store.
+- **LLM Client Abstraction:** Wrap Gemini (`google-genai` SDK) behind a thin interface (`generate`, `generate_structured`, `stream`) so we can A/B test against local LM Studio and fall back to local RAG if the API is unreachable.
 
 ---
 
-## 2. Architecture
+## 2. Verified Current State & Dependencies
+
+- **Corpus:** 76 NCERT PDFs (Classes 6–12), 30,924 chunks (`200` tokens, `50` overlap).
+- **Chunk Metadata (Verified in `chunking/chunking.py`):** Chunks currently store `doc_id`, `chunk_id`, `source_filename`, `chunk_text`, `position`, and book-level fields (`class`, `class_label`, `subject`, `title`, `stream`, `total_pages`). **Chunks do NOT currently store `page_no`.**
+  - `position ± 1` parent-window expansion works **without** rebuilding `index.faiss`.
+  - `[Book, p. N]` citations require backfilling `pdf_idx` / `printed_label` onto `chunk_store.json` (by aligning against the page store) without re-embedding, *unless* we switch PDF extractors and re-index.
+- **Query Embeddings:** `index.faiss` uses local `text-embedding-nomic-embed-text-v1.5` (768d) via LM Studio. **All query embeddings (and any offline chapter-title similarity) must continue using this exact model** unless `index.faiss` is rebuilt.
+
+---
+
+## 3. Architecture
 
 ```mermaid
 flowchart TD
-    IN["User Query + Student Profile (App State: grade, subject, stream)"] --> ROUTER
+    IN["User Query + Session History + Student Profile (grade, subject, stream)"] --> ROUTER
 
-    subgraph AGENT["Agent Layer (Gemini API - Separate agent/ Package)"]
-        ROUTER["1. Gemini Router (Structured JSON: needs_retrieval, sub_queries, grade_scope, subjects)"]
-        ROUTER --> |"No Retrieval (Chat / Catalog)"| DIRECT["Direct Answer (from Gemini / book_catalog.json)"]
-        ROUTER --> |"Needs Retrieval"| EXEC["2. Run Sub-Queries + Deterministic Profile Filters"]
-    end
+    ROUTER["1. Gemini Router (Structured JSON: needs_retrieval, standalone_queries, grade_scope, subjects)"]
+    ROUTER --> |"needs_retrieval = false"| DIRECT["Direct Grounded Reply / Refusal"]
+    ROUTER --> |"needs_retrieval = true"| EXEC["2. Filtered Hybrid Retrieval (FAISS + BM25 + RRF)"]
 
-    EXEC --> RAG["Existing Hybrid RAG (Filtered FAISS + BM25 + RRF)"]
-    RAG --> RERANK["3. Cross-Encoder Reranker (Top 30 -> Top 5) + Parent-Window / Raw Page Expansion"]
-    RERANK --> PAGES["Raw Page Store (pages/{book_id}.jsonl)"]
-    PAGES --> RERANK
+    EXEC --> RERANK["3. Cross-Encoder Reranker (Top 30 -> Top 5) + Expand Window / Raw Page"]
+    PAGES["Raw Page Store (data/pages/{book_id}.jsonl)"] -. "Lookup by pdf_idx / chunk position" .-> RERANK
 
-    RERANK --> SUFF{"4. Sufficiency Check (Reranker Score + Sub-Query Coverage + Gemini Gap Check)"}
-    SUFF --> |"Insufficient & Retries < 2"| RETRY["Rewrite Query / Widen Grade Scope (class <= profile.grade)"]
+    RERANK --> SUFF{"4. Sufficiency Check (Reranker Score + Sub-Query Coverage)"}
+    SUFF --> |"Below threshold & retries == 0"| RETRY["Gemini Query Rewrite / Broaden grade_scope (max 1 retry)"]
     RETRY --> EXEC
 
-    SUFF --> |"Sufficient or Max Retries"| GEN["5. Gemini Final Answer (Grade-Tailored + [Book, p. N] Citations)"]
+    SUFF --> |"Sufficient or retry used"| GEN["5. Gemini Streamed Answer (Grounded + [Book, p. N] Citations)"]
 ```
 
 ---
 
-## 3. Core Engineering Decisions
+## 4. Core Engineering Decisions
 
-### 3.1 Student Profile is App State (Not an LLM Tool)
-- Store `grade`, `subject`, and `stream` in a persistent local config (e.g., `~/.ncert_rag/profile.json`) with per-session CLI overrides.
-- Inject the profile deterministically into:
-  1. Retrieval filters (`class`, `subject`, `stream`).
-  2. The Gemini generation prompt (*"Explain at Class {grade} level"*).
-- Do **not** waste tool calls asking the LLM to read/update its own config.
+### 4.1 Student Profile is App State (Soft Default, Router Overrides)
+- Persist `grade`, `subject`, and `stream` in `~/.ncert_rag/profile.json` with per-session CLI overrides.
+- **Never hard-lock cross-subject queries:** Profile provides the default `class` and soft boost. The Gemini router's `subjects` and `grade_scope` (`"same" | "include_lower" | "any"`) override the profile whenever the user asks across subjects (e.g., a Science student asking about History) or looks ahead (`"any"`).
 
-### 3.2 Filtered Hybrid Retrieval First
-- Add `filters: dict | None` (`class`, `subject`, `stream`, `book_id`) to `hybrid_search()` in `rag_pipeline.py`, `faiss_store/vector_store.py`, and `bm25_search/keyword_search.py`.
-- Cross-grade lookups (e.g., a Grade 11 student needing a Grade 10 concept) are handled by setting `grade_scope: "include_lower"` (`class <= profile.grade`) rather than guessing book titles.
+### 4.2 Router Schema & Session Context
+- Pass a short rolling conversation summary + user query + profile to the Gemini router.
+- Constrained JSON output:
+  - `needs_retrieval: bool`
+  - `standalone_queries: list[str]` (pronouns resolved from session history; split if multi-part)
+  - `grade_scope: "same" | "include_lower" | "any"`
+  - `subjects: list[str]` (empty = no subject restriction)
+- No native function calling needed—Python executes the plan deterministically.
 
-### 3.3 Raw Page Store & Parent-Window Expansion (No LLM Page Extraction)
-- Do **not** pass book pages through an LLM to "extract" text—that adds latency and risks corrupting formulas, equations, and exact wording.
-- Maintain a pre-extracted raw page store (`data/pages/{book_id}.jsonl`) keyed by printed page number and PDF page index.
-- On a retrieval hit, expand to a parent window (`±1` chunk or the full raw page text) deterministically.
+### 4.3 Raw Page Store & Formula Handling
+- **No LLM text extraction on pages:** Store `{pdf_idx, printed_label, text}` per page in `data/pages/{book_id}.jsonl` (handles Roman-numeral front matter and chapter-split PDFs accurately).
+- **Formula & Layout Check:** Before committing to `pypdf`, test extraction quality on 20 formula/equation-heavy NCERT pages (Physics/Chemistry/Math). Use `pymupdf4llm` / PyMuPDF if cleaner, and use **Gemini multimodal (page image)** as a targeted fallback only when a retrieved page contains garbled equations or referenced figures (`"see Fig. X.Y"`).
 
-### 3.4 Cross-Encoder Reranking
-- Retrieve top-30 candidates from `hybrid_search()` and rerank to top-5 using a lightweight cross-encoder (e.g., `ms-marco-MiniLM` / `bge-reranker-base`) before checking sufficiency or generating.
+### 4.4 Reranker & Sufficiency Check
+- **Reranker:** Warm-load a lightweight cross-encoder (`bge-reranker-base` or `ms-marco-MiniLM`) once per process on CPU to score top-30 RRF candidates → top-5.
+- **Sufficiency Check:** Check top reranker score against a calibrated threshold and verify every `standalone_query` has ≥1 hit above threshold. Allow **at most 1 retry** (rewrite query or widen `grade_scope`).
 
-### 3.5 Deterministic Book Catalog (`book_catalog.json`)
-- **Structure & Page Numbers:** Extract chapters and page ranges using PyMuPDF `get_toc()` where available, with regex parsing on TOC pages as fallback.
-- **Page Offsets:** Store the **printed-to-PDF page offset** per book so `[Book, p. N]` citations match printed NCERT page numbers.
-- **Summaries & Cross-Grade Links:** Use Gemini offline only for 1-line chapter/book summaries and topic tags; compute cross-grade topic similarity via embeddings over chapter titles/summaries rather than a manually curated curriculum graph.
+### 4.5 Grounding, Refusal & Operational Safeguards
+- **Strict Grounding:** Generation prompt instructs Gemini to answer *only* from retrieved pages and explicitly state *"Not covered in the selected NCERT textbooks"* when evidence is absent.
+- **API & Resilience:** Read `GEMINI_API_KEY` from env (never committed); implement retry with exponential backoff, per-query token budget, request timeouts, and automatic fallback to local LM Studio RAG if Gemini is unreachable.
+- **Latency Budget:** Target **p50 < 4s**, **p95 < 10s**; stream the final Gemini response.
 
-### 3.6 Bounded Agentic Loop & Sufficiency Check
-- **Fast Check:** Check reranker score thresholds and ensure every sub-query has at least one hit above threshold.
-- **Gemini Gap Check:** If scores are borderline or a multi-part query is partially unanswered, Gemini rewrites the query or widens the grade filter (hard-capped at **1–2 retries**).
-
----
-
-## 4. Agent Toolset (Minimal & Deterministic)
-
-| Tool / Action | Responsibility |
-|---|---|
-| `lookup_books(grade, subject, keyword)` | Queries `data/metadata.json` + `book_catalog.json` for matching books, chapters, and page ranges. |
-| `search_rag(query, filters, k)` | Calls filtered `hybrid_search()` + cross-encoder reranker. |
-| `get_page_text(book_id, page_start, page_end)` | Returns exact, unmodified raw text from `data/pages/{book_id}.jsonl`. |
+### 4.6 Defer Full Catalog (`book_catalog.json`) Until Eval Proves Need
+- `data/metadata.json` + `grade_scope` filters already handle most routing.
+- Only build `book_catalog.json` (PyMuPDF `get_toc()` + regex fallback + Gemini 1-line summaries + `nomic` chapter-title embeddings) if Phase 1–3 evals show queries failing due to missing chapter-level routing.
 
 ---
 
-## 5. Implementation Phases
+## 5. Evaluation & Phased Rollout
 
-1. **Phase 1 — Eval Set & Baseline:** Build a 40–60 query benchmark (single-book, cross-grade, formula-heavy, off-topic, conversational) with labeled expected books and printed page numbers. Measure baseline `Hit@k`, citation page accuracy, and latency on the current `rag_pipeline.py`.
-2. **Phase 2 — Metadata Filters & Raw Page Store:** Add `filters` support to `hybrid_search()`, `faiss_store`, and `bm25_search`. Generate `data/pages/{book_id}.jsonl` with PDF-to-printed page offsets.
-3. **Phase 3 — Reranker & Parent-Window Expansion:** Add cross-encoder reranking (top-30 → top-5) and `±1` chunk / full-page expansion.
-4. **Phase 4 — Book Catalog:** Build `book_catalog.json` via PyMuPDF `get_toc()` + regex fallback + Gemini 1-line summaries + chapter embedding links.
-5. **Phase 5 — Gemini `agent/` Package:** Implement `profile.py`, `catalog.py`, `tools.py`, `router.py`, and `loop.py` using the Gemini API (`google-genai` SDK) with structured output and bounded retries.
-6. **Phase 6 — CLI & Benchmark Comparison:** Add `agent_cli.py` (with profile flags & trace logging) and run the Phase 1 eval set to verify improvements over baseline before finalizing.
+1. **Phase 1 — Eval Set & Baseline:** Create 40–60 labeled queries covering single-book, cross-grade, cross-subject, formula-heavy, follow-up, and "not in textbook" (refusal) cases. Measure baseline **Hit@k**, **citation page accuracy**, **answer faithfulness/correctness** (LLM-as-judge + manual spot-check), **refusal accuracy**, **latency (p50/p95)**, and **token/call cost**.
+2. **Phase 2 — Metadata Filters & Raw Page Store:** Add `filters` to `hybrid_search()`, `faiss_store`, and `bm25_search`. Test PDF extraction on 20 formula-heavy pages, build `data/pages/{book_id}.jsonl` with `{pdf_idx, printed_label, text}`, and backfill page labels onto `chunk_store.json`.
+3. **Phase 3 — Reranker & Parent-Window Expansion:** Warm-load cross-encoder reranker + `position ± 1` / raw-page expansion. **Benchmark against Phase 1 baseline before adding any LLM routing.**
+4. **Phase 4 — Gemini Client, Router, Profile & Single Retry:** Implement `llm_client.py`, `~/.ncert_rag/profile.json`, rolling session memory, structured Gemini router, streamed grounded generation, and 1-retry fallback.
+5. **Phase 5 — CLI & A/B Benchmark:** Add `agent_cli.py`, run the full eval suite, and keep only changes that measurably beat the Phase 3 baseline.
+6. **Phase 6 — Optional Book Catalog:** Build `book_catalog.json` only if Phase 5 error analysis shows chapter-level routing gaps.
