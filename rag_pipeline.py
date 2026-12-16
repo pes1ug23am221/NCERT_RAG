@@ -271,7 +271,12 @@ def hybrid_search(
                 doc_data[doc_id]["keyword_rank"] = rank
                 doc_data[doc_id]["keyword_score"] = res["score"]
 
-        sorted_docs = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)[:k]
+        # Keep enough fused candidates for the Milestone-3 reranker
+        # (top-RERANK_CANDIDATES), then truncate to k when rerank is off.
+        pool_n = k
+        if getattr(config, "RERANK_ENABLED", False):
+            pool_n = max(k, int(getattr(config, "RERANK_CANDIDATES", 30)))
+        sorted_docs = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)[:pool_n]
         fused_results = []
         for doc_id, rrf_sc in sorted_docs:
             item = dict(doc_data[doc_id])
@@ -279,7 +284,14 @@ def hybrid_search(
             item["search_type"] = "hybrid"
             fused_results.append(item)
 
-        return fused_results
+        if getattr(config, "RERANK_ENABLED", False):
+            try:
+                import reranker
+                return reranker.rerank_and_expand(query, fused_results, k)
+            except Exception as exc:  # noqa: BLE001 - never break retrieval
+                _print(f"[WARN] rerank/expansion failed ({exc}); "
+                       "using RRF order")
+        return fused_results[:k]
 
     raise ValueError(f"Unknown search mode '{mode}'. Expected 'hybrid', 'semantic', or 'keyword'.")
 
@@ -394,6 +406,16 @@ def main():
         except RuntimeError as err:
             _print(f"\n[ERROR] {err}")
             sys.exit(1)
+
+    # Warm-load the cross-encoder once per process (Milestone 3) so the
+    # first interactive query does not pay model-load latency.
+    if getattr(config, "RERANK_ENABLED", False):
+        try:
+            import reranker
+            reranker.warmup()
+            _print("[RERANK] cross-encoder warm-loaded.")
+        except Exception as exc:
+            _print(f"[WARN] reranker unavailable ({exc}); using RRF order.")
 
     # 3. Interactive query loop.
     _print(f'\n[READY] Using LLM: {config.LLM_MODEL_NAME}')

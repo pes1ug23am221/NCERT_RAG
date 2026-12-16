@@ -4,5 +4,6 @@ pypdf
 pymupdf
 pymupdf4llm
 rank-bm25
+sentence-transformers
 tiktoken
 requests

@@ -71,6 +71,19 @@ DEFAULT_SEARCH_MODE = "hybrid"   # "hybrid" | "semantic" | "keyword"
 HYBRID_ALPHA        = 0.5        # semantic weight (0 = pure keyword, 1 = pure semantic)
 RRF_K               = 60         # Reciprocal Rank Fusion constant
 
+# ---- Milestone 3: cross-encoder rerank + page expansion ----
+RERANK_ENABLED          = True
+RERANKER_MODEL          = "cross-encoder/ms-marco-TinyBERT-L-2-v2"
+RERANK_CANDIDATES       = 30     # top RRF candidates scored by cross-encoder
+RERANK_KEEP_CHUNKS      = 5      # chunks kept after stage-1 rerank
+RERANK_TOP_K            = 5      # minimum results returned after rerank
+RERANKER_MAX_LENGTH     = 512    # cross-encoder token window
+RERANKER_BATCH_SIZE     = 32
+RERANKER_MAX_CHARS      = 6000   # char cap per candidate text
+EXPANSION_ENABLED       = True
+EXPANSION_PAGE_WINDOW   = 1      # +/- pages around each hit's pdf_idx
+EXPANSION_MAX_RESULTS   = 40
+
 # ---- Keyword Search (BM25) ----
 BM25_K1 = 1.5
 BM25_B  = 0.75

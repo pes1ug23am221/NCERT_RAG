@@ -198,6 +198,16 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         faiss_store._index = getattr(_fsvs, "_index", None)
     _ok("indices loaded")
 
+    # Milestone 3: warm-load the cross-encoder ONCE per process, outside
+    # per-query latency timing.
+    if getattr(config, "RERANK_ENABLED", False):
+        try:
+            import reranker
+            reranker.warmup()
+            _ok("cross-encoder reranker warm-loaded")
+        except Exception as exc:
+            _warn(f"reranker warmup failed (will fall back to RRF): {exc}")
+
     per_query = []
     latencies = []
     for i, entry in enumerate(entries, start=1):

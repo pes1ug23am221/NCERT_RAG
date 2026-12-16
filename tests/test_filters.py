@@ -94,6 +94,10 @@ def _make_chunks():
 class FilterTestBase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # Milestone-3 rerank/expansion is tested separately; pin it off here
+        # so these tests exercise the pure M2 filter path.
+        cls._saved_rerank = config.RERANK_ENABLED
+        config.RERANK_ENABLED = False
         cls.chunks, cls.qdir = _make_chunks()
         embs = np.stack([c.pop("_emb") for c in cls.chunks]).astype(np.float32)
         # fresh module state
@@ -108,6 +112,10 @@ class FilterTestBase(unittest.TestCase):
         keyword_search._bm25_index = None
         keyword_search._chunks = []
         keyword_search.create_index(cls.chunks)
+
+    @classmethod
+    def tearDownClass(cls):
+        config.RERANK_ENABLED = cls._saved_rerank
 
     def tearDown(self):
         # restore patched functions
