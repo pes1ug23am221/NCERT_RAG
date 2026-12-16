@@ -7,3 +7,5 @@ rank-bm25
 sentence-transformers
 tiktoken
 requests
+# Milestone 5 (agent_cli.py / agentic eval): no new dependencies --
+# agent/* uses only the stdlib plus the packages above.

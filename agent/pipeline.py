@@ -299,13 +299,17 @@ class AgentPipeline:
                   filters: dict) -> list[list[dict]]:
         return [self._search(q, filters) for q in standalone_queries]
 
-    def _llm_call_meta(self, trace: dict, result: dict, tag: str) -> None:
-        trace["llm_calls"].append({
+    def _llm_call_meta(self, trace: dict, result: dict, tag: str,
+                       extra: dict | None = None) -> None:
+        entry = {
             "tag": tag,
             "backend_used": result.get("backend_used"),
             "model": result.get("model"),
             "tokens": result.get("tokens", {}),
-        })
+        }
+        if extra:
+            entry.update(extra)
+        trace["llm_calls"].append(entry)
         trace["backend_used"].append(result.get("backend_used"))
         tok = result.get("tokens") or {}
         for k in ("input_tokens", "output_tokens", "total_tokens"):
@@ -315,23 +319,37 @@ class AgentPipeline:
     def _collect_stream(self, prompt: str, system: str,
                         trace: dict, tag: str,
                         on_delta=None) -> tuple[str, dict]:
-        """Consume llm.stream(); return (full_text, done_event)."""
+        """Consume llm.stream(); return (full_text, done_event).
+
+        Records ``ttft_s`` (request -> first delta) and ``stream_s``
+        (total stream wall time) on the llm_calls entry for this tag."""
+        import time as _time
         parts: list[str] = []
         done: dict = {}
+        stream_t0 = _time.time()
+        first_delta_t = None
         for event in self.llm.stream(prompt, system=system,
                                      temperature=0.2,
                                      max_output_tokens=768):
             etype = event.get("type")
             if etype == "delta":
+                if first_delta_t is None:
+                    first_delta_t = _time.time()
                 parts.append(event.get("text", ""))
                 if on_delta:
                     on_delta(event.get("text", ""))
             elif etype == "done":
                 done = event
+        stream_end = _time.time()
         if not done:
             done = {"backend_used": "unknown", "tokens": {}}
         text = "".join(parts) or done.get("text", "")
-        self._llm_call_meta(trace, done, tag)
+        extra = {
+            "ttft_s": (round(first_delta_t - stream_t0, 3)
+                       if first_delta_t is not None else None),
+            "stream_s": round(stream_end - stream_t0, 3),
+        }
+        self._llm_call_meta(trace, done, tag, extra=extra)
         return text, done
 
     def _rewrite_queries(self, query: str, route_output: dict,
@@ -366,8 +384,10 @@ class AgentPipeline:
             memory: router_mod.SessionMemory | None = None,
             on_delta=None) -> dict:
         """Run the full agent loop. Returns {answer, sources, refused,
-        trace}; ``on_delta(text)`` is called for each streamed token when
-        provided."""
+        retrieved, trace}; ``on_delta(text)`` is called for each streamed
+        token when provided. ``retrieved`` is the full merged reranked
+        result list (``sources`` is only the context slice fed to the
+        answer model)."""
         profile = dict(profile or {})
         memory = memory if memory is not None else router_mod.SessionMemory()
 
@@ -401,7 +421,7 @@ class AgentPipeline:
                 query, _NO_RETRIEVAL_SYSTEM, trace, "answer", on_delta)
             memory.add_turn(query, answer)
             return {"answer": answer, "sources": [], "refused": False,
-                    "trace": trace}
+                    "retrieved": [], "trace": trace}
 
         standalone = list(route_output["standalone_queries"]) or [query]
         scope = route_output.get("grade_scope") or "same"
@@ -450,7 +470,7 @@ class AgentPipeline:
         if not sufficient:
             memory.add_turn(query, REFUSAL_ANSWER)
             return {"answer": REFUSAL_ANSWER, "sources": merged,
-                    "refused": True, "trace": trace}
+                    "refused": True, "retrieved": merged, "trace": trace}
 
         context = merged[:self.context_k]
 
@@ -462,7 +482,7 @@ class AgentPipeline:
             prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
         memory.add_turn(query, answer)
         return {"answer": answer, "sources": context, "refused": False,
-                "trace": trace}
+                "retrieved": merged, "trace": trace}
 
 
 def ask(query: str, **kwargs) -> dict:

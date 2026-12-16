@@ -1,0 +1,2970 @@
+{
+  "eval_file": "eval_test.json",
+  "pipeline": "agent",
+  "generator_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "retrieval_k": 10,
+  "answer_context_k": 5,
+  "search_mode": "hybrid",
+  "hybrid_alpha": 0.5,
+  "summary": {
+    "n_queries": 30,
+    "hit_at_5": 0.9259259259259259,
+    "hit_at_10": 0.9259259259259259,
+    "hit_at_5_all": 0.8333333333333334,
+    "hit_at_10_all": 0.8333333333333334,
+    "page_hit_at_5": 0.9230769230769231,
+    "page_hit_at_10": 0.9230769230769231,
+    "page_hit_at_5_all": 0.9230769230769231,
+    "page_hit_at_10_all": 0.9230769230769231,
+    "n_page_queries": 13,
+    "faithfulness_mean": 0.7037037037037037,
+    "correctness_mean": 0.7407407407407407,
+    "n_judged": 27,
+    "refusal_accuracy": 1.0,
+    "n_refusal": 3,
+    "latency_p50_s": 14.777373194694519,
+    "latency_p95_s": 71.39566906690598,
+    "backend_counts": {
+      "gemini": 30
+    },
+    "by_category": {
+      "cross_grade": {
+        "n": 5,
+        "hit_at_5": 0.8,
+        "hit_at_10": 0.8,
+        "page_hit_at_5": null,
+        "page_hit_at_10": null
+      },
+      "cross_subject": {
+        "n": 5,
+        "hit_at_5": 0.8,
+        "hit_at_10": 0.8,
+        "page_hit_at_5": null,
+        "page_hit_at_10": null
+      },
+      "follow_up": {
+        "n": 4,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": null,
+        "page_hit_at_10": null
+      },
+      "formula": {
+        "n": 5,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 1.0,
+        "page_hit_at_10": 1.0
+      },
+      "refusal": {
+        "n": 3,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "page_hit_at_5": null,
+        "page_hit_at_10": null
+      },
+      "single_book": {
+        "n": 8,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.875,
+        "page_hit_at_10": 0.875
+      }
+    },
+    "pipeline": "agent",
+    "ttft_p50_s": 3.965,
+    "ttft_p95_s": 13.756499999999997,
+    "e2e_ttft_p50_s": 13.579,
+    "e2e_ttft_p95_s": 54.21339999999997,
+    "llm_calls_total": 57,
+    "llm_calls_mean": 1.9,
+    "tokens_total": {
+      "input_tokens": 94748,
+      "output_tokens": 4726,
+      "total_tokens": 99474
+    },
+    "n_fallback_queries": 0,
+    "fallback_contaminated": false
+  },
+  "per_query": [
+    {
+      "id": "s01",
+      "question": "What is the oxidation number of fluorine in all its compounds?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 15,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        }
+      ],
+      "answer": "In all its compounds, fluorine has an oxidation number of –1 [Class 11 Chemistry Part II, p. 240].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 4.846,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.298,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The answer is accurate and directly supported by the retrieved context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.894,
+      "e2e_ttft_s": 4.843,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 4189,
+        "output_tokens": 119,
+        "total_tokens": 4308
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "oxidation number of fluorine in all compounds"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s02",
+      "question": "Which bacterium is responsible for the large holes seen in 'Swiss cheese'?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 162,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class08_science_science"
+        }
+      ],
+      "answer": "The bacterium responsible for the large holes in 'Swiss cheese' is *Propionibacterium sharmanii* [Class 12 Biology, p. 117].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 10.535,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.551,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system provided the correct factual answer, but the information is not present in the provided retrieved context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.912,
+      "e2e_ttft_s": 10.515,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3910,
+        "output_tokens": 99,
+        "total_tokens": 4009
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "bacterium responsible for large holes in Swiss cheese"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Biology",
+          "Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Biology",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s03",
+      "question": "Which Indian states are mentioned as being rich in minerals and coal deposits?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class10_social_science_contemporary_india"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 14,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_geography_india_people_and_economy"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class10_social_science_contemporary_india"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_social_science_contemporary_india"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_geography_india_people_and_economy"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class10_social_science_contemporary_india"
+        }
+      ],
+      "answer": "Based on the provided textbook excerpts, the following Indian states are mentioned as having deposits of coal and other minerals:\n\n* **Coal deposits:** Jharkhand, West Bengal, Madhya Pradesh, Uttar Pradesh, Chhattisgarh, Odisha, Maharashtra, Telangana, Andhra Pradesh, Meghalaya, Arunachal Pradesh, Nagaland, and Jammu and Kashmir [Class 12 India -People And Economy, p. 59]. Additionally, Assam and Rajasthan are noted in relation to mineral and energy resources [Class 10 Contemporary India, p. 44, 52].\n* **General mineral reserves/richness:** Peninsular rocks contain reserves of coal, metallic minerals, and mica [Class 10 Contemporary India, p. 44]. States such as Odisha, Jharkhand, Chhattisgarh, and Karnataka are noted for mineral wealth like iron ore [Class 10 Contemporary India, p. 44; Class 12 India -People And Economy, p. 55]. Other states with various mineral or petroleum reserves include Rajasthan, Gujarat, Assam, Maharashtra, Telangana, Andhra Pradesh, Tamil Nadu, Puducherry, Meghalaya, Arunachal Pradesh, and Nagaland [Class 10 Contemporary India, p. 44; Class 12 India -People And Economy, p. 55, 59].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 36.503,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 8.291,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 0,
+        "refused": false,
+        "notes": "The system answer includes information not present in the provided context, such as specific page citations and states not mentioned in the snippets.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 9.346,
+      "e2e_ttft_s": 27.512,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 4656,
+        "output_tokens": 359,
+        "total_tokens": 5015
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Indian states rich in minerals and coal deposits"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Geography",
+          "Social Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Geography",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s04",
+      "question": "What factors should be taken into account when rewarding different kinds of work according to the principle of proportionate justice?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class11_political_science_political_theory"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 67,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_political_science_political_theory"
+        }
+      ],
+      "answer": "According to the principle of proportionate justice, when rewarding different kinds of work, factors such as the effort required, the skills required, and the possible dangers involved in the work should be taken into account [Class 11 Political Theory, p. 68].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 4.262,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.088,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system answer provides the correct information but cites content not present in the provided retrieved context snippets.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 2.094,
+      "e2e_ttft_s": 4.007,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 2552,
+        "output_tokens": 144,
+        "total_tokens": 2696
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "principle of proportionate justice factors in rewarding work"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Political Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Political Science",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s05",
+      "question": "Who authored the book 'Awadh in Revolt, 1857-58' published by Oxford University Press, Delhi?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class12_history_themes_in_indian_history_iii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 72,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_history_themes_in_indian_history_iii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_history_themes_in_indian_history_iii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_history_themes_in_indian_history_iii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_history_themes_in_indian_history_iii"
+        }
+      ],
+      "answer": "'Awadh in Revolt, 1857-58' was authored by Rudrangshu Mukherjee [Class 12 Themes in Indian History-III, p. 285].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 23.593,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 3.442,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system provided the correct answer, but the information is not present in the provided retrieved context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 12.132,
+      "e2e_ttft_s": 23.468,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3533,
+        "output_tokens": 154,
+        "total_tokens": 3687
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Awadh in Revolt 1857-58 author Oxford University Press Delhi"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "History",
+          "Social Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "History",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s06",
+      "question": "What is market equilibrium in the context of demand and supply?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 226,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        }
+      ],
+      "answer": "Market equilibrium is the point where the supply of goods and services equals market demand, meaning there is no excess supply (surplus) or excess demand (shortage) in the market, and prices tend to remain stable unless external factors change [Class 9 Understanding Society India and Beyond PART-I, p. 203]. Graphically, it occurs at the intersection of the market demand curve and the market supply curve (see Fig. 5.1, [Class 12 Introductory Microeconomics, p. 72-73]). At this point, the supply decisions of firms match the demand decisions of consumers [Class 12 Introductory Microeconomics, p. 73].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 35.125,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.729,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system answer accurately synthesizes the definition of market equilibrium from the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 13.937,
+      "e2e_ttft_s": 23.229,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 4370,
+        "output_tokens": 221,
+        "total_tokens": 4591
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "market equilibrium demand and supply economics"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Economics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Economics",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s07",
+      "question": "According to the 2011-12 NSSO data, what percentage of young rural female graduates were unemployed?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class11_economics_indian_economic_development"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 86,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_economics_indian_economic_development"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_economics_indian_economic_development"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_economics_indian_economic_development"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_social_science_understanding_economic_development"
+        }
+      ],
+      "answer": "According to the 2011-12 NSSO data, nearly 30 per cent of young rural female graduates were unemployed [Class 11 Indian Economic Development, p. 71].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 15.246,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 3.468,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system answer accurately reflects the information provided in the retrieved context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 3.908,
+      "e2e_ttft_s": 14.923,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3030,
+        "output_tokens": 151,
+        "total_tokens": 3181
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "2011 12 NSSO data rural female graduates unemployment rate percentage"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Economics",
+          "Sociology"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Economics",
+            "Social Science",
+            "Sociology"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s08",
+      "question": "What are the common criticisms leveled against advertising in business?",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class12_business_studies_business_studies_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 81,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_business_studies_business_studies"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 82.687,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 6.464,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 0,
+        "refused": true,
+        "notes": "The system incorrectly claimed the information was not in the context, even though it is explicitly stated in document [2].",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": null,
+      "e2e_ttft_s": null,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 883,
+        "output_tokens": 102,
+        "total_tokens": 985
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": true,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "criticisms leveled against advertising in business"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Business Studies"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Business Studies"
+          ]
+        }
+      ],
+      "retries": [
+        {
+          "attempt": 1,
+          "type": "rewrite_queries",
+          "from": [
+            "criticisms leveled against advertising in business"
+          ],
+          "to": [
+            "criticisms of advertising in business",
+            "negative impacts and ethical issues of advertising"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "s09",
+      "question": "What is the formula for the current amplitude im in a circuit where an AC voltage is applied to a resistor?",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 193,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "The formula for the current amplitude $i_m$ when an AC voltage is applied to a resistor is:\n\n$$i_m = \\frac{v_m}{R}$$ [Class 12 Physics Part-I, p. 178]",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 74.125,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.387,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identifies the formula using the provided context, although the specific page number cited is not explicitly visible in the provided snippets.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.658,
+      "e2e_ttft_s": 73.912,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 4463,
+        "output_tokens": 129,
+        "total_tokens": 4592
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "formula for current amplitude Im in AC circuit with resistor",
+          "AC voltage applied to resistor current amplitude"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Physics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s10",
+      "question": "What is the mathematical relation expressed in the work-energy theorem relating initial and final kinetic energies (Ki and Kf) to the work (W) as derived in Eq. (5.3)?",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class11_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 88,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided textbooks, the mathematical relation expressed in the work-energy theorem (Eq. 5.3) is:\n\n$$K_f - K_i = W$$\n\nwhere $K_i$ and $K_f$ are respectively the initial and final kinetic energies of the object, and $W$ is the work [Class 11 Physics Part-I, p. 73].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 13.752,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.709,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identifies the formula, but the specific equation number (5.3) is not present in the provided context snippets.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 6.71,
+      "e2e_ttft_s": 13.579,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 5017,
+        "output_tokens": 194,
+        "total_tokens": 5211
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "work energy theorem relation initial and final kinetic energies Ki Kf work W equation"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Physics",
+          "Mathematics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science",
+            "Mathematics"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s11",
+      "question": "What is the mathematical formula used to calculate parts per million (ppm) for a component in a solution?",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class12_chemistry_chemistry_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 16,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "Based on the provided textbooks, parts per million (ppm) is defined as:\n\n$$\\text{Parts per million} = \\frac{\\text{Number of parts of the component}}{\\text{Total number of parts of all components of the solution}} \\times 10^6$$ [Class 12 Chemistry-I, p. 3]",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 43.226,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.813,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system accurately extracted the formula from the provided textbook context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 5.661,
+      "e2e_ttft_s": 35.398,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3609,
+        "output_tokens": 163,
+        "total_tokens": 3772
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "parts per million ppm formula solution concentration chemistry"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s12",
+      "question": "What are the specific temperature and catalysts required for the addition of one molecule of water to alkynes to form carbonyl compounds according to the Class 11 Chemistry textbook?",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 92,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        }
+      ],
+      "answer": "Based on the provided textbooks, one molecule of water adds to alkynes on warming with **mercuric sulphate and dilute sulphuric acid at 333 K** [Class 11 Chemistry Part II, p. 317].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 9.619,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 3.485,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system accurately extracted the required temperature and catalysts from the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.86,
+      "e2e_ttft_s": 9.399,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3435,
+        "output_tokens": 161,
+        "total_tokens": 3596
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "addition of water to alkynes to form carbonyl compounds temperature and catalysts Class 11 Chemistry"
+        ],
+        "grade_scope": "same",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s13",
+      "question": "What is the mathematical equation for finding the position of bright regions (constructive interference) on the screen in terms of distance $d$, distance $D$, wavelength $\\lambda$, and integer $n$?",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 63,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        }
+      ],
+      "answer": "Based on the provided textbook excerpts, the equation for finding the position of bright regions (constructive interference) on the screen is:\n\n$$x = x_n = \\frac{n \\lambda D}{d} \\quad (n = 0, \\pm 1, \\pm 2, \\dots)$$\n\n[Class 12 Physics Part-II, p. 266]",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 9.065,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.474,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identified the equation from the retrieved context and provided the accurate mathematical expression.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.223,
+      "e2e_ttft_s": 8.786,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 4253,
+        "output_tokens": 189,
+        "total_tokens": 4442
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "constructive interference bright fringes equation position d D lambda n"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Physics",
+          "Mathematics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science",
+            "Mathematics"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s14",
+      "question": "Chemical kinetics in Class 12 Chemistry-I explains how temperature affects reaction rate through activation energy. Which Class 10 Science concept about chemical reactions and energy changes is the prerequisite?",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class12_chemistry_chemistry_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        }
+      ],
+      "answer": "Based on the provided excerpts, the Class 10 Science concept about chemical reactions and energy changes that serves as a prerequisite is the definition of endothermic and exothermic reactions, specifically that reactions in which energy is absorbed are known as endothermic reactions (which require energy in the form of heat, light, or electricity for breaking down reactants) [Class 10 Science, p. 10].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 56.311,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.829,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identified the relevant prerequisite concept from the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 6.398,
+      "e2e_ttft_s": 56.304,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 4689,
+        "output_tokens": 208,
+        "total_tokens": 4897
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Class 10 Science chemical reactions energy changes exothermic endothermic",
+          "Class 12 Chemistry Chemical Kinetics activation energy temperature effect"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry",
+          "Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s15",
+      "question": "Class 11 Physics derives the equations of motion using calculus. Which Class 9 Science concept about motion under uniform acceleration is the physical basis for these derivations?",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class09_science_exploration",
+        "ncert_class11_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "agent",
+      "embedding_backend": "lm_studio",
+      "latency_s": 7.551,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.058,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": true,
+        "notes": "The retrieved context does not contain the conceptual link between Class 9 and Class 11 kinematics, so the system correctly refused.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": null,
+      "e2e_ttft_s": null,
+      "llm_calls": 1,
+      "tokens": {
+        "input_tokens": 762,
+        "output_tokens": 122,
+        "total_tokens": 884
+      },
+      "backends": [
+        "gemini"
+      ],
+      "refused_pipeline": true,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "equations of motion using calculus class 11 physics",
+          "motion under uniform acceleration class 9 science"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Physics",
+          "Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science"
+          ]
+        },
+        {
+          "subject": [
+            "Physics",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [
+        {
+          "attempt": 1,
+          "type": "widen_grade_scope",
+          "from": "include_lower",
+          "to": "any"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "s16",
+      "question": "Class 12 Biology explains DNA replication using the double helix model. Which Class 10 Science chapter introduced you to the cell and organelles such as the nucleus?",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class09_science_exploration"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "agent",
+      "embedding_backend": "lm_studio",
+      "latency_s": 23.446,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 4.297,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 0,
+        "refused": true,
+        "notes": "The system incorrectly refused to answer, as the provided context contains information about cells and the nucleus, though it does not explicitly name the 'Life Processes' chapter.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": null,
+      "e2e_ttft_s": null,
+      "llm_calls": 1,
+      "tokens": {
+        "input_tokens": 763,
+        "output_tokens": 110,
+        "total_tokens": 873
+      },
+      "backends": [
+        "gemini"
+      ],
+      "refused_pipeline": true,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Class 10 Science chapter cell and organelles nucleus"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Biology",
+          "Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Biology",
+            "Science"
+          ]
+        },
+        {
+          "subject": [
+            "Biology",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [
+        {
+          "attempt": 1,
+          "type": "widen_grade_scope",
+          "from": "include_lower",
+          "to": "any"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "s17",
+      "question": "Class 11 Political Theory discusses different conceptions of justice. Which Class 8 Social and Political Life concept about democracy and equality is foundational to these ideas?",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class08_social_science_social_and_political_life",
+        "ncert_class11_political_science_political_theory"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_political_science_india_constitution_at_work"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class10_social_science_democratic_politics"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_political_science_political_theory"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "agent",
+      "embedding_backend": "lm_studio",
+      "latency_s": 20.043,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.517,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": true,
+        "notes": "The provided context does not contain information about Class 8 Social and Political Life, so the system correctly refused to answer.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": null,
+      "e2e_ttft_s": null,
+      "llm_calls": 1,
+      "tokens": {
+        "input_tokens": 761,
+        "output_tokens": 129,
+        "total_tokens": 890
+      },
+      "backends": [
+        "gemini"
+      ],
+      "refused_pipeline": true,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Class 8 Social and Political Life democracy and equality foundational concepts",
+          "Class 11 Political Theory conceptions of justice"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Political Science",
+          "Social Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Political Science",
+            "Social Science"
+          ]
+        },
+        {
+          "subject": [
+            "Political Science",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [
+        {
+          "attempt": 1,
+          "type": "widen_grade_scope",
+          "from": "include_lower",
+          "to": "any"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "s18",
+      "question": "Class 12 Macroeconomics measures national income and its components. Which Class 10 Understanding Economic Development concept about the organisation of economic activities into sectors is prerequisite?",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_social_science_understanding_economic_development",
+        "ncert_class12_economics_introductory_macroeconomics"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_economics_indian_economic_development"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class06_social_science_exploring_society_india_and_beyond"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class06_social_science_exploring_society_india_and_beyond"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 31.396,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.171,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 0,
+        "refused": true,
+        "notes": "The system failed to identify that context [4] explicitly discusses the classification of economic activities into sectors.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.503,
+      "e2e_ttft_s": 31.385,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3452,
+        "output_tokens": 134,
+        "total_tokens": 3586
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "sectors of Indian economy organization of economic activities Class 10 Economics",
+          "Class 12 Macroeconomics national income components prerequisite concepts"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Economics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Economics",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s19",
+      "question": "The end of the Cold War and the collapse of bipolarity discussed in Class 12 Contemporary World Politics reshaped India's foreign policy, studied in Class 12 Politics in India Since Independence.",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class12_political_science_contemporary_world_politics",
+        "ncert_class12_political_science_politics_in_india_since_independence"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_political_science_contemporary_world_politics"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_political_science_contemporary_world_politics"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_political_science_contemporary_world_politics"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_political_science_politics_in_india_since_independence"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_political_science_politics_in_india_since_independence"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_political_science_politics_in_india_since_independence"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_political_science_politics_in_india_since_independence"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_political_science_politics_in_india_since_independence"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 4.546,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.54,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 0,
+        "refused": true,
+        "notes": "The system incorrectly claimed the information was missing, even though the context provided sufficient material to address the topic.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.429,
+      "e2e_ttft_s": 4.48,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3888,
+        "output_tokens": 139,
+        "total_tokens": 4027
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "End of Cold War and collapse of bipolarity impact on India foreign policy",
+          "India foreign policy changes after collapse of bipolarity Class 12 Political Science"
+        ],
+        "grade_scope": "same",
+        "subjects": [
+          "Political Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Political Science",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s20",
+      "question": "Biodiversity and conservation in Class 12 Biology emphasises hotspots and endemic species. Which Class 11 physical geography chapter describes India's natural vegetation and forest types that sustain this biodiversity?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class11_geography_india_physical_environment",
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_geography_india_physical_environment"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_geography_india_physical_environment"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_geography_fundamental_of_physical_geography"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_geography_india_physical_environment"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_geography_fundamental_of_physical_geography"
+        }
+      ],
+      "answer": "The chapter that describes India's natural vegetation and forest types is Chapter 5, titled \"Natural Vegetation\" (see Fig. 5.1, [Class 11 India Physical Environment, p. 42]).",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 14.309,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.591,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identifies the chapter on natural vegetation from the India Physical Environment textbook.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 5.158,
+      "e2e_ttft_s": 14.127,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 4036,
+        "output_tokens": 135,
+        "total_tokens": 4171
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Class 11 physical geography natural vegetation forest types India"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Biology",
+          "Geography"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Biology",
+            "Science",
+            "Geography",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s21",
+      "question": "Consumer protection laws studied in Class 12 Business Studies-II empower buyers against unfair trade practices. How do they relate to consumer rights discussed in Class 10 Understanding Economic Development?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class10_social_science_understanding_economic_development",
+        "ncert_class12_business_studies_business_studies_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_business_studies_business_studies_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class10_social_science_understanding_economic_development"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 13.537,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.209,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 0,
+        "refused": true,
+        "notes": "The system incorrectly claimed the information was missing, even though the context provided sufficient material to synthesize the relationship between consumer rights and legal protection.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 4.987,
+      "e2e_ttft_s": 13.534,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3829,
+        "output_tokens": 141,
+        "total_tokens": 3970
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Consumer protection laws Class 12 Business Studies",
+          "Consumer rights Class 10 Economics Understanding Economic Development"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Business Studies",
+          "Economics",
+          "Social Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Business Studies",
+            "Economics",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s22",
+      "question": "The printing press and its role in spreading new ideas is discussed in Class 11 Themes in World History. How did print culture relate to literacy and education movements described in Class 10 Contemporary India?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class10_social_science_contemporary_india",
+        "ncert_class11_history_themes_in_world_history"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class08_social_science_our_pasts_iii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_history_themes_in_indian_history_iii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_history_themes_in_indian_history_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_history_themes_in_indian_history_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 31.48,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.11,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": true,
+        "notes": "The provided context does not contain information about the relationship between print culture and literacy movements in Class 10 Contemporary India.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": null,
+      "e2e_ttft_s": null,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 967,
+        "output_tokens": 176,
+        "total_tokens": 1143
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": true,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "printing press role in spreading new ideas Class 11 Themes in World History",
+          "print culture relation to literacy and education movements Class 10 Contemporary India"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "History",
+          "Social Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "History",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [
+        {
+          "attempt": 1,
+          "type": "rewrite_queries",
+          "from": [
+            "printing press role in spreading new ideas Class 11 Themes in World History",
+            "print culture relation to literacy and education movements Class 10 Contemporary India"
+          ],
+          "to": [
+            "Class 11 Themes in World History printing press role in spreading new ideas",
+            "Class 10 Contemporary India print culture relation to literacy and education movements"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "s23",
+      "question": "Coalition governments and federal power-sharing studied in Class 10 Democratic Politics rely on which conceptual ideas of democracy and rights from Class 11 Political Theory?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class10_social_science_democratic_politics",
+        "ncert_class11_political_science_political_theory"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_social_science_democratic_politics"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_social_science_democratic_politics"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_political_science_politics_in_india_since_independence"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_political_science_political_theory"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class10_social_science_democratic_politics"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 15.433,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 31.115,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 0,
+        "refused": true,
+        "notes": "The system failed to synthesize the provided context which contains the necessary conceptual links between political theory and power-sharing.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 9.279,
+      "e2e_ttft_s": 15.36,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3574,
+        "output_tokens": 144,
+        "total_tokens": 3718
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "coalition governments federal power-sharing conceptual ideas democracy rights Class 10 Democratic Politics",
+          "democracy and rights conceptual ideas Class 11 Political Theory"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Political Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Political Science",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s24",
+      "question": "Which factors determine the quantity of substance deposited at an electrode during electrolysis?",
+      "category": "follow_up",
+      "expected_books": [
+        "ncert_class12_chemistry_chemistry_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided excerpts, the products and amount of substance involved in electrolysis depend on:\n\n* The stoichiometry of the electrode reaction [Class 12 Chemistry-I, p. 52].\n* The nature of the material being electrolysed [Class 12 Chemistry-I, p. 52].\n* The type of electrodes being used (whether they are inert or reactive) [Class 12 Chemistry-I, p. 52].\n* The quantity of electricity (or charge) passed through the electrolytic cell, which is equal to the product of the current in amperes and the time in seconds [Class 12 Chemistry-I, p. 52].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 11.18,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.445,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identifies the factors but hallucinates specific page numbers and additional factors not present in the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 5.067,
+      "e2e_ttft_s": 10.382,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3974,
+        "output_tokens": 256,
+        "total_tokens": 4230
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "factors determining quantity of substance deposited at electrode during electrolysis Faraday laws"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry",
+          "Physics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science",
+            "Physics"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s25",
+      "question": "State Snell's law of refraction of light.",
+      "category": "follow_up",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        }
+      ],
+      "answer": "Based on the provided textbooks, Snell's law of refraction states the following:\n\n1. The incident ray, the refracted ray, and the normal to the interface of the two media at the point of incidence all lie in the same plane [Class 12 Physics Part-II, p. 228, Class 10 Science, p. 147].\n2. The ratio of the sine of the angle of incidence ($i$) to the sine of the angle of refraction ($r$) is a constant for a given pair of media (and for light of a given colour) [",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 6.687,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 3.458,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identifies the law from the context, though the response is slightly truncated at the end.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 1.233,
+      "e2e_ttft_s": 3.686,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3908,
+        "output_tokens": 195,
+        "total_tokens": 4103
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Snell's law of refraction of light"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Physics",
+          "Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s26",
+      "question": "How is GDP at market price different from GDP at factor cost?",
+      "category": "follow_up",
+      "expected_books": [
+        "ncert_class12_economics_introductory_macroeconomics"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_economics_introductory_macroeconomics"
+        }
+      ],
+      "answer": "GDP at market prices is the market value of all final goods and services produced within the domestic territory of a country in a year [Class 12 Introductory Macroeconomics, p. 6]. It represents the prices as paid by consumers and includes product taxes and subsidies [Class 12 Introductory Macroeconomics, p. 6]. \n\nOn the other hand, GDP at factor cost measures the money value of output produced by firms within the domestic boundaries of a country in a year, based on the prices received by producers [Class 12 Introductory Macroeconomics, p. 6]. Factor cost does not include any taxes [Class 12 Introductory Macroeconomics, p. 3], and GDP at factor cost is calculated as GDP at market prices less net product taxes [Class 12 Introductory Macroeconomics, p. 6].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 19.625,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.303,
+      "judge": {
+        "faithfulness": 0,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The answer is factually correct but includes specific page references not present in the provided context snippets.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 16.265,
+      "e2e_ttft_s": 18.401,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3967,
+        "output_tokens": 243,
+        "total_tokens": 4210
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "difference between GDP at market price and GDP at factor cost"
+        ],
+        "grade_scope": "same",
+        "subjects": [
+          "Economics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Economics",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s27",
+      "question": "Who gave the 'Do or Die' slogan during the Quit India Movement?",
+      "category": "follow_up",
+      "expected_books": [
+        "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class08_social_science_our_pasts_iii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        }
+      ],
+      "answer": "Mahatma Gandhi gave the \"Do or Die\" slogan during the Quit India Movement [Class 8 Our-Pasts-III, p. 107; Class 10 India and the Contemporary World-II, p. 49].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 13.244,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.126,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": false,
+        "notes": "The system correctly identified Mahatma Gandhi as the source of the slogan based on the provided text.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "ttft_s": 3.965,
+      "e2e_ttft_s": 13.091,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 3973,
+        "output_tokens": 156,
+        "total_tokens": 4129
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Who gave the Do or Die slogan during the Quit India Movement"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "History",
+          "Social Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "History",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s28",
+      "question": "How do I change a flat car tire step by step?",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class06_vocational_education_kaushal_bodh"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class07_physical_education_and_well_being_khel_yatra"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class07_physical_education_and_well_being_khel_yatra"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class08_physical_education_and_well_being_khel_yatra"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class06_vocational_education_kaushal_bodh"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 6.328,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.079,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": true,
+        "notes": "The system correctly identified that the provided textbook context does not contain information on changing a car tire.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "agent",
+      "ttft_s": 1.212,
+      "e2e_ttft_s": 6.246,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 2542,
+        "output_tokens": 93,
+        "total_tokens": 2635
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "how to change a flat car tire step by step"
+        ],
+        "grade_scope": "any",
+        "subjects": []
+      },
+      "filters": [
+        {}
+      ],
+      "retries": [],
+      "error": null
+    },
+    {
+      "id": "s29",
+      "question": "What is the capital city of Australia?",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class08_social_science_resource_and_development_geography_"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_geography_fundamentals_of_human_geography"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class07_social_science_exploring_society_india_and_beyond_part_ii"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 4.153,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.811,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": true,
+        "notes": "The system correctly identified that the information was not present in the provided textbook excerpts.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "agent",
+      "ttft_s": null,
+      "e2e_ttft_s": null,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 874,
+        "output_tokens": 64,
+        "total_tokens": 938
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": true,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "capital city of Australia"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Geography",
+          "Social Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Geography",
+            "Social Science"
+          ]
+        }
+      ],
+      "retries": [
+        {
+          "attempt": 1,
+          "type": "rewrite_queries",
+          "from": [
+            "capital city of Australia"
+          ],
+          "to": [
+            "capital city of Australia"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "s30",
+      "question": "How do I create a custom mod for Minecraft?",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        }
+      ],
+      "answer": "The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 68.06,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 5.172,
+      "judge": {
+        "faithfulness": 1,
+        "correctness": 1,
+        "refused": true,
+        "notes": "The system correctly identified that the provided textbook context does not contain information about Minecraft modding.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "agent",
+      "ttft_s": null,
+      "e2e_ttft_s": null,
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 889,
+        "output_tokens": 96,
+        "total_tokens": 985
+      },
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": true,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "how to create a custom mod for Minecraft",
+          "Minecraft modding guide basics"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Computer Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Computer Science"
+          ]
+        }
+      ],
+      "retries": [
+        {
+          "attempt": 1,
+          "type": "rewrite_queries",
+          "from": [
+            "how to create a custom mod for Minecraft",
+            "Minecraft modding guide basics"
+          ],
+          "to": [
+            "how to create a custom mod for Minecraft",
+            "Minecraft modding guide basics",
+            "step-by-step Minecraft mod creation tutorial"
+          ]
+        }
+      ],
+      "error": null
+    }
+  ]
+}

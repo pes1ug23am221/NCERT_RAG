@@ -11,6 +11,9 @@ Measures, per query in an eval JSON file:
   - Refusal accuracy for out-of-scope queries
   - Latency p50 / p95 (retrieval + answer generation)
   - backend_used per query ("gemini" vs "lm_studio_fallback")
+  - Milestone 5 (--mode agent): runs AgentPipeline per query and logs
+    backend_used, llm_calls, token cost, TTFT and total latency; any
+    lm_studio fallback contaminates/flags the whole run.
 
 IMPORTANT (M1 override): answer generation uses Gemini via
 gemini_client.py (custom payloads through _get_pool()/KeyPool/MODELS) --
@@ -23,6 +26,7 @@ All print() output is ASCII-only (Windows cp1252 safety).
 Usage:
     python eval.py --eval eval_test.json --out eval_baseline.json
     python eval.py --eval eval_tune.json --out eval_tune_scores.json --limit 5
+    python eval.py --eval eval_test.json --out eval_m5.json --mode agent
 """
 
 import argparse
@@ -173,10 +177,72 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
+# ── Milestone 5: agentic pipeline path ───────────────────────────────────────
+
+def _seed_memory(entry):
+    """Build a SessionMemory pre-loaded with an eval entry's ``history``
+    (follow-up queries carry prior turns so pronouns resolve)."""
+    from agent.router import SessionMemory
+    mem = SessionMemory()
+    pending_user = None
+    for h in entry.get("history") or []:
+        role = h.get("role")
+        content = str(h.get("content", ""))
+        if role == "user":
+            pending_user = content
+        elif role == "assistant" and pending_user is not None:
+            mem.add_turn(pending_user, content)
+            pending_user = None
+    return mem
+
+
+def run_agent_entry(pipe, entry):
+    """Run one eval entry through AgentPipeline. Returns a dict with the
+    answer, merged retrieval results, latency, TTFT and the pipeline trace."""
+    from agent.router import SessionMemory  # noqa: F401  (kept for clarity)
+    mem = _seed_memory(entry)
+    ttft = {"t": None}
+
+    def on_delta(_text):
+        if ttft["t"] is None:
+            ttft["t"] = time.time()
+
+    t0 = time.time()
+    out = pipe.ask(entry["question"], profile={}, memory=mem,
+                   on_delta=on_delta)
+    total = time.time() - t0
+    backends = [b for b in (out["trace"].get("backend_used") or []) if b]
+    llm_calls = out["trace"].get("llm_calls") or []
+    # TTFT = request -> first streamed token of the ANSWER call (routing,
+    # retrieval and sufficiency checks are pre-processing, reported via
+    # latency_s / e2e_ttft_s separately).
+    answer_ttft = None
+    for c in reversed(llm_calls):
+        if c.get("tag") == "answer" and c.get("ttft_s") is not None:
+            answer_ttft = c["ttft_s"]
+            break
+    return {
+        "answer": out.get("answer", ""),
+        "results": list(out.get("retrieved") or []),
+        "refused_pipeline": bool(out.get("refused")),
+        "trace": out.get("trace") or {},
+        "backends": backends,
+        "backend_used": "+".join(sorted(set(backends))) or "unknown",
+        "llm_calls": len(llm_calls),
+        "tokens": out["trace"].get("tokens") or {},
+        "latency_s": total,
+        "ttft_s": answer_ttft,
+        "e2e_ttft_s": (round(ttft["t"] - t0, 3)
+                       if ttft["t"] is not None else None),
+        "fallback_contaminated": any(b != "gemini" for b in backends),
+    }
+
+
 # ── main eval loop ───────────────────────────────────────────────────────────
 
 def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
-             judge=DEFAULT_JUDGE, retrieval_k=EVAL_RETRIEVAL_K):
+             judge=DEFAULT_JUDGE, retrieval_k=EVAL_RETRIEVAL_K,
+             mode="rag"):
     with open(eval_path, encoding="utf-8") as f:
         entries = json.load(f)
     if limit:
@@ -208,6 +274,12 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         except Exception as exc:
             _warn(f"reranker warmup failed (will fall back to RRF): {exc}")
 
+    agent_pipe = None
+    if mode == "agent":
+        from agent.pipeline import AgentPipeline
+        agent_pipe = AgentPipeline()
+        _ok("agentic pipeline ready (Gemini router + sufficiency loop)")
+
     per_query = []
     latencies = []
     for i, entry in enumerate(entries, start=1):
@@ -216,10 +288,55 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         expected = set(entry.get("expected_books") or [])
         t0 = time.time()
 
-        # 1. retrieval (embedding via LM Studio; FAISS+BM25 hybrid)
-        results = rag_pipeline.hybrid_search(question, k=retrieval_k,
-                                             mode=config.DEFAULT_SEARCH_MODE)
-        t_search = time.time() - t0
+        agent_extra = {}
+        agent_error = None
+        if mode == "agent":
+            # 1+2. AgentPipeline: route -> filtered retrieve -> sufficiency
+            # (<=1 retry) -> streamed grounded answer / strict refusal.
+            try:
+                a = run_agent_entry(agent_pipe, entry)
+            except Exception as exc:  # noqa: BLE001 - keep the run alive
+                agent_error = f"{type(exc).__name__}: {exc}"[:300]
+                _warn(f"{qid}: agent pipeline failed: {agent_error}")
+                err_backend = getattr(exc, "backend_used", None)
+                err_backends = [err_backend] if err_backend else []
+                a = {"answer": "", "results": [], "refused_pipeline": False,
+                     "trace": {}, "backends": err_backends,
+                     "backend_used": err_backend or "error",
+                     "llm_calls": 0, "tokens": {}, "latency_s": 0.0,
+                     "ttft_s": None, "e2e_ttft_s": None,
+                     "fallback_contaminated":
+                         err_backend is not None and err_backend != "gemini"}
+            results = a["results"]
+            answer = a["answer"]
+            latency = a["latency_s"]
+            latencies.append(latency)
+            t_search = None
+            t_gen = None
+            backend = a["backend_used"]
+            gen_model = "+".join(sorted({
+                str(c.get("model")) for c in
+                (a["trace"].get("llm_calls") or []) if c.get("model")
+            })) or "agent"
+            agent_extra = {
+                "ttft_s": a["ttft_s"],
+                "e2e_ttft_s": a["e2e_ttft_s"],
+                "llm_calls": a["llm_calls"],
+                "tokens": a["tokens"],
+                "backends": a["backends"],
+                "refused_pipeline": a["refused_pipeline"],
+                "fallback_contaminated": a["fallback_contaminated"],
+                "router_output": a["trace"].get("router_output"),
+                "filters": a["trace"].get("filters"),
+                "retries": a["trace"].get("retries"),
+                "error": agent_error,
+            }
+        else:
+            # 1. retrieval (embedding via LM Studio; FAISS+BM25 hybrid)
+            results = rag_pipeline.hybrid_search(
+                question, k=retrieval_k,
+                mode=config.DEFAULT_SEARCH_MODE)
+            t_search = time.time() - t0
 
         ranked_books = []
         for rank, res in enumerate(results, start=1):
@@ -253,14 +370,18 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         page_hit5 = page_hit_at(5)
         page_hit10 = page_hit_at(min(10, len(results)))
 
-        # 2. answer generation (Gemini preferred; LM Studio fallback flagged)
-        prompt = prompt_template.build_prompt(question, results[:ANSWER_CONTEXT_K])
-        t_gen0 = time.time()
-        answer, backend, gen_model = generate_answer_with_fallback(
-            prompt, generator)
-        t_gen = time.time() - t_gen0
-        latency = time.time() - t0  # retrieval + generation (excludes judge)
-        latencies.append(latency)
+        if mode != "agent":
+            # 2. answer generation (Gemini preferred; LM Studio fallback
+            #    flagged). In agent mode the pipeline already produced the
+            #    answer above.
+            prompt = prompt_template.build_prompt(
+                question, results[:ANSWER_CONTEXT_K])
+            t_gen0 = time.time()
+            answer, backend, gen_model = generate_answer_with_fallback(
+                prompt, generator)
+            t_gen = time.time() - t_gen0
+            latency = time.time() - t0  # retrieval + generation (excludes judge)
+            latencies.append(latency)
 
         # 3. judge scoring (separate model)
         t_j0 = time.time()
@@ -295,18 +416,30 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             "generator_model": gen_model,
             "embedding_backend": "lm_studio",
             "latency_s": round(latency, 3),
-            "search_s": round(t_search, 3),
-            "generation_s": round(t_gen, 3),
+            "search_s": (round(t_search, 3)
+                         if t_search is not None else None),
+            "generation_s": (round(t_gen, 3)
+                             if t_gen is not None else None),
             "judge_s": round(t_judge, 3),
             "judge": verdict,
             "refusal_correct": refusal_ok,
+            "pipeline": mode,
         }
+        if mode == "agent":
+            rec.update(agent_extra)
+        else:
+            rec["fallback_contaminated"] = backend != "gemini"
         per_query.append(rec)
         _info(f"[{i}/{len(entries)}] {qid} {entry.get('category','?'):13s} "
               f"hit5={int(hit5)} hit10={int(hit10)} "
               f"faith={verdict.get('faithfulness')} corr={verdict.get('correctness')} "
               f"ref={verdict.get('refused')} backend={backend} "
-              f"lat={latency:.1f}s")
+              f"lat={latency:.1f}s"
+              + (f" ttft={rec.get('ttft_s'):.1f}s "
+                 f"e2e={rec.get('e2e_ttft_s'):.1f}s "
+                 f"calls={rec.get('llm_calls')}"
+                 if mode == "agent" and rec.get("ttft_s") is not None
+                 else ""))
 
     # ── aggregates ──
     scored = [r for r in per_query if not r["expect_refusal"]]
@@ -353,7 +486,30 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         "latency_p95_s": percentile(latencies, 95),
         "backend_counts": {},
         "by_category": {},
+        "pipeline": mode,
     }
+    # Milestone 5 agent-mode telemetry + fallback contamination flag.
+    ttfts = [r["ttft_s"] for r in per_query
+             if r.get("ttft_s") is not None]
+    summary["ttft_p50_s"] = percentile(ttfts, 50)
+    summary["ttft_p95_s"] = percentile(ttfts, 95)
+    e2e = [r["e2e_ttft_s"] for r in per_query
+           if r.get("e2e_ttft_s") is not None]
+    summary["e2e_ttft_p50_s"] = percentile(e2e, 50)
+    summary["e2e_ttft_p95_s"] = percentile(e2e, 95)
+    summary["llm_calls_total"] = sum(r.get("llm_calls", 0)
+                                   for r in per_query)
+    summary["llm_calls_mean"] = mean([r.get("llm_calls")
+                                      for r in per_query])
+    tok_tot = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+    for r in per_query:
+        for k in tok_tot:
+            tok_tot[k] += int((r.get("tokens") or {}).get(k, 0) or 0)
+    summary["tokens_total"] = tok_tot
+    summary["n_fallback_queries"] = sum(
+        1 for r in per_query if r.get("fallback_contaminated"))
+    summary["fallback_contaminated"] = bool(
+        summary["n_fallback_queries"])
     for r in per_query:
         summary["backend_counts"][r["backend_used"]] = \
             summary["backend_counts"].get(r["backend_used"], 0) + 1
@@ -370,6 +526,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
     out = {
         "eval_file": os.path.basename(eval_path),
+        "pipeline": mode,
         "generator_model": generator,
         "judge_model": judge,
         "retrieval_k": retrieval_k,
@@ -383,6 +540,10 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         json.dump(out, f, ensure_ascii=False, indent=2)
 
     _ok(f"wrote {out_path}")
+    if summary.get("fallback_contaminated"):
+        _warn(f"RUN CONTAMINATED: {summary['n_fallback_queries']} "
+              f"quer(ies) used LM Studio fallback "
+              f"(backend_counts={summary['backend_counts']})")
     print("\n=== SUMMARY ===")
     print(json.dumps(summary, indent=2, sort_keys=True))
     return out
@@ -402,6 +563,9 @@ def main():
                     help="Gemini judge model (must differ from generator)")
     ap.add_argument("--k", type=int, default=EVAL_RETRIEVAL_K,
                     help="retrieval depth for Hit@K")
+    ap.add_argument("--mode", choices=["rag", "agent"], default="rag",
+                    help="'rag' = M1-M3 pipeline; 'agent' = Milestone-5 "
+                         "AgentPipeline (router + sufficiency + streaming)")
     args = ap.parse_args()
 
     if args.generator == args.judge:
@@ -413,13 +577,18 @@ def main():
         os.path.join(BASE_DIR, args.out)
 
     print("=" * 62)
-    print("  RAG EVAL  |  book-level + page-level retrieval + answer quality")
+    print(f"  RAG EVAL  |  mode={args.mode} book-level + page-level "
+          f"retrieval + answer quality")
     print(f"  eval={os.path.basename(eval_path)} generator={args.generator} "
           f"judge={args.judge}")
     print("=" * 62)
-    run_eval(eval_path, out_path, limit=args.limit,
-             generator=args.generator, judge=args.judge,
-             retrieval_k=args.k)
+    out = run_eval(eval_path, out_path, limit=args.limit,
+                   generator=args.generator, judge=args.judge,
+                   retrieval_k=args.k, mode=args.mode)
+    if out["summary"].get("fallback_contaminated"):
+        print("\n[FAIL] eval run contaminated by LM Studio fallback; "
+              "results must not be used for milestone gates.", flush=True)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

@@ -428,7 +428,14 @@ def generate_structured(prompt: str, system: str | None = None, *,
         max_output_tokens=max_output_tokens, token_budget=token_budget,
         timeout_s=timeout_s, prefer_model=prefer_model, json_mode=True,
         allow_fallback=allow_fallback)
-    result["data"] = _parse_json_object(result["text"])
+    try:
+        result["data"] = _parse_json_object(result["text"])
+    except StructuredParseError as exc:
+        # Preserve backend metadata so callers can still flag fallback
+        # contamination even though the call failed.
+        exc.backend_used = result.get("backend_used")
+        exc.model = result.get("model")
+        raise
     return result
 
 

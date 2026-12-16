@@ -37,7 +37,16 @@ Query
 ├── embeddings/              # Parallel embedding with checkpointing
 ├── faiss_store/             # FAISS index + chunk metadata store
 ├── bm25_search/             # BM25 keyword index
-└── generation/              # Prompt builder + LM Studio LLM call
+├── generation/              # Prompt builder + LM Studio LLM call
+├── reranker/                # Milestone 3: cross-encoder rerank + page expansion
+├── agent/                   # Milestones 4-5: Gemini router, pipeline, CLI backend
+│   ├── llm_client.py        #   Gemini client w/ LM Studio fallback + streaming
+│   ├── profile.py           #   student profile (~/.ncert_rag/profile.json)
+│   ├── router.py            #   Gemini structured-JSON router + SessionMemory
+│   └── pipeline.py          #   route -> retrieve -> sufficiency -> answer
+├── agent_cli.py             # Milestone 5: interactive/single-query CLI
+├── eval.py                  # Eval harness (--mode rag|agent)
+└── scripts/                 # verify_m*.py milestone gate scripts
 ```
 
 ---
@@ -72,6 +81,44 @@ This extracts text from all PDFs, chunks them, embeds and indexes them. It resum
 python rag_pipeline.py "What is Newton's second law?"
 ```
 
+### Agentic RAG CLI (Milestone 5)
+
+`agent_cli.py` exposes the Gemini-powered agentic pipeline: a structured-JSON
+router resolves follow-ups and decides retrieval scope, filtered hybrid
+search + cross-encoder reranking + verbatim page expansion feed a streamed,
+grounded answer, and out-of-scope questions get a strict refusal.
+
+```bash
+python agent_cli.py "What is Ohm's law?"        # single query (streamed)
+python agent_cli.py                             # interactive chat (rolling memory)
+python agent_cli.py -q "Snell's law?" --grade 12 --subject Physics
+python agent_cli.py --trace                     # print router/filters/scores/tokens
+python agent_cli.py --show-profile              # show effective student profile
+```
+
+- `--grade` / `--subject` / `--stream` are **session-only** profile overrides;
+  the persisted profile lives at `~/.ncert_rag/profile.json`.
+- Interactive commands: `/help`, `/profile`, `/new` (reset memory),
+  `/trace` (toggle traces), `/quit`.
+- `--trace` prints the router JSON, retrieval filters, reranker scores,
+  retry count, `backend_used` per LLM call, and token cost.
+- All LLM calls go through Gemini (`agent/llm_client.py`) with automatic
+  LM Studio fallback; any fallback is flagged loudly in the output and in
+  `--trace` (`backend_used=lm_studio`).
+
+### Evaluation
+
+```bash
+python eval.py --eval eval_test.json --out eval_m5.json --mode agent
+```
+
+`--mode rag` (default) reproduces the M1-M3 benchmark; `--mode agent` runs
+the Milestone-5 pipeline and additionally logs `llm_calls`, token cost,
+TTFT and total latency per query. The judge model is fixed
+(`gemini-3.1-flash-lite`) across all runs. A run that used LM Studio
+fallback exits with code 2 and is flagged `fallback_contaminated` in the
+output JSON.
+
 ---
 
 ## Configuration
@@ -86,7 +133,9 @@ All tunable parameters live in [`config.py`](config.py):
 | `EMBED_WORKERS` | `4` | Parallel embedding threads |
 | `TOP_K` | `5` | Chunks returned to the LLM |
 | `HYBRID_ALPHA` | `0.5` | Semantic vs keyword weight |
-| `LLM_MODEL_NAME` | `qwen/qwen3-4b` | Chat model name in LM Studio |
+| `RERANK_ENABLED` | `True` | Cross-encoder rerank + page expansion (M3) |
+| `AGENT_SUFFICIENCY_THRESHOLD` | `-1.65` | Reranker score floor for answer sufficiency (M4b) |
+| `LLM_MODEL_NAME` | `qwen/qwen3-4b` | Chat model name in LM Studio (fallback only) |
 
 ---
 
