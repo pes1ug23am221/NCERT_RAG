@@ -127,6 +127,9 @@ class FakeSearch:
 
 
 def _pipeline(llm, search, **kw):
+    # Milestone 7 made the M3 fast path the default; these tests exercise
+    # the ROUTER path specifically, so the fast path is disabled here.
+    kw.setdefault("enable_fast_path", False)
     return AgentPipeline(llm=llm, search_fn=search, **kw)
 
 

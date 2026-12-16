@@ -33,6 +33,9 @@ All print() output is ASCII-only (Windows cp1252 safety).
 
 from __future__ import annotations
 
+import re
+from concurrent.futures import ThreadPoolExecutor
+
 import config
 
 from . import router as router_mod
@@ -42,6 +45,17 @@ from . import router as router_mod
 # logits, so the floor is negative.
 DEFAULT_SUFFICIENCY_THRESHOLD = -1.65
 MAX_RETRIES = 1
+
+# Milestone 7 fast path: M3 retrieval (hybrid_search + TinyBERT reranker +
+# verbatim page expansion) on the RAW query + a single streamed generation
+# is the default. The Gemini router is invoked only when one of the cheap
+# triggers below fires, or when fast-path retrieval confidence is low.
+#
+# Cheap score gate: when the best reranker score is FAR below the
+# sufficiency threshold the query is refused without any LLM call; when it
+# is merely below threshold (but not far below) the router gets a chance to
+# widen scope / rewrite queries.
+FAST_REFUSAL_MARGIN = 1.0
 REFUSAL_ANSWER = (
     "The NCERT textbooks in this collection do not cover this question, "
     "so I cannot answer it from the provided context."
@@ -195,6 +209,104 @@ def _merge_results(per_query_results: list[list[dict]],
     return merged[:top_n]
 
 
+# ── Milestone 7: cheap router-trigger detection ──────────────────────────────
+#
+# The Gemini router costs one extra LLM call, so it runs ONLY when a cheap
+# heuristic says the raw query cannot be trusted standalone:
+#   (a) follow_up    - SessionMemory non-empty AND the query is short or
+#                      elliptical (pronouns / references to prior turns);
+#   (b) multi_part   - multiple '?', comparison/difference markers, or an
+#                      'and'-joined question;
+#   (c) cross_grade  - explicit other-class intent (earlier class,
+#                      prerequisite, 'Class N', ...);
+#   (d) low_confidence - added later, AFTER fast-path retrieval, when the
+#                      best reranker score is below the sufficiency
+#                      threshold (but not far enough below to refuse).
+
+_CONVERSATIONAL_RE = re.compile(
+    r"^\s*(hi+|hello+|hey+|yo|thanks?|thank\s+you|bye+|good\s+"
+    r"(morning|afternoon|evening|night)|how\s+are\s+you|"
+    r"what\s+can\s+you\s+do|who\s+are\s+you)\b[\s.!?]*$",
+    re.IGNORECASE)
+
+_MULTIPART_RE = re.compile(
+    r"\b(compare|comparison|versus|vs\.?|differ|differs|difference|"
+    r"both)\b", re.IGNORECASE)
+
+_CROSS_GRADE_RE = re.compile(
+    r"\b(earlier\s+class|previous\s+class|prerequisite|foundational|"
+    r"class\s*\d{1,2}|grade\s*\d{1,2}|std\.?\s*\d{1,2})\b",
+    re.IGNORECASE)
+
+_FOLLOWUP_RE = re.compile(
+    r"\b(it|its|that|this|these|those|they|them|same|previous|earlier|"
+    r"above|discussed|also|too|what\s+about|how\s+about)\b",
+    re.IGNORECASE)
+
+
+def _is_conversational(query: str) -> bool:
+    """Cheap greeting/chitchat check so 'hi' never hits retrieval."""
+    q = query.strip()
+    return len(q.split()) <= 8 and bool(_CONVERSATIONAL_RE.match(q))
+
+
+def _is_multipart(query: str) -> bool:
+    q = query.strip()
+    if q.count("?") >= 2:
+        return True
+    if _MULTIPART_RE.search(q):
+        return True
+    # 'X and Y?' style compound questions.
+    return "?" in q and re.search(r"\band\b", q, re.IGNORECASE) is not None
+
+
+def _is_cross_grade(query: str) -> bool:
+    return _CROSS_GRADE_RE.search(query) is not None
+
+
+def _is_elliptical_followup(query: str) -> bool:
+    """Short query (<=8 words) or one full of pronouns/references."""
+    q = query.strip()
+    return len(q.split()) <= 8 or _FOLLOWUP_RE.search(q) is not None
+
+
+def _router_triggers(query: str,
+                     memory: "router_mod.SessionMemory | None") -> list[str]:
+    """Cheap pre-retrieval router triggers (conditions a-c). Condition (d),
+    low fast-path retrieval confidence, is decided after retrieval."""
+    triggers: list[str] = []
+    memory_active = bool(memory is not None and
+                         (memory.turns or memory.summary))
+    if memory_active and _is_elliptical_followup(query):
+        triggers.append("follow_up")
+    if _is_multipart(query):
+        triggers.append("multi_part")
+    if _is_cross_grade(query):
+        triggers.append("cross_grade")
+    return triggers
+
+
+def _best_score(results: list[dict]) -> float:
+    """Best reranker/score across results; -inf for an empty list."""
+    if not results:
+        return float("-inf")
+    return max((_result_score(r) for r in results), default=0.0)
+
+
+def _filters_match(a: dict, b: dict) -> bool:
+    """Filter-dict equality treating list values as unordered sets."""
+    if set(a.keys()) != set(b.keys()):
+        return False
+    for key in a:
+        va, vb = a[key], b[key]
+        if isinstance(va, list) and isinstance(vb, list):
+            if {str(x) for x in va} != {str(x) for x in vb}:
+                return False
+        elif va != vb:
+            return False
+    return True
+
+
 # ── prompts ──────────────────────────────────────────────────────────────────
 
 _ANSWER_SYSTEM = """You are a careful study assistant answering ONLY from \
@@ -270,11 +382,13 @@ class AgentPipeline:
                  threshold: float | None = None,
                  max_retries: int = MAX_RETRIES,
                  retrieval_k: int | None = None,
-                 context_k: int | None = None):
+                 context_k: int | None = None,
+                 enable_fast_path: bool = True):
         if llm is None:
             from . import llm_client as llm
         self.llm = llm
         self.search_fn = search_fn
+        self.enable_fast_path = bool(enable_fast_path)
         self.threshold = float(
             threshold if threshold is not None
             else getattr(config, "AGENT_SUFFICIENCY_THRESHOLD",
@@ -298,6 +412,76 @@ class AgentPipeline:
     def _retrieve(self, standalone_queries: list[str],
                   filters: dict) -> list[list[dict]]:
         return [self._search(q, filters) for q in standalone_queries]
+
+    def _route_and_retrieve(self, query: str, profile: dict,
+                            memory, trace: dict,
+                            spec_results: list[dict] | None = None,
+                            spec_filters: dict | None = None,
+                            speculate: bool = True
+                            ) -> tuple[dict, list[str], dict, list[list[dict]] | None]:
+        """Run the Gemini router and produce per-query retrieval results.
+
+        Speculative parallel retrieval (Milestone 7): a raw-query M3 search
+        with the fast-path (profile-default) filters is launched in a thread
+        CONCURRENTLY with the router call. Its result is reused only when the
+        router resolves to exactly ``[raw_query]`` AND the router-derived
+        filters match the fast-path filters; otherwise it is discarded and
+        retrieval runs normally for the standalone queries.
+
+        ``spec_results``/``spec_filters`` let the caller pass an
+        already-computed raw-query retrieval (the fast path ran it before
+        deciding confidence was low) so no duplicate search is issued.
+        ``speculate=False`` disables the parallel raw-query search
+        entirely (legacy always-route behaviour).
+
+        Returns ``(route_output, standalone, filters, per_query)`` where
+        ``per_query`` is None when ``needs_retrieval`` is False.
+        """
+        fast_filters = spec_filters if spec_filters is not None else \
+            build_filters({}, profile, grade_scope="same")
+
+        executor = ThreadPoolExecutor(max_workers=2)
+        future = None
+        if spec_results is None and speculate:
+            future = executor.submit(self._search, query, fast_filters)
+        try:
+            route_output = router_mod.route(
+                query, memory=memory, profile=profile, llm=self.llm)
+        finally:
+            executor.shutdown(wait=True)
+        if future is not None:
+            spec_results = future.result()
+
+        trace["router_output"] = {
+            k: route_output.get(k)
+            for k in ("needs_retrieval", "standalone_queries",
+                      "grade_scope", "subjects")
+        }
+        self._llm_call_meta(trace, {
+            "backend_used": route_output.get("router_backend", "gemini"),
+            "tokens": route_output.get("router_tokens", {}),
+        }, "route")
+
+        if not route_output.get("needs_retrieval"):
+            trace["speculative_reused"] = False
+            return route_output, [], {}, None
+
+        standalone = list(route_output["standalone_queries"]) or [query]
+        scope = route_output.get("grade_scope") or "same"
+        filters = build_filters(route_output, profile, grade_scope=scope)
+        trace["filters"].append(filters)
+
+        if (spec_results is not None
+                and speculate
+                and [str(q).strip() for q in standalone]
+                == [query.strip()]
+                and _filters_match(filters, fast_filters)):
+            trace["speculative_reused"] = True
+            return route_output, standalone, filters, [list(spec_results)]
+
+        trace["speculative_reused"] = False
+        return route_output, standalone, filters, \
+            self._retrieve(standalone, filters)
 
     def _llm_call_meta(self, trace: dict, result: dict, tag: str,
                        extra: dict | None = None) -> None:
@@ -392,6 +576,9 @@ class AgentPipeline:
         memory = memory if memory is not None else router_mod.SessionMemory()
 
         trace = {
+            "path": None,             # "fast" | "router"
+            "router_triggers": [],
+            "speculative_reused": False,
             "router_output": None,
             "filters": [],
             "reranker_scores": [],
@@ -402,33 +589,86 @@ class AgentPipeline:
             "llm_calls": [],
         }
 
-        # 1. ROUTE ---------------------------------------------------------
-        route_output = router_mod.route(
-            query, memory=memory, profile=profile, llm=self.llm)
-        trace["router_output"] = {
-            k: route_output.get(k)
-            for k in ("needs_retrieval", "standalone_queries",
-                      "grade_scope", "subjects")
-        }
-        self._llm_call_meta(trace, {
-            "backend_used": route_output.get("router_backend", "gemini"),
-            "tokens": route_output.get("router_tokens", {}),
-        }, "route")
+        # ── Milestone 7: M3 fast path is the DEFAULT ──────────────────────
+        # Cheap conversational bypass: greetings never touch retrieval.
+        triggers = _router_triggers(query, memory) \
+            if self.enable_fast_path else []
+        trace["router_triggers"] = list(triggers)
 
-        # 2/3. RETRIEVE + SUFFICIENCY (<=1 retry) ---------------------------
-        if not route_output.get("needs_retrieval"):
+        spec_results = spec_filters = None
+        if self.enable_fast_path and not triggers:
+            if _is_conversational(query):
+                trace["path"] = "fast"
+                answer, _done = self._collect_stream(
+                    query, _NO_RETRIEVAL_SYSTEM, trace, "answer", on_delta)
+                memory.add_turn(query, answer)
+                return {"answer": answer, "sources": [], "refused": False,
+                        "retrieved": [], "trace": trace}
+
+            # M3 fast path: raw query -> hybrid_search (RRF + TinyBERT
+            # reranker + verbatim page expansion) with profile-default
+            # filters (own class/subject, scope "same").
+            fast_filters = build_filters({}, profile, grade_scope="same")
+            trace["filters"].append(fast_filters)
+            results = self._search(query, fast_filters)
+            best = _best_score(results)
+            trace["path"] = "fast"
+            trace["reranker_scores"] = [
+                round(_result_score(r), 4) for r in results[:10]
+            ]
+            trace["sufficiency"] = {
+                "fast_path_best_score": (round(best, 4)
+                                         if best != float("-inf") else None),
+                "threshold": self.threshold,
+                "refusal_floor": self.threshold - FAST_REFUSAL_MARGIN,
+            }
+
+            # Cheap score-based refusal gate: FAR below threshold -> refuse
+            # with ZERO LLM calls (no router, no generation).
+            if best < self.threshold - FAST_REFUSAL_MARGIN:
+                memory.add_turn(query, REFUSAL_ANSWER)
+                return {"answer": REFUSAL_ANSWER, "sources": results,
+                        "refused": True, "retrieved": results,
+                        "trace": trace}
+
+            # Confident retrieval -> ONE streamed grounded generation.
+            if best >= self.threshold:
+                context = results[:self.context_k]
+                hist_note = memory.render_history(max_turns=4) \
+                    if memory.turns else ""
+                prompt = _build_answer_prompt(query, context, hist_note)
+                answer, _done = self._collect_stream(
+                    prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
+                memory.add_turn(query, answer)
+                return {"answer": answer, "sources": context,
+                        "refused": False, "retrieved": results,
+                        "trace": trace}
+
+            # (d) Low fast-path retrieval confidence -> escalate to the
+            # router, REUSING the retrieval we just ran as the speculative
+            # result (same raw query + same filters).
+            triggers.append("low_confidence")
+            trace["router_triggers"] = list(triggers)
+            spec_results, spec_filters = results, fast_filters
+
+        # ── Router path (triggered or fast_path disabled) ────────────────
+        trace["path"] = "router"
+        (route_output, standalone, filters, per_query) = \
+            self._route_and_retrieve(
+                query, profile, memory, trace,
+                spec_results=spec_results, spec_filters=spec_filters,
+                speculate=self.enable_fast_path)
+
+        # 2. NO-RETRIEVAL conversational answer ---------------------------
+        if per_query is None:
             answer, _done = self._collect_stream(
                 query, _NO_RETRIEVAL_SYSTEM, trace, "answer", on_delta)
             memory.add_turn(query, answer)
             return {"answer": answer, "sources": [], "refused": False,
                     "retrieved": [], "trace": trace}
 
-        standalone = list(route_output["standalone_queries"]) or [query]
+        # 3. RETRIEVE + SUFFICIENCY (<=1 retry) ---------------------------
         scope = route_output.get("grade_scope") or "same"
-        filters = build_filters(route_output, profile, grade_scope=scope)
-        trace["filters"].append(filters)
-
-        per_query = self._retrieve(standalone, filters)
         sufficient, suff = _is_sufficient(per_query, self.threshold)
 
         # AT MOST ONE retry: widen grade_scope, else rewrite queries.
@@ -490,7 +730,7 @@ def ask(query: str, **kwargs) -> dict:
     return AgentPipeline(**{
         k: v for k, v in kwargs.items()
         if k in ("llm", "search_fn", "threshold", "max_retries",
-                 "retrieval_k", "context_k")
+                 "retrieval_k", "context_k", "enable_fast_path")
     }).ask(query, **{
         k: v for k, v in kwargs.items()
         if k in ("profile", "memory", "on_delta")

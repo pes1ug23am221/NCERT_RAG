@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -53,6 +54,15 @@ DEFAULT_MAX_OUTPUT_TOKENS = 1024
 DEFAULT_TIMEOUT_S = 90
 LM_STUDIO_TIMEOUT_S = 120
 RETRY_JSON_SLEEP_S = 3.0
+
+# Milestone 7 fast failover: the TOTAL retry/backoff/pool-wait sleeping per
+# call is capped so a 503/timeout storm fails over to the next key or next
+# healthy model in MODELS instead of sleeping through the harness's
+# 15s/30s/60s backoff ladder on a single model.
+FAILOVER_WAIT_BUDGET_S = 10.0
+FAILOVER_BACKOFF_BASE_S = 1.0    # short exponential base for 5xx/timeout
+FAILOVER_BACKOFF_MAX_S = 3.0
+FAILOVER_BACKOFF_JITTER_S = 0.5
 
 _harness = None
 _pool = None
@@ -89,6 +99,29 @@ def _get_pool():
     if _pool is None:
         _load_harness()
     return _pool
+
+
+def _failover_sleep(seconds: float, deadline: float) -> bool:
+    """Sleep ``seconds`` only when it fits inside the failover budget.
+
+    ``deadline`` is a ``time.monotonic()`` timestamp. Returns True when the
+    full sleep happened; False means the remaining budget is too small, so
+    the caller should fail over to the next key/model immediately instead
+    of waiting. Total slept time per call never exceeds
+    ``FAILOVER_WAIT_BUDGET_S``.
+    """
+    remaining = deadline - time.monotonic()
+    if remaining <= 0 or seconds > remaining:
+        return False
+    time.sleep(seconds)
+    return True
+
+
+def _failover_backoff(attempt: int) -> float:
+    """Short exponential backoff + jitter for 5xx/timeout retries."""
+    base = min(FAILOVER_BACKOFF_BASE_S * 2 ** (attempt - 1),
+               FAILOVER_BACKOFF_MAX_S)
+    return base + random.uniform(0.0, FAILOVER_BACKOFF_JITTER_S)
 
 
 def get_daily_stats() -> dict:
@@ -183,6 +216,7 @@ def _gemini_generate(prompt: str, system: str | None = None,
     ]
     est_tokens = est_input + max_output_tokens
     last_exc: Exception | None = None
+    failover_deadline = time.monotonic() + FAILOVER_WAIT_BUDGET_S
 
     for model in models:
         rotations = 0
@@ -195,10 +229,18 @@ def _gemini_generate(prompt: str, system: str | None = None,
                 last_exc = exc
                 break
             if wait > 0:
+                if not _failover_sleep(wait, failover_deadline):
+                    print(f"  [wait-skip] pool wait {wait:4.1f}s exceeds "
+                          f"remaining failover budget "
+                          f"{max(failover_deadline - time.monotonic(), 0.0):.1f}s"
+                          f"  {lim.label} model={model} -> next model",
+                          flush=True)
+                    last_exc = TimeoutError(
+                        f"pool wait {wait:.1f}s exceeds failover budget")
+                    break
                 if wait >= 5.0:
                     print(f"  [wait] {wait:4.1f}s  {lim.label} model={model}",
                           flush=True)
-                time.sleep(wait)
 
             try:
                 text, usage = _call_api(
@@ -226,12 +268,17 @@ def _gemini_generate(prompt: str, system: str | None = None,
                 if exc.code in {500, 502, 503, 504}:
                     lim.record_rejected(model, str(exc.code))
                     genuine_attempts += 1
-                    backoff = min(gh.BASE_BACKOFF_S * 2 ** (genuine_attempts - 1),
-                                  gh.MAX_BACKOFF_S)
+                    backoff = _failover_backoff(genuine_attempts)
+                    if not _failover_sleep(backoff, failover_deadline):
+                        print(f"  [{exc.code}] {lim.label} model={model} "
+                              f"attempt={genuine_attempts}/{gh.MAX_RETRIES} "
+                              f"failover budget exhausted -> next model",
+                              flush=True)
+                        last_exc = exc
+                        break
                     print(f"  [{exc.code}] {lim.label} model={model} "
                           f"attempt={genuine_attempts}/{gh.MAX_RETRIES} "
-                          f"sleeping {backoff}s", flush=True)
-                    time.sleep(backoff)
+                          f"sleeping {backoff:.1f}s", flush=True)
                     last_exc = exc
                     continue
                 if exc.code in {400, 404}:
@@ -244,12 +291,17 @@ def _gemini_generate(prompt: str, system: str | None = None,
             except (TimeoutError, ConnectionError, OSError) as exc:
                 lim.record_rejected(model, "net")
                 genuine_attempts += 1
-                backoff = min(gh.BASE_BACKOFF_S * 2 ** (genuine_attempts - 1),
-                              gh.MAX_BACKOFF_S)
+                backoff = _failover_backoff(genuine_attempts)
+                if not _failover_sleep(backoff, failover_deadline):
+                    print(f"  [timeout] {lim.label} model={model} "
+                          f"attempt={genuine_attempts}/{gh.MAX_RETRIES} "
+                          f"failover budget exhausted -> next model: {exc}",
+                          flush=True)
+                    last_exc = exc
+                    break
                 print(f"  [timeout] {lim.label} model={model} "
                       f"attempt={genuine_attempts}/{gh.MAX_RETRIES} "
-                      f"sleeping {backoff}s: {exc}", flush=True)
-                time.sleep(backoff)
+                      f"sleeping {backoff:.1f}s: {exc}", flush=True)
                 last_exc = exc
                 continue
             except json.JSONDecodeError as exc:
@@ -258,8 +310,12 @@ def _gemini_generate(prompt: str, system: str | None = None,
                 print(f"  [bad JSON] {lim.label} model={model} "
                       f"attempt={genuine_attempts}: {exc}", flush=True)
                 last_exc = exc
-                if genuine_attempts < gh.MAX_RETRIES:
-                    time.sleep(RETRY_JSON_SLEEP_S)
+                if genuine_attempts < gh.MAX_RETRIES and not _failover_sleep(
+                        RETRY_JSON_SLEEP_S, failover_deadline):
+                    print(f"  [bad JSON] {lim.label} model={model} "
+                          f"failover budget exhausted -> next model",
+                          flush=True)
+                    break
                 continue
 
             lim.record_success(model, usage.get("totalTokenCount", 0))
@@ -470,6 +526,7 @@ def _stream_gemini(prompt: str, system: str | None,
     ]
     est_tokens = est_input + max_output_tokens
     last_exc: Exception | None = None
+    failover_deadline = time.monotonic() + FAILOVER_WAIT_BUDGET_S
     user_text = prompt if not system else f"{system}\n\n{prompt}"
 
     for model in models:
@@ -479,7 +536,10 @@ def _stream_gemini(prompt: str, system: str | None,
             last_exc = exc
             continue
         if wait > 0:
-            time.sleep(wait)
+            if not _failover_sleep(wait, failover_deadline):
+                last_exc = TimeoutError(
+                    f"pool wait {wait:.1f}s exceeds failover budget")
+                continue
         url = (f"{gh.API_BASE}/{model}:streamGenerateContent"
                f"?alt=sse&key={lim.key}")
         payload = {
