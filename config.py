@@ -84,6 +84,11 @@ EXPANSION_ENABLED       = True
 EXPANSION_PAGE_WINDOW   = 1      # +/- pages around each hit's pdf_idx
 EXPANSION_MAX_RESULTS   = 40
 
+# ---- Milestone 4b: agentic pipeline ----
+AGENT_SUFFICIENCY_THRESHOLD = -1.65  # reranker score floor (tuned on eval_tune.json)
+AGENT_RETRIEVAL_K         = 10      # hybrid_search k per standalone query
+AGENT_CONTEXT_K           = 5       # page-level excerpts fed to the answer LLM
+
 # ---- Keyword Search (BM25) ----
 BM25_K1 = 1.5
 BM25_B  = 0.75
