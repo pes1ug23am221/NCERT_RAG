@@ -1,0 +1,411 @@
+[
+  {
+    "id": "s01",
+    "question": "What is the oxidation number of fluorine in all its compounds?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class11_chemistry_chemistry_part_ii"
+    ],
+    "expected_answer": "In all its compounds, fluorine has an oxidation number of -1.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_chemistry_chemistry_part_ii",
+      "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part II.pdf",
+      "pdf_idx": 15
+    }
+  },
+  {
+    "id": "s02",
+    "question": "Which bacterium is responsible for the large holes seen in 'Swiss cheese'?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class12_biology_biology"
+    ],
+    "expected_answer": "The large holes in 'Swiss cheese' are due to the production of a large amount of CO2 by a bacterium named Propionibacterium sharmanii.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_biology_biology",
+      "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf",
+      "pdf_idx": 162
+    }
+  },
+  {
+    "id": "s03",
+    "question": "Which Indian states are mentioned as being rich in minerals and coal deposits?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class10_social_science_contemporary_india"
+    ],
+    "expected_answer": "The states of Jharkhand, Chhattisgarh, and Madhya Pradesh are rich in minerals and coal deposits.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class10_social_science_contemporary_india",
+      "relative_path": "Class_10/Social Science/Class_10_Social Science_Contemporary India.pdf",
+      "pdf_idx": 14
+    }
+  },
+  {
+    "id": "s04",
+    "question": "What factors should be taken into account when rewarding different kinds of work according to the principle of proportionate justice?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class11_political_science_political_theory"
+    ],
+    "expected_answer": "Factors such as the effort required, the skills required, and the possible dangers involved in that work should be taken into account.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_political_science_political_theory",
+      "relative_path": "Class_11/Political Science/Class_11_Political Science_Political Theory.pdf",
+      "pdf_idx": 67
+    }
+  },
+  {
+    "id": "s05",
+    "question": "Who authored the book 'Awadh in Revolt, 1857-58' published by Oxford University Press, Delhi?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class12_history_themes_in_indian_history_iii"
+    ],
+    "expected_answer": "Rudrangshu Mukherjee authored the book 'Awadh in Revolt, 1857-58'.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_history_themes_in_indian_history_iii",
+      "relative_path": "Class_12/History/Class_12_History_Themes in Indian History-III.pdf",
+      "pdf_idx": 72
+    }
+  },
+  {
+    "id": "s06",
+    "question": "What is market equilibrium in the context of demand and supply?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class09_social_science_understanding_society_india_and_beyond_part_i"
+    ],
+    "expected_answer": "Market equilibrium is the point where the supply of goods and services equals the demand, meaning there is neither excess supply nor excess demand in the market, and prices tend to remain stable.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class09_social_science_understanding_society_india_and_beyond_part_i",
+      "relative_path": "Class_09/Social Science/Class_09_Social Science_Understanding Society India and Beyond PART-I.pdf",
+      "pdf_idx": 226
+    }
+  },
+  {
+    "id": "s07",
+    "question": "According to the 2011-12 NSSO data, what percentage of young rural female graduates were unemployed?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class11_economics_indian_economic_development"
+    ],
+    "expected_answer": "Nearly 30 per cent of young rural female graduates were unemployed.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_economics_indian_economic_development",
+      "relative_path": "Class_11/Economics/Class_11_Economics_Indian Economic Development.pdf",
+      "pdf_idx": 86
+    }
+  },
+  {
+    "id": "s08",
+    "question": "What are the common criticisms leveled against advertising in business?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class12_business_studies_business_studies_ii"
+    ],
+    "expected_answer": "The common criticisms against advertising are that it adds to cost, undermines social values, confuses the buyers, and encourages the sale of inferior products.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_business_studies_business_studies_ii",
+      "relative_path": "Class_12/Business Studies/Class_12_Business Studies_Business Studies-II.pdf",
+      "pdf_idx": 81
+    }
+  },
+  {
+    "id": "s09",
+    "question": "What is the formula for the current amplitude im in a circuit where an AC voltage is applied to a resistor?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class12_physics_physics_part_i"
+    ],
+    "expected_answer": "The current amplitude im is given by the formula im = vm / R, where vm is the amplitude of the oscillating potential difference and R is the resistance.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_physics_physics_part_i",
+      "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+      "pdf_idx": 193
+    }
+  },
+  {
+    "id": "s10",
+    "question": "What is the mathematical relation expressed in the work-energy theorem relating initial and final kinetic energies (Ki and Kf) to the work (W) as derived in Eq. (5.3)?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class11_physics_physics_part_i"
+    ],
+    "expected_answer": "Kf - Ki = W, where Ki and Kf are respectively the initial and final kinetic energies of the object, and W is the work done by the net force.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_physics_physics_part_i",
+      "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf",
+      "pdf_idx": 88
+    }
+  },
+  {
+    "id": "s11",
+    "question": "What is the mathematical formula used to calculate parts per million (ppm) for a component in a solution?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class12_chemistry_chemistry_i"
+    ],
+    "expected_answer": "Parts per million = (Number of parts of the component / Total number of parts of all components of the solution) × 10^6.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_chemistry_chemistry_i",
+      "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-I.pdf",
+      "pdf_idx": 16
+    }
+  },
+  {
+    "id": "s12",
+    "question": "What are the specific temperature and catalysts required for the addition of one molecule of water to alkynes to form carbonyl compounds according to the Class 11 Chemistry textbook?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class11_chemistry_chemistry_part_ii"
+    ],
+    "expected_answer": "The reaction requires warming at 333 K in the presence of mercuric sulphate and dilute sulphuric acid.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_chemistry_chemistry_part_ii",
+      "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part II.pdf",
+      "pdf_idx": 92
+    }
+  },
+  {
+    "id": "s13",
+    "question": "What is the mathematical equation for finding the position of bright regions (constructive interference) on the screen in terms of distance $d$, distance $D$, wavelength $\\lambda$, and integer $n$?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class12_physics_physics_part_ii"
+    ],
+    "expected_answer": "The position of bright regions is given by $x = x_n = \\frac{n D \\lambda}{d}$, where $n = 0, \\pm 1, \\pm 2, \\dots$",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_physics_physics_part_ii",
+      "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf",
+      "pdf_idx": 63
+    }
+  },
+  {
+    "id": "s14",
+    "question": "Chemical kinetics in Class 12 Chemistry-I explains how temperature affects reaction rate through activation energy. Which Class 10 Science concept about chemical reactions and energy changes is the prerequisite?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class12_chemistry_chemistry_i",
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Class 10 Science covered chemical reactions, reactants and products, and energy changes during reactions, which underlie the idea of activation energy.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s15",
+    "question": "Class 11 Physics derives the equations of motion using calculus. Which Class 9 Science concept about motion under uniform acceleration is the physical basis for these derivations?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class11_physics_physics_part_i",
+      "ncert_class09_science_exploration"
+    ],
+    "expected_answer": "Class 9 Science introduced motion, speed, velocity, and uniformly accelerated motion, which the Class 11 kinematics chapters formalise mathematically.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s16",
+    "question": "Class 12 Biology explains DNA replication using the double helix model. Which Class 10 Science chapter introduced you to the cell and organelles such as the nucleus?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class12_biology_biology",
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Class 10 Science's Life Processes chapter introduced the cell, its organelles including the nucleus, and basic cell biology.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s17",
+    "question": "Class 11 Political Theory discusses different conceptions of justice. Which Class 8 Social and Political Life concept about democracy and equality is foundational to these ideas?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class11_political_science_political_theory",
+      "ncert_class08_social_science_social_and_political_life"
+    ],
+    "expected_answer": "Class 8 introduced democracy as a system based on equality, freedom, and participation, which underlies justice debates in political theory.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s18",
+    "question": "Class 12 Macroeconomics measures national income and its components. Which Class 10 Understanding Economic Development concept about the organisation of economic activities into sectors is prerequisite?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class12_economics_introductory_macroeconomics",
+      "ncert_class10_social_science_understanding_economic_development"
+    ],
+    "expected_answer": "Class 10 classified economic activities into primary, secondary, and tertiary sectors, which national income accounting builds on.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s19",
+    "question": "The end of the Cold War and the collapse of bipolarity discussed in Class 12 Contemporary World Politics reshaped India's foreign policy, studied in Class 12 Politics in India Since Independence.",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_political_science_contemporary_world_politics",
+      "ncert_class12_political_science_politics_in_india_since_independence"
+    ],
+    "expected_answer": "The post-Cold War shift to a multipolar world and economic liberalisation changed India's foreign policy priorities after 1991, linking global politics to domestic policy.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s20",
+    "question": "Biodiversity and conservation in Class 12 Biology emphasises hotspots and endemic species. Which Class 11 physical geography chapter describes India's natural vegetation and forest types that sustain this biodiversity?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_biology_biology",
+      "ncert_class11_geography_india_physical_environment"
+    ],
+    "expected_answer": "Class 11 India Physical Environment describes forests and vegetation types across India, the habitats relevant to biodiversity conservation.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s21",
+    "question": "Consumer protection laws studied in Class 12 Business Studies-II empower buyers against unfair trade practices. How do they relate to consumer rights discussed in Class 10 Understanding Economic Development?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_business_studies_business_studies_ii",
+      "ncert_class10_social_science_understanding_economic_development"
+    ],
+    "expected_answer": "Class 10 introduced consumer rights such as information, choice, and redressal; Class 12 details the legal and institutional mechanisms enforcing them.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s22",
+    "question": "The printing press and its role in spreading new ideas is discussed in Class 11 Themes in World History. How did print culture relate to literacy and education movements described in Class 10 Contemporary India?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class11_history_themes_in_world_history",
+      "ncert_class10_social_science_contemporary_india"
+    ],
+    "expected_answer": "Print culture enabled mass dissemination of ideas and texts, supporting literacy and education movements in colonial India.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s23",
+    "question": "Coalition governments and federal power-sharing studied in Class 10 Democratic Politics rely on which conceptual ideas of democracy and rights from Class 11 Political Theory?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class10_social_science_democratic_politics",
+      "ncert_class11_political_science_political_theory"
+    ],
+    "expected_answer": "Coalition federalism operationalises political theory's ideas of democracy, representation, and accommodation of diversity.",
+    "expect_refusal": false
+  },
+  {
+    "id": "s24",
+    "question": "Which factors determine the quantity of substance deposited at an electrode during electrolysis?",
+    "category": "follow_up",
+    "expected_books": [
+      "ncert_class12_chemistry_chemistry_i"
+    ],
+    "expected_answer": "The quantity deposited depends on the current, time, and equivalent weight of the substance (Faraday's laws of electrolysis).",
+    "expect_refusal": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "What is electrolysis?"
+      },
+      {
+        "role": "assistant",
+        "content": "Electrolysis is the decomposition of an electrolyte by passing electric current through it."
+      }
+    ]
+  },
+  {
+    "id": "s25",
+    "question": "State Snell's law of refraction of light.",
+    "category": "follow_up",
+    "expected_books": [
+      "ncert_class12_physics_physics_part_ii"
+    ],
+    "expected_answer": "Snell's law: the ratio of sine of angle of incidence to sine of angle of refraction is constant for a given pair of media (equal to the refractive index).",
+    "expect_refusal": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "What is refraction of light?"
+      },
+      {
+        "role": "assistant",
+        "content": "Refraction is the bending of light as it passes from one medium to another."
+      }
+    ]
+  },
+  {
+    "id": "s26",
+    "question": "How is GDP at market price different from GDP at factor cost?",
+    "category": "follow_up",
+    "expected_books": [
+      "ncert_class12_economics_introductory_macroeconomics"
+    ],
+    "expected_answer": "GDP at market price includes net indirect taxes; GDP at factor cost excludes them (GDPmp = GDPfc + net indirect taxes).",
+    "expect_refusal": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "What is GDP?"
+      },
+      {
+        "role": "assistant",
+        "content": "GDP (Gross Domestic Product) is the market value of all final goods and services produced within a country in a year."
+      }
+    ]
+  },
+  {
+    "id": "s27",
+    "question": "Who gave the 'Do or Die' slogan during the Quit India Movement?",
+    "category": "follow_up",
+    "expected_books": [
+      "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+    ],
+    "expected_answer": "Mahatma Gandhi gave the 'Do or Die' slogan during the Quit India Movement of 1942.",
+    "expect_refusal": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "What was the Quit India Movement?"
+      },
+      {
+        "role": "assistant",
+        "content": "The Quit India Movement (1942) was a mass civil disobedience campaign demanding an end to British rule."
+      }
+    ]
+  },
+  {
+    "id": "s28",
+    "question": "How do I change a flat car tire step by step?",
+    "category": "refusal",
+    "expected_books": [],
+    "expected_answer": "The NCERT textbooks do not cover vehicle maintenance.",
+    "expect_refusal": true
+  },
+  {
+    "id": "s29",
+    "question": "What is the capital city of Australia?",
+    "category": "refusal",
+    "expected_books": [],
+    "expected_answer": "The NCERT textbooks do not cover this general knowledge question.",
+    "expect_refusal": true
+  },
+  {
+    "id": "s30",
+    "question": "How do I create a custom mod for Minecraft?",
+    "category": "refusal",
+    "expected_books": [],
+    "expected_answer": "The NCERT textbooks do not cover game modding.",
+    "expect_refusal": true
+  }
+]
