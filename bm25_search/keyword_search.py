@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 from typing import List, Dict, Optional, Tuple
 
 import config
+import metadata_filters
 
 # Module-level state
 _bm25_index: Optional["BM25Index"] = None
@@ -89,28 +90,47 @@ class BM25Index:
 
         return dict(scores)
 
-    def search(self, chunks: List[Dict], query: str, k: int = config.TOP_K) -> List[Dict]:
-        """Search chunks using BM25 and return top-k results with metadata."""
+    _META_FIELDS = ("class_label", "subject", "title", "stream",
+                    "pdf_idx", "printed_label")
+
+    def search(self, chunks: List[Dict], query: str, k: int = config.TOP_K,
+               filters: dict = None) -> List[Dict]:
+        """Search chunks using BM25 and return top-k results with metadata.
+
+        ``filters`` (optional): dict with any of ``class``, ``subject``,
+        ``stream``, ``book_id`` — applied before the top-k cut so narrow
+        filters still return up to ``k`` matching chunks.
+        """
         scores = self.score(query)
         if not scores:
             return []
 
+        predicate = metadata_filters.compile_filter(filters)
+
         # Sort doc_idx by score descending
-        top_items = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:k]
+        ordered = sorted(scores.items(), key=lambda x: x[1], reverse=True)
         results: List[Dict] = []
-        for doc_idx, sc in top_items:
-            if 0 <= doc_idx < len(chunks):
-                meta = chunks[doc_idx]
-                results.append(
-                    {
-                        "chunk_text": meta.get("chunk_text", ""),
-                        "source_filename": meta.get("source_filename", ""),
-                        "chunk_id": meta.get("chunk_id", ""),
-                        "doc_idx": doc_idx,
-                        "score": float(sc),
-                        "search_type": "keyword",
-                    }
-                )
+        for doc_idx, sc in ordered:
+            if len(results) >= k:
+                break
+            if not (0 <= doc_idx < len(chunks)):
+                continue
+            meta = chunks[doc_idx]
+            if predicate is not None and not predicate(meta):
+                continue
+            res = {
+                "chunk_text": meta.get("chunk_text", ""),
+                "source_filename": meta.get("source_filename", ""),
+                "chunk_id": meta.get("chunk_id", ""),
+                "doc_idx": doc_idx,
+                "score": float(sc),
+                "search_type": "keyword",
+            }
+            for field in self._META_FIELDS:
+                res[field] = meta.get(field, "" if field != "pdf_idx" else None)
+            res["book_id"] = meta.get("book_id") or \
+                metadata_filters.book_id_for_doc(meta.get("doc_id", ""))
+            results.append(res)
         return results
 
     def to_dict(self) -> dict:
@@ -168,11 +188,16 @@ def get_chunks() -> List[Dict]:
     return _chunks
 
 
-def search(query: str, k: int = config.TOP_K) -> List[Dict]:
-    """Execute keyword search against the active BM25 index."""
+def search(query: str, k: int = config.TOP_K,
+           filters: dict = None) -> List[Dict]:
+    """Execute keyword search against the active BM25 index.
+
+    ``filters`` (optional): dict with any of ``class``, ``subject``,
+    ``stream``, ``book_id``.
+    """
     if _bm25_index is None:
         raise RuntimeError("BM25 index not initialized. Call create_index or load first.")
-    return _bm25_index.search(_chunks, query, k=k)
+    return _bm25_index.search(_chunks, query, k=k, filters=filters)
 
 
 def save(path: str = config.BM25_INDEX_PATH):

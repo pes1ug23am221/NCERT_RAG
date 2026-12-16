@@ -1,6 +1,8 @@
 faiss-cpu
 numpy
 pypdf
+pymupdf
+pymupdf4llm
 rank-bm25
 tiktoken
 requests

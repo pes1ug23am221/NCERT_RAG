@@ -15,6 +15,7 @@ import numpy as np
 import faiss
 
 import config
+import metadata_filters
 
 # Module‑level state (initialized lazily).
 _index = None  # type: ignore
@@ -57,36 +58,90 @@ def add_chunks(chunks: List[Dict], embeddings: np.ndarray):
     _chunk_store.extend(chunks)
 
 
-def search(query_embedding: np.ndarray, k: int = config.TOP_K) -> List[Dict]:
+_META_FIELDS = ("class_label", "subject", "title", "stream",
+                "pdf_idx", "printed_label", "book_id")
+
+
+def _result_from_meta(meta: Dict, idx: int, score: float) -> Dict:
+    res = {
+        "chunk_text": meta["chunk_text"],
+        "source_filename": meta["source_filename"],
+        "chunk_id": meta["chunk_id"],
+        "doc_idx": int(idx),
+        "score": float(score),
+        "search_type": "semantic",
+    }
+    for field in _META_FIELDS:
+        if field == "book_id" and "book_id" not in meta:
+            res[field] = metadata_filters.book_id_for_doc(meta.get("doc_id", ""))
+        elif field in meta:
+            res[field] = meta[field]
+        else:
+            res[field] = "" if field != "pdf_idx" else None
+    return res
+
+
+def _filtered_search(query_embedding: np.ndarray, k: int,
+                     predicate) -> List[Dict]:
+    """Search with oversampling so narrow filters still return k hits.
+
+    First pass fetches ``max(k*10, k+100)`` candidates; if fewer than k
+    survive the filter, falls back to a full-index scan (exact).
+    """
+    n_total = _index.ntotal
+    first_k = min(n_total, max(k * 10, k + 100))
+    for attempt_k in (first_k, n_total):
+        if attempt_k <= 0:
+            return []
+        distances, indices = _index.search(query_embedding, attempt_k)
+        results: List[Dict] = []
+        for dist, idx in zip(distances[0], indices[0]):
+            if idx < 0 or idx >= len(_chunk_store):
+                continue
+            meta = _chunk_store[idx]
+            if predicate is not None and not predicate(meta):
+                continue
+            results.append(_result_from_meta(meta, idx, dist))
+            if len(results) >= k:
+                break
+        if len(results) >= k or attempt_k >= n_total:
+            return results
+    return results
+
+
+def search(query_embedding: np.ndarray, k: int = config.TOP_K,
+           filters: dict = None) -> List[Dict]:
     """Search the index with *query_embedding* and return the top‑k chunks.
 
-    The result dict contains ``chunk_text``, ``source_filename``, ``chunk_id``
-    and ``score`` (higher is better for inner‑product similarity).
+    The result dict contains ``chunk_text``, ``source_filename``, ``chunk_id``,
+    ``score`` (higher is better for inner‑product similarity) plus metadata
+    fields ``class_label``, ``subject``, ``title``, ``stream``, ``pdf_idx``
+    and ``printed_label``.
+
+    ``filters`` (optional): dict with any of ``class``, ``subject``,
+    ``stream``, ``book_id``. When supplied, oversampling/full-scan
+    guarantees up to ``k`` matching chunks are returned whenever ``k``
+    matches exist.
     """
     if _index is None:
         raise RuntimeError("FAISS index not loaded or created.")
-    if config.NORMALIZE_EMBEDDINGS:
-        faiss.normalize_L2(query_embedding)
     # Ensure query is 2‑D (FAISS expects shape (1, dim)).
     if query_embedding.ndim == 1:
         query_embedding = query_embedding[np.newaxis, :]
-    distances, indices = _index.search(query_embedding, k)
-    results: List[Dict] = []
-    for dist, idx in zip(distances[0], indices[0]):
-        if idx < 0 or idx >= len(_chunk_store):
-            continue
-        meta = _chunk_store[idx]
-        results.append(
-            {
-                "chunk_text": meta["chunk_text"],
-                "source_filename": meta["source_filename"],
-                "chunk_id": meta["chunk_id"],
-                "doc_idx": int(idx),
-                "score": float(dist),
-                "search_type": "semantic",
-            }
-        )
-    return results
+    if config.NORMALIZE_EMBEDDINGS:
+        faiss.normalize_L2(query_embedding)
+
+    predicate = metadata_filters.compile_filter(filters)
+    if predicate is None:
+        distances, indices = _index.search(query_embedding, k)
+        results: List[Dict] = []
+        for dist, idx in zip(distances[0], indices[0]):
+            if idx < 0 or idx >= len(_chunk_store):
+                continue
+            results.append(_result_from_meta(_chunk_store[idx], idx, dist))
+        return results
+
+    return _filtered_search(query_embedding, k, predicate)
 
 
 def get_chunks() -> List[Dict]:

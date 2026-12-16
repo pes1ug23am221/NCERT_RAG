@@ -183,6 +183,7 @@ def hybrid_search(
     k: int = None,
     mode: str = None,
     alpha: float = None,
+    filters: dict = None,
 ) -> list:
     """Search documents using hybrid, semantic, or keyword retrieval.
 
@@ -191,6 +192,8 @@ def hybrid_search(
         k: Number of top chunks to return.
         mode: "hybrid", "semantic", or "keyword".
         alpha: Weight for semantic search vs keyword search in hybrid mode (0.0 to 1.0).
+        filters: Optional dict with any of ``class``, ``subject``, ``stream``,
+            ``book_id`` to restrict retrieval to matching chunks.
 
     Returns:
         List of chunk dicts ranked by relevance.
@@ -206,16 +209,16 @@ def hybrid_search(
 
     if mode == "semantic":
         query_emb = emb_mod.embed_query(query)
-        return vector_store.search(query_emb, k)
+        return vector_store.search(query_emb, k, filters=filters)
 
     if mode == "keyword":
-        return keyword_search.search(query, k)
+        return keyword_search.search(query, k, filters=filters)
 
     if mode == "hybrid":
         pool_k = max(20, k * 3)
         query_emb = emb_mod.embed_query(query)
-        semantic_results = vector_store.search(query_emb, pool_k)
-        keyword_results = keyword_search.search(query, pool_k)
+        semantic_results = vector_store.search(query_emb, pool_k, filters=filters)
+        keyword_results = keyword_search.search(query, pool_k, filters=filters)
 
         # Reciprocal Rank Fusion (RRF)
         rrf_k = config.RRF_K
@@ -234,6 +237,9 @@ def hybrid_search(
                 "subject": res.get("subject", ""),
                 "title": res.get("title", ""),
                 "stream": res.get("stream", ""),
+                "pdf_idx": res.get("pdf_idx"),
+                "printed_label": res.get("printed_label", ""),
+                "book_id": res.get("book_id", ""),
                 "semantic_rank": rank,
                 "semantic_score": res["score"],
                 "keyword_rank": None,
@@ -253,6 +259,9 @@ def hybrid_search(
                     "subject": res.get("subject", ""),
                     "title": res.get("title", ""),
                     "stream": res.get("stream", ""),
+                    "pdf_idx": res.get("pdf_idx"),
+                    "printed_label": res.get("printed_label", ""),
+                    "book_id": res.get("book_id", ""),
                     "semantic_rank": None,
                     "semantic_score": None,
                     "keyword_rank": rank,
@@ -282,11 +291,17 @@ def rag_query(
     k: int = None,
     mode: str = None,
     alpha: float = None,
+    filters: dict = None,
 ) -> dict:
-    """Answer *query* and return a dict with ``answer``, ``sources``, ``query``."""
+    """Answer *query* and return a dict with ``answer``, ``sources``, ``query``.
+
+    ``filters`` is optional and backward-compatible: omitting it preserves
+    the Milestone-1 behaviour exactly.
+    """
     k = k or config.TOP_K
     search_mode = mode or config.DEFAULT_SEARCH_MODE
-    retrieved = hybrid_search(query, k=k, mode=search_mode, alpha=alpha)
+    retrieved = hybrid_search(query, k=k, mode=search_mode, alpha=alpha,
+                              filters=filters)
     prompt = prompt_template.build_prompt(query, retrieved)
     answer = generate.generate_answer(prompt)
     return {

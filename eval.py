@@ -1,8 +1,12 @@
 # eval.py
-"""Milestone 1 evaluation harness: book-level retrieval + answer quality.
+"""Milestone 1/2 evaluation harness: book-level + page-level retrieval
+and answer quality.
 
 Measures, per query in an eval JSON file:
-  - Book-level Hit@5 / Hit@10 (chunks have no page_no until M2)
+  - Book-level Hit@5 / Hit@10
+  - Page-level Hit@5 / Hit@10 (M2+: only for entries with ``source.pdf_idx``;
+    a hit requires the expected book AND the chunk's start page == gold
+    ``pdf_idx``)
   - Answer faithfulness & correctness, scored by a SEPARATE judge model
   - Refusal accuracy for out-of-scope queries
   - Latency p50 / p95 (retrieval + answer generation)
@@ -219,6 +223,26 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         hit5 = hit_at(5)
         hit10 = hit_at(min(10, len(ranked_books)))
 
+        # Page-level hit: gold page is entry["source"]["pdf_idx"] (0-based).
+        # A hit requires an expected book AND a chunk starting on that page.
+        gold_page = None
+        src = entry.get("source") or {}
+        if src.get("pdf_idx") is not None and expected:
+            gold_page = int(src["pdf_idx"])
+
+        def page_hit_at(k):
+            if gold_page is None:
+                return None
+            for rank, res in enumerate(results[:k], start=1):
+                bid = chunk_book_id(res, res.get("doc_idx", -1),
+                                    rel_map, fn_map)
+                if bid in expected and res.get("pdf_idx") == gold_page:
+                    return True
+            return False
+
+        page_hit5 = page_hit_at(5)
+        page_hit10 = page_hit_at(min(10, len(results)))
+
         # 2. answer generation (Gemini preferred; LM Studio fallback flagged)
         prompt = prompt_template.build_prompt(question, results[:ANSWER_CONTEXT_K])
         t_gen0 = time.time()
@@ -252,6 +276,9 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             "expect_refusal": bool(entry.get("expect_refusal")),
             "hit_at_5": hit5,
             "hit_at_10": hit10,
+            "page_hit_at_5": page_hit5,
+            "page_hit_at_10": page_hit10,
+            "gold_pdf_idx": gold_page,
             "retrieved_books": ranked_books,
             "answer": answer,
             "backend_used": backend,
@@ -280,6 +307,13 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             return None
         return sum(1 for r in subset if r[f"hit_at_{k}"]) / len(subset)
 
+    def agg_page_hit(k, subset):
+        vals = [r[f"page_hit_at_{k}"] for r in subset
+                if r.get(f"page_hit_at_{k}") is not None]
+        if not vals:
+            return None
+        return sum(1 for v in vals if v) / len(vals)
+
     faith = [r["judge"].get("faithfulness") for r in scored
              if r["judge"].get("faithfulness") is not None]
     corr = [r["judge"].get("correctness") for r in scored
@@ -293,6 +327,13 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         "hit_at_10": agg_hit(10, scored),
         "hit_at_5_all": agg_hit(5, per_query),
         "hit_at_10_all": agg_hit(10, per_query),
+        "page_hit_at_5": agg_page_hit(5, scored),
+        "page_hit_at_10": agg_page_hit(10, scored),
+        "page_hit_at_5_all": agg_page_hit(5, per_query),
+        "page_hit_at_10_all": agg_page_hit(10, per_query),
+        "n_page_queries": sum(
+            1 for r in per_query
+            if r.get("page_hit_at_5") is not None),
         "faithfulness_mean": mean(faith),
         "correctness_mean": mean(corr),
         "n_judged": len(faith),
@@ -313,6 +354,8 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             "n": len(sub),
             "hit_at_5": agg_hit(5, sub),
             "hit_at_10": agg_hit(10, sub),
+            "page_hit_at_5": agg_page_hit(5, sub),
+            "page_hit_at_10": agg_page_hit(10, sub),
         }
 
     out = {
@@ -336,7 +379,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
 
 def main():
-    ap = argparse.ArgumentParser(description="M1 RAG evaluation harness")
+    ap = argparse.ArgumentParser(description="RAG evaluation harness (book + page level)")
     ap.add_argument("--eval", default="eval_test.json",
                     help="eval JSON file (default: eval_test.json)")
     ap.add_argument("--out", default="eval_baseline.json",
@@ -360,7 +403,7 @@ def main():
         os.path.join(BASE_DIR, args.out)
 
     print("=" * 62)
-    print("  M1 EVAL  |  book-level retrieval + answer quality")
+    print("  RAG EVAL  |  book-level + page-level retrieval + answer quality")
     print(f"  eval={os.path.basename(eval_path)} generator={args.generator} "
           f"judge={args.judge}")
     print("=" * 62)
