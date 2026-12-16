@@ -30,6 +30,20 @@ Frozen held-out set: `eval_test.json` (30 queries: 8 single_book, 5 formula, 5 c
 
 Notes: TTFT/LLM-call/token metrics exist only for the agentic run (pre-M5 pipelines made a single non-streamed generation call). `e2e TTFT` additionally includes Gemini routing + filtered retrieval + sufficiency checks.
 
+## Proportion metrics — Wilson 95% CI
+
+Cells show `value [lo-hi]` (Wilson score 95% CI). Faithfulness CI is pooled over atomic claims; all others are binomial over queries.
+
+| Metric | baseline_v2 | m3_reranked | m5_agentic |
+|---|---|---|---|
+| Hit@5 (non-refusal) | 85.2% | 96.3% | 92.6% |
+| Hit@10 (non-refusal) | 96.3% | 96.3% | 92.6% |
+| Page Hit@5 (non-refusal) | 76.9% | 92.3% | 92.3% |
+| Page Hit@10 (non-refusal) | 84.6% | 92.3% | 92.3% |
+| Faithfulness (claim-pooled) | 100.0% | 77.8% | 70.4% |
+| Correctness (mean) | 70.4% | 77.8% | 74.1% |
+| Refusal accuracy | 66.7% | 66.7% | 100.0% |
+
 ## Per-category breakdown
 
 ### Hit@5

@@ -126,6 +126,43 @@ def main():
                  "routing + filtered retrieval + sufficiency checks.")
     lines.append("")
 
+    # ── Wilson 95% CIs for proportion metrics (Milestone 6) ──────────
+    # eval.py (M6+) stores each proportion metric's Wilson 95% CI under
+    # "<metric>_ci95" in the summary. Older run files lack the key -> n/a.
+    lines.append("## Proportion metrics — Wilson 95% CI")
+    lines.append("")
+    lines.append("Cells show `value [lo-hi]` (Wilson score 95% CI). "
+                 "Faithfulness CI is pooled over atomic claims; all others "
+                 "are binomial over queries.")
+    lines.append("")
+    lines.append("| Metric | baseline_v2 | m3_reranked | m5_agentic |")
+    lines.append("|---|---|---|---|")
+
+    def ci_cell(tag, key):
+        s = data[tag]["summary"]
+        v = s.get(key)
+        ci = s.get(key + "_ci95")
+        if v is None:
+            return "n/a"
+        base = _fmt(v, pct=True)
+        if isinstance(ci, (list, tuple)) and len(ci) == 2 and \
+                ci[0] is not None:
+            return f"{base} [{ci[0] * 100:.1f}-{ci[1] * 100:.1f}]"
+        return base
+
+    for key, label in [
+        ("hit_at_5", "Hit@5 (non-refusal)"),
+        ("hit_at_10", "Hit@10 (non-refusal)"),
+        ("page_hit_at_5", "Page Hit@5 (non-refusal)"),
+        ("page_hit_at_10", "Page Hit@10 (non-refusal)"),
+        ("faithfulness_mean", "Faithfulness (claim-pooled)"),
+        ("correctness_mean", "Correctness (mean)"),
+        ("refusal_accuracy", "Refusal accuracy"),
+    ]:
+        lines.append("| " + label + " | " + " | ".join(
+            ci_cell(tag, key) for tag, _fn, _d in RUNS) + " |")
+    lines.append("")
+
     # ── per-category breakdown ────────────────────────────────────────
     lines.append("## Per-category breakdown")
     lines.append("")

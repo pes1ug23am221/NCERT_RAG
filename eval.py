@@ -20,6 +20,12 @@ gemini_client.py (custom payloads through _get_pool()/KeyPool/MODELS) --
 NOT qwen/qwen3-4b and NOT gemini_harness.call_gemini(). The judge is a
 DIFFERENT model from MODELS, fixed for all milestones.
 
+Milestone 6: judge_answer() receives the EXACT full context given to the
+generator (no truncation), deterministic checks (false-refusal correctness,
+citations, required_keywords) run without the LLM, the LLM judge scores
+claim-level faithfulness + correctness at temperature=0.0, and all
+proportion metrics carry Wilson 95% confidence intervals.
+
 rag_pipeline.py, faiss_store/ and bm25_search/ are used read-only.
 All print() output is ASCII-only (Windows cp1252 safety).
 
@@ -31,7 +37,9 @@ Usage:
 
 import argparse
 import json
+import math
 import os
+import re
 import sys
 import time
 
@@ -46,10 +54,9 @@ from generation import prompt_template, generate  # noqa: E402
 # Generator and judge are DIFFERENT models, both from gemini_harness.MODELS.
 # The judge is fixed across all milestones for comparability.
 DEFAULT_GENERATOR = "gemini-3.5-flash-lite"
-# Judge must be a DIFFERENT model from the generator. gemini-3.1-flash-lite is
-# used because the non-lite flash models (e.g. gemini-3.8-flash) showed
-# repeated 503/timeout flakiness during M1 smoke tests.
-DEFAULT_JUDGE = "gemini-3.1-flash-lite"
+# Milestone 6: the judge is upgraded to a stronger non-lite flash model.
+# It must still differ from the generator.
+DEFAULT_JUDGE = "gemini-3.5-flash"
 EVAL_RETRIEVAL_K = 10   # deepest rank we score (Hit@10)
 ANSWER_CONTEXT_K = 5    # chunks fed to the generator (matches config.TOP_K)
 
@@ -97,6 +104,210 @@ def chunk_book_id(result, doc_idx, rel_map, fn_map):
     return fn_map.get(fn)
 
 
+# ── Milestone 6: deterministic checks + Wilson CI ────────────────────────────
+
+def _norm_text(s):
+    """Lowercase alphanumeric-only normalisation for label matching."""
+    return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
+
+
+def _citation_label(res):
+    """'[Book, p. N]' style label for one retrieval result.
+
+    Mirrors agent.pipeline._citation_label so the judge sees the same
+    citation strings the generator was shown.
+    """
+    title = (res.get("title") or "").strip()
+    label = (res.get("class_label") or "").strip()
+    book = title or res.get("source_filename") or "NCERT"
+    if label and label.lower() not in book.lower():
+        book = f"{label} {book}".strip()
+    page = res.get("printed_label")
+    if page in (None, ""):
+        page = res.get("pdf_idx")
+    if page in (None, ""):
+        return f"[{book}]"
+    return f"[{book}, p. {page}]"
+
+
+def _chunk_pages(res):
+    """All page identifiers a retrieved chunk can legitimately cite."""
+    pages = set()
+    for key in ("printed_label", "pdf_idx"):
+        v = res.get(key)
+        if v not in (None, ""):
+            pages.add(str(v).strip().lower())
+    return pages
+
+
+def _chunk_book_labels(res):
+    """Book-name candidates a retrieved chunk can legitimately cite."""
+    labels = []
+    for v in (res.get("title"), res.get("book_id"),
+              res.get("source_filename")):
+        if v:
+            labels.append(str(v))
+    cl = str(res.get("class_label") or "").strip()
+    ti = str(res.get("title") or "").strip()
+    if cl and ti:
+        labels.append(f"{cl} {ti}")
+    if cl:
+        labels.append(cl)
+    bid = str(res.get("book_id") or "")
+    if bid:
+        labels.append(bid.replace("_", " "))
+    return labels
+
+
+_PAGE_STORE = None
+
+
+def get_page_store():
+    """book_id -> {'names': [...], 'pages': set} from data/metadata.json
+    and data/pages/<book_id>.jsonl. Built once per process, read-only."""
+    global _PAGE_STORE
+    if _PAGE_STORE is not None:
+        return _PAGE_STORE
+    store = {}
+    meta_path = os.path.join(BASE_DIR, "data", "metadata.json")
+    pages_dir = os.path.join(BASE_DIR, "data", "pages")
+    try:
+        with open(meta_path, encoding="utf-8") as f:
+            meta = json.load(f)
+    except OSError:
+        meta = []
+    for b in meta:
+        bid = b.get("book_id")
+        names = [
+            str(b.get("title") or ""),
+            f"{b.get('class_label') or ''} {b.get('title') or ''}".strip(),
+            str(b.get("filename") or ""),
+            str(bid or "").replace("_", " "),
+        ]
+        pages = set()
+        pfile = os.path.join(pages_dir, f"{bid}.jsonl")
+        try:
+            with open(pfile, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except ValueError:
+                        continue
+                    for k in ("printed_label", "pdf_idx"):
+                        v = rec.get(k)
+                        if v not in (None, ""):
+                            pages.add(str(v).strip().lower())
+        except OSError:
+            pass
+        store[bid] = {"names": [n for n in names if n], "pages": pages}
+    _PAGE_STORE = store
+    return store
+
+
+def parse_citations(answer):
+    """Extract '[Book, p. N]' citations -> [{'book':..., 'page':...}]."""
+    cites = []
+    for m in re.finditer(r"\[([^\[\]]+)\]", answer or ""):
+        inner = m.group(1).strip()
+        mm = re.match(r"^(.*?),\s*p\.?\s*([A-Za-z0-9\-]+)\s*$",
+                      inner, re.S)
+        if mm:
+            cites.append({"book": mm.group(1).strip(),
+                          "page": mm.group(2).strip()})
+    return cites
+
+
+def _book_page_match(cited_book, cited_page, names, pages):
+    """True if (cited_book, cited_page) matches one of ``names``/``pages``."""
+    bn = _norm_text(cited_book)
+    pn = str(cited_page).strip().lower()
+    if not bn or pn not in {str(p).strip().lower() for p in pages}:
+        return False
+    for lab in names:
+        ln = _norm_text(lab)
+        if ln and (bn in ln or ln in bn):
+            return True
+    return False
+
+
+def check_citations(answer, context_chunks, page_store=None):
+    """Deterministic citation check: every '[Book, p. N]' in the answer
+    must match a retrieved chunk (book + page) or the page store."""
+    cites = parse_citations(answer)
+    rows = []
+    for c in cites:
+        valid = False
+        where = None
+        for res in context_chunks or []:
+            if not _book_page_match(c["book"], c["page"],
+                                    _chunk_book_labels(res),
+                                    _chunk_pages(res)):
+                continue
+            valid = True
+            where = "retrieved"
+            break
+        if not valid and page_store:
+            for book in page_store.values():
+                if _book_page_match(c["book"], c["page"],
+                                    book.get("names", []),
+                                    book.get("pages", set())):
+                    valid = True
+                    where = "page_store"
+                    break
+        rows.append({"book": c["book"], "page": c["page"],
+                     "valid": valid, "matched_in": where})
+    n_valid = sum(1 for r in rows if r["valid"])
+    return {"n_citations": len(rows), "n_valid": n_valid,
+            "citation_ok": n_valid == len(rows), "citations": rows}
+
+
+def check_required_keywords(entry, answer):
+    """Deterministic required_keywords check (case-insensitive regex,
+    plain substring fallback for invalid patterns)."""
+    kws = entry.get("required_keywords") or []
+    if not kws:
+        return {"required": 0, "found": [], "missing": [],
+                "keywords_ok": None}
+    text = answer or ""
+    found, missing = [], []
+    for kw in kws:
+        try:
+            ok = re.search(str(kw), text, re.IGNORECASE) is not None
+        except re.error:
+            ok = str(kw).lower() in text.lower()
+        (found if ok else missing).append(kw)
+    return {"required": len(kws), "found": found, "missing": missing,
+            "keywords_ok": not missing}
+
+
+def wilson_ci(k, n, z=1.96):
+    """Wilson score interval for a binomial proportion k/n.
+
+    Returns (lo, hi) at the given z (1.96 -> ~95%). (None, None) if n <= 0.
+    """
+    if not n or n <= 0:
+        return (None, None)
+    p = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    half = (z * math.sqrt(p * (1.0 - p) / n + z2 / (4.0 * n * n))
+            / denom)
+    return (max(0.0, center - half), min(1.0, center + half))
+
+
+def _ci_for_binary(vals):
+    """Wilson 95% CI for a list of boolean-ish values -> [lo, hi] | None."""
+    vals = [v for v in vals if v is not None]
+    if not vals:
+        return None
+    lo, hi = wilson_ci(sum(1 for v in vals if v), len(vals))
+    return None if lo is None else [round(lo, 4), round(hi, 4)]
+
+
 # ── LLM calls ────────────────────────────────────────────────────────────────
 
 def generate_answer_gemini(prompt, model):
@@ -119,42 +330,109 @@ def generate_answer_with_fallback(prompt, model):
         return generate.generate_answer(prompt), "lm_studio_fallback", "local"
 
 
-def judge_answer(entry, context_chunks, answer, judge_model):
-    """Score faithfulness/correctness/refusal with the separate judge model."""
+def judge_answer(entry, context_chunks, answer, judge_model,
+                 pipeline_refused=False, page_store=None):
+    """Score faithfulness/correctness/refusal with the separate judge model.
+
+    Milestone 6 changes:
+      - ``context_chunks`` are the EXACT chunks given to the generator;
+        their full ``chunk_text`` is passed to the judge with NO clipping.
+      - Deterministic checks (false-refusal correctness override, citation
+        check, required_keywords) are computed without the LLM.
+      - The LLM judge (temperature=0.0) scores claim-level faithfulness and
+        correctness against ``expected_answer_points`` (falling back to
+        ``expected_answer``). Refusals are excluded from faithfulness.
+    """
     ctx = "\n\n".join(
-        f"[{i+1}] {c.get('chunk_text','')[:1200]}"
+        f"[{i+1}] {c.get('chunk_text', '')}\n"
+        f"    Source: {_citation_label(c)}"
         for i, c in enumerate(context_chunks)
     )
+    points = entry.get("expected_answer_points")
+    if points is None:
+        ea = entry.get("expected_answer") or ""
+        points = [ea] if isinstance(ea, str) and ea.strip() else []
+    elif isinstance(points, str):
+        points = [points]
+    points_text = "\n".join(f"- {p}" for p in points) or "- (none provided)"
     prompt = (
         "You are grading a retrieval-augmented QA system for NCERT textbooks.\n\n"
         f"Student question: {entry['question']}\n"
-        f"Reference answer: {entry.get('expected_answer','')}\n\n"
+        f"Expected answer points:\n{points_text}\n\n"
         f"Retrieved textbook context:\n{ctx}\n\n"
         f"System answer:\n{answer}\n\n"
-        "Score the system answer and return ONLY a JSON object:\n"
-        '{"faithfulness": 0 or 1, "correctness": 0 or 1, '
-        '"refused": true or false, "notes": "one short sentence"}\n'
+        "First break the system answer into atomic factual claims. Then "
+        "return ONLY a JSON object:\n"
+        '{"claims": [{"text": "...", "faithful": true}], '
+        '"correctness": 0, "refused": false, "notes": "one short sentence"}\n'
         "Definitions:\n"
-        "- faithfulness=1 if the answer is grounded in the retrieved context "
-        "(no fabricated facts); 0 if it hallucinates or contradicts context.\n"
-        "- correctness=1 if it matches the reference answer's key facts; "
+        "- faithful=true only if the claim is supported by the retrieved "
+        "context; false if it hallucinates or contradicts the context.\n"
+        "- correctness=1 if the answer covers the expected answer points; "
         "0 otherwise. For out-of-scope questions where the correct behaviour "
         "is refusal, set correctness=1 when the system declines to answer.\n"
         "- refused=true if the answer declines to answer / states the "
-        "information is not in the textbooks.\n"
-        "- faithfulness/correctness may be 0 for a refusal; judge 'refused' "
-        "primarily for out-of-scope questions."
+        "information is not in the textbooks."
     )
     res = gemini_client.gemini_generate(
-        prompt, judge_model, temperature=0.0, max_output_tokens=400,
+        prompt, judge_model, temperature=0.0, max_output_tokens=800,
         json_mode=True,
     )
     gh = gemini_client._load_harness()
-    data = gh._parse_json_response(res["text"])
+    data = gh._parse_json_response(res["text"]) or {}
+
+    # Claim-level faithfulness: fraction of atomic claims supported by the
+    # retrieved context. Falls back to a scalar 'faithfulness' field.
+    claims = data.get("claims")
+    claim_rows = []
+    faithful_n = total_n = 0
+    if isinstance(claims, list):
+        for c in claims:
+            if not isinstance(c, dict):
+                continue
+            f = bool(c.get("faithful"))
+            claim_rows.append({"text": str(c.get("text", ""))[:200],
+                               "faithful": f})
+            total_n += 1
+            faithful_n += int(f)
+    if total_n:
+        faithfulness = faithful_n / total_n
+        fclaims = {"faithful": faithful_n, "total": total_n}
+    else:
+        fb = data.get("faithfulness")
+        faithfulness = int(bool(fb)) if fb is not None else None
+        fclaims = ({"faithful": int(bool(fb)), "total": 1}
+                   if fb is not None else None)
+
+    correctness = int(bool(data.get("correctness")))
+    refused = bool(pipeline_refused or data.get("refused"))
+    should_refuse = bool(entry.get("expect_refusal"))
+
+    # Deterministic rules (no LLM override):
+    #  - a non-refusal query that the pipeline/judge flags as refused is a
+    #    false refusal -> correctness forced to 0.
+    #  - refusals are excluded from the faithfulness mean.
+    false_refusal = bool(refused and not should_refuse)
+    if false_refusal:
+        correctness = 0
+    if refused:
+        faithfulness = None
+        fclaims = None
+
+    if parse_citations(answer) and page_store is None:
+        page_store = get_page_store()
+    citation_check = check_citations(answer, context_chunks, page_store)
+    keyword_check = check_required_keywords(entry, answer)
+
     return {
-        "faithfulness": int(bool(data.get("faithfulness"))),
-        "correctness": int(bool(data.get("correctness"))),
-        "refused": bool(data.get("refused")),
+        "faithfulness": faithfulness,
+        "correctness": correctness,
+        "refused": refused,
+        "claims": claim_rows,
+        "faithfulness_claims": fclaims,
+        "citation_check": citation_check,
+        "keyword_check": keyword_check,
+        "deterministic_false_refusal": false_refusal,
         "notes": str(data.get("notes", ""))[:300],
         "judge_model": res["model"],
     }
@@ -224,6 +502,9 @@ def run_agent_entry(pipe, entry):
     return {
         "answer": out.get("answer", ""),
         "results": list(out.get("retrieved") or []),
+        # ``sources`` is the exact context slice fed to the answer model
+        # (``retrieved`` is the wider merged list used for hit metrics).
+        "sources": list(out.get("sources") or []),
         "refused_pipeline": bool(out.get("refused")),
         "trace": out.get("trace") or {},
         "backends": backends,
@@ -300,7 +581,8 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
                 _warn(f"{qid}: agent pipeline failed: {agent_error}")
                 err_backend = getattr(exc, "backend_used", None)
                 err_backends = [err_backend] if err_backend else []
-                a = {"answer": "", "results": [], "refused_pipeline": False,
+                a = {"answer": "", "results": [], "sources": [],
+                     "refused_pipeline": False,
                      "trace": {}, "backends": err_backends,
                      "backend_used": err_backend or "error",
                      "llm_calls": 0, "tokens": {}, "latency_s": 0.0,
@@ -383,11 +665,20 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             latency = time.time() - t0  # retrieval + generation (excludes judge)
             latencies.append(latency)
 
-        # 3. judge scoring (separate model)
+        # 3. judge scoring (separate model). The judge sees the EXACT
+        #    context given to the generator: in agent mode that is
+        #    ``sources`` (the context_k slice); in rag mode it is the top
+        #    ANSWER_CONTEXT_K chunks. Full chunk_text, no clipping.
+        if mode == "agent":
+            judge_chunks = a.get("sources") or results[:ANSWER_CONTEXT_K]
+            pipeline_refused = bool(a.get("refused_pipeline"))
+        else:
+            judge_chunks = results[:ANSWER_CONTEXT_K]
+            pipeline_refused = False
         t_j0 = time.time()
         try:
-            verdict = judge_answer(entry, results[:ANSWER_CONTEXT_K],
-                                   answer, judge)
+            verdict = judge_answer(entry, judge_chunks, answer, judge,
+                                   pipeline_refused=pipeline_refused)
         except Exception as exc:
             _warn(f"{qid}: judge failed: {exc}")
             verdict = {"faithfulness": None, "correctness": None,
@@ -464,6 +755,17 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
     ref_ok = [r["refusal_correct"] for r in refusals
               if r["refusal_correct"] is not None]
 
+    # Milestone 6: Wilson 95% CIs for every proportion metric. Faithfulness
+    # is pooled at the claim level (faithful claims / total claims).
+    fclaims = [r["judge"].get("faithfulness_claims") or {}
+               for r in scored]
+    fc_faithful = sum(int(c.get("faithful", 0)) for c in fclaims)
+    fc_total = sum(int(c.get("total", 0)) for c in fclaims)
+    faith_ci = None
+    if fc_total:
+        lo, hi = wilson_ci(fc_faithful, fc_total)
+        faith_ci = [round(lo, 4), round(hi, 4)]
+
     summary = {
         "n_queries": len(per_query),
         "hit_at_5": agg_hit(5, scored),
@@ -482,6 +784,24 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         "n_judged": len(faith),
         "refusal_accuracy": (sum(ref_ok) / len(ref_ok)) if ref_ok else None,
         "n_refusal": len(refusals),
+        # Wilson 95% CIs ([lo, hi]) for all proportion metrics.
+        "hit_at_5_ci95": _ci_for_binary([r["hit_at_5"] for r in scored]),
+        "hit_at_10_ci95": _ci_for_binary([r["hit_at_10"] for r in scored]),
+        "hit_at_5_all_ci95": _ci_for_binary(
+            [r["hit_at_5"] for r in per_query]),
+        "hit_at_10_all_ci95": _ci_for_binary(
+            [r["hit_at_10"] for r in per_query]),
+        "page_hit_at_5_ci95": _ci_for_binary(
+            [r["page_hit_at_5"] for r in scored]),
+        "page_hit_at_10_ci95": _ci_for_binary(
+            [r["page_hit_at_10"] for r in scored]),
+        "page_hit_at_5_all_ci95": _ci_for_binary(
+            [r["page_hit_at_5"] for r in per_query]),
+        "page_hit_at_10_all_ci95": _ci_for_binary(
+            [r["page_hit_at_10"] for r in per_query]),
+        "correctness_mean_ci95": _ci_for_binary(corr),
+        "faithfulness_mean_ci95": faith_ci,
+        "refusal_accuracy_ci95": _ci_for_binary(ref_ok),
         "latency_p50_s": percentile(latencies, 50),
         "latency_p95_s": percentile(latencies, 95),
         "backend_counts": {},
