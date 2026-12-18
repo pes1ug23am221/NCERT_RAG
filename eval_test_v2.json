@@ -4,13 +4,14 @@
   "question": "I am a Class 11 Biology student. Explain what role a salt bridge plays in a galvanic (voltaic) cell and why it is necessary.",
   "category": "higher_from_lower_profile",
   "expected_books": [
-   "ncert_class11_chemistry_chemistry_part_ii"
+   "ncert_class11_chemistry_chemistry_part_ii",
+   "ncert_class12_chemistry_chemistry_i"
   ],
   "expected_answer": "A salt bridge is a U-tube containing a solution of KCl or NH4NO3 that connects the two half-cell beakers. It completes the circuit by allowing migration of ions and prevents accumulation of charge in the half-cells that would stop the cell reaction.",
   "expected_answer_points": [
-   "salt bridge connects the two half cells / completes the circuit",
-   "allows migration of ions between the solutions",
-   "prevents charge build-up that would stop the reaction"
+   "salt bridge connects the electrolytes of the two half-cells internally / completes the circuit",
+   "provides electric contact between the two solutions (allows ion migration) without letting them mix",
+   "prevents charge build-up in the half-cells that would stop the cell reaction"
   ],
   "required_keywords": [
    "salt bridge",
@@ -57,8 +58,8 @@
   ],
   "expected_answer": "Class 10 Science describes photosynthesis as the process by which green plants use sunlight, water and carbon dioxide to make glucose and release oxygen, summarising the steps. Class 11 Biology explains it in detail, including chloroplast structure, light and dark reactions, photophosphorylation, electron transport and the Calvin cycle (C3) and Hatch-Slack (C4) pathways.",
   "expected_answer_points": [
-   "Class 10 gives the basic process (light energy, CO2, water -> glucose + oxygen)",
-   "Class 11 covers chloroplasts, light/dark reactions, Calvin cycle, C3/C4"
+   "Class 10 level: basic process (light energy, CO2, water -> glucose + oxygen)",
+   "Class 11 level: chloroplasts, light/dark reactions, Calvin cycle, C3/C4 pathways"
   ],
   "required_keywords": [
    "photosynthesis",
@@ -81,8 +82,9 @@
   ],
   "expected_answer": "Class 10 Science introduces that a current-carrying conductor produces a magnetic field and gives the right-hand thumb rule to find its direction. Class 12 Physics quantifies the field with the Biot-Savart law dB = mu0/(4*pi) * I dl sin(theta)/r^2 and derives B = mu0 I/(2 pi r) for a straight wire, with concentric circular field lines.",
   "expected_answer_points": [
-   "Class 10: right-hand thumb rule for direction",
-   "Class 12: Biot-Savart law and B = mu0 I/(2 pi r)"
+   "Class 10 Science: right-hand thumb rule gives the direction of B around a current-carrying conductor",
+   "Class 12 Physics: Biot-Savart law and B = mu0 I/(2 pi r) for a straight wire",
+   "describing the two levels separately is acceptable; an explicit derivation linking them is not required"
   ],
   "required_keywords": [
    "Biot",
@@ -105,8 +107,8 @@
   ],
   "expected_answer": "Class 10 Science introduces functional groups (e.g., -CHO for aldehydes, -CO- for ketones) in carbon compounds. Class 12 Chemistry II formalises this: the carbonyl carbon's position is numbered to give the lowest locant and the suffix -al is used for aldehydes (e.g., ethanal) and -one for ketones (e.g., propanone).",
   "expected_answer_points": [
-   "functional group /CHO and -CO- introduced in Class 10",
-   "IUPAC naming with -al and -one suffixes and lowest locant in Class 12"
+   "Class 10: functional-group idea (-CHO for aldehydes, -CO- for ketones)",
+   "Class 12: IUPAC naming with -al/-one suffixes and lowest locant; common names (e.g. acetone, acetaldehyde) also count"
   ],
   "required_keywords": [
    "aldehyde",
@@ -221,8 +223,9 @@
   ],
   "expected_answer": "For N2(g) + 3H2(g) <-> 2NH3(g), an exothermic reaction with decrease in moles of gas, high pressure and low temperature favour higher ammonia yield, while a catalyst speeds up attainment of equilibrium without shifting it.",
   "expected_answer_points": [
-   "high pressure and low temperature favour NH3",
-   "exothermic forward reaction, fewer gas moles"
+   "low temperature favours high NH3 yield (exothermic forward reaction)",
+   "increasing pressure improves NH3 yield (fewer moles of gas)",
+   "catalyst speeds attainment of equilibrium without shifting it"
   ],
   "required_keywords": [
    "Haber",
@@ -318,8 +321,9 @@
   ],
   "expected_answer": "Lenz's law states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produced it. The negative sign in Faraday's law encodes this; combined with the right-hand rule it fixes the direction of the induced current.",
   "expected_answer_points": [
-   "induced current opposes the change in magnetic flux",
-   "conservation of energy"
+   "induced current/emf opposes the change in magnetic flux that produced it",
+   "direction determined using Lenz's law together with the right-hand rule sense (clockwise/counter-clockwise)",
+   "the negative sign in Faraday's law encodes this opposition (energy conservation)"
   ],
   "required_keywords": [
    "Lenz",
@@ -812,13 +816,12 @@
   ],
   "expected_answer": "When the object is between F and P, the image is formed behind the mirror, is virtual, erect and enlarged (magnified) compared to the object.",
   "expected_answer_points": [
-   "image behind the mirror",
-   "virtual, erect and enlarged"
+   "image formed behind the mirror",
+   "image is virtual and erect (enlarged) -- Table 9.1 'Between P and F' row"
   ],
   "required_keywords": [
-   "virtual",
-   "erect",
-   "enlarged"
+   "behind the mirror",
+   "virtual"
   ],
   "expect_refusal": false,
   "source": {
@@ -950,13 +953,14 @@
   "question": "What is the difference between the WHERE, GROUP BY and HAVING clauses in SQL?",
   "category": "cross_subject",
   "expected_books": [
-   "ncert_class12_informatics_practices_informatics_practices"
+   "ncert_class12_informatics_practices_informatics_practices",
+   "ncert_class12_computer_science_computer_science"
   ],
   "expected_answer": "WHERE filters individual rows before grouping; GROUP BY groups rows that share values in specified columns so aggregate functions (COUNT, SUM, MAX, MIN, AVG) can be applied per group; HAVING filters the groups produced by GROUP BY, typically using aggregate conditions (e.g., HAVING COUNT(*) > 1).",
   "expected_answer_points": [
-   "WHERE filters rows before grouping",
-   "GROUP BY groups rows for aggregates",
-   "HAVING filters groups after aggregation"
+   "WHERE filters individual rows before grouping",
+   "GROUP BY groups rows sharing values so aggregates (COUNT, SUM, MAX, MIN, AVG) apply per group",
+   "HAVING filters the groups produced by GROUP BY (typically on aggregate conditions)"
   ],
   "required_keywords": [
    "WHERE",

@@ -10,6 +10,7 @@ Usage:  python scripts/make_eval_comparison_v2.py
 """
 
 import json
+import math
 import os
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -63,6 +64,41 @@ def _cat_metric(data, cat, field):
         vals = [v for v in vals if v is not None]
         return sum(1 for v in vals if v) / len(vals) if vals else None
     return None
+
+
+def mcnemar_exact(b, c):
+    """Exact two-sided McNemar p-value for discordant pair counts.
+
+    ``b`` = queries correct under system A but wrong under B;
+    ``c`` = queries correct under B but wrong under A. Under the null the
+    discordants split 50/50, so p = 2 * P(X <= min(b,c)) for
+    X ~ Binomial(b+c, 0.5), capped at 1.0. Returns None when b + c == 0.
+    """
+    n = b + c
+    if n == 0:
+        return None
+    k = min(b, c)
+    tail = sum(math.comb(n, i) for i in range(k + 1))
+    return min(1.0, 2.0 * tail / (2 ** n))
+
+
+def _paired_correctness(d1, d2):
+    """Join two run dicts on query id; return per-id correctness pairs
+    (c1, c2) for non-refusal queries where both judges scored."""
+    m2 = {r.get("id"): r for r in d2.get("per_query", [])}
+    pairs = []
+    for r1 in d1.get("per_query", []):
+        if r1.get("expect_refusal"):
+            continue
+        r2 = m2.get(r1.get("id"))
+        if r2 is None or r2.get("expect_refusal"):
+            continue
+        c1 = (r1.get("judge") or {}).get("correctness")
+        c2 = (r2.get("judge") or {}).get("correctness")
+        if c1 is None or c2 is None:
+            continue
+        pairs.append((bool(c1), bool(c2)))
+    return pairs
 
 
 def main():
@@ -183,6 +219,26 @@ def main():
     ]:
         lines.append("| " + label + " | " + " | ".join(
             ci_cell(tag, key) for tag, _fn, _d in RUNS) + " |")
+    lines.append("")
+
+    # ── McNemar exact paired test (correctness, non-refusal queries) ──
+    lines.append("## Paired significance - McNemar exact test")
+    lines.append("")
+    lines.append("Discordant pairs on per-query judge correctness "
+                 "(non-refusal queries): `b` = agentic correct / other "
+                 "wrong, `c` = other correct / agentic wrong. p is the "
+                 "exact two-sided binomial p-value under p=0.5.")
+    lines.append("")
+    lines.append("| Comparison | n pairs | b | c | McNemar p |")
+    lines.append("|---|---|---|---|---|")
+    for other_tag in ("baseline_v2", "m3_reranked"):
+        pairs = _paired_correctness(data["v2_agentic"], data[other_tag])
+        b = sum(1 for a, o in pairs if a and not o)
+        c = sum(1 for a, o in pairs if o and not a)
+        p = mcnemar_exact(b, c)
+        lines.append("| v2_agentic vs {} | {} | {} | {} | {} |".format(
+            other_tag, len(pairs), b, c,
+            "n/a" if p is None else f"{p:.4f}"))
     lines.append("")
 
     # ── per-category breakdown ────────────────────────────────────────

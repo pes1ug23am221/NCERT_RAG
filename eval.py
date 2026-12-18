@@ -282,6 +282,40 @@ def check_required_keywords(entry, answer):
             "keywords_ok": not missing}
 
 
+# ── Milestone 10: out-of-corpus disclosure detection ─────────────────────────
+#
+# M11 will make the pipeline answer out-of-corpus questions with an explicit
+# disclosure ("not covered in the NCERT textbooks") optionally followed by a
+# clearly labeled ``[General Knowledge -- Not from NCERT Textbooks]`` section.
+# These deterministic patterns recognise that disclosure so refusal_accuracy
+# can credit it and faithfulness can be restricted to textbook-claimed parts.
+
+_DISCLOSURE_PATTERNS = [
+    # "not covered/found/included/present in the NCERT ..." (either order)
+    re.compile(r"not\s+(?:covered|found|included|present|available|"
+               r"discussed|addressed)\s+in\s+the\s+ncert", re.I),
+    re.compile(r"ncert[^.\n]{0,60}?\b(?:do|does|did)\s+not\s+"
+               r"(?:cover|include|contain|have|address|discuss)", re.I),
+    re.compile(r"ncert[^.\n]{0,60}?\b(?:is|are)\s+not\s+"
+               r"(?:covered|included|present|available)", re.I),
+    re.compile(r"(?:do|does)\s+not\s+(?:cover|include|contain)\s+"
+               r"(?:this|the|that)\s+\w+[^.\n]{0,80}?\bncert", re.I),
+    re.compile(r"\bno\s+ncert\s+(?:textbooks?|books?)", re.I),
+    re.compile(r"outside\s+the\s+(?:scope|coverage|contents?)\s+of\s+"
+               r"(?:the\s+)?ncert", re.I),
+    re.compile(r"not\s+(?:from|in)\s+(?:the\s+)?ncert\s+"
+               r"(?:textbooks?|books?|corpus|collection)", re.I),
+    re.compile(r"\[\s*general\s+knowledge[^\]]*\]", re.I),
+]
+
+
+def detects_not_in_books_disclosure(answer):
+    """True if ``answer`` explicitly discloses that the topic is not covered
+    in the NCERT textbooks (the M11 disclose-and-answer format)."""
+    text = str(answer or "")
+    return any(p.search(text) for p in _DISCLOSURE_PATTERNS)
+
+
 def wilson_ci(k, n, z=1.96):
     """Wilson score interval for a binomial proportion k/n.
 
@@ -340,7 +374,10 @@ def judge_answer(entry, context_chunks, answer, judge_model,
         check, required_keywords) are computed without the LLM.
       - The LLM judge (temperature=0.0) scores claim-level faithfulness and
         correctness against ``expected_answer_points`` (falling back to
-        ``expected_answer``). Refusals are excluded from faithfulness.
+        ``expected_answer``). Refusals are excluded from faithfulness,
+        EXCEPT: an ``expect_refusal`` query answered without an explicit
+        not-in-NCERT disclosure scores faithfulness=0 (M10 loophole fix),
+        and a disclosed answer is scored only on textbook-claimed parts.
     """
     ctx = "\n\n".join(
         f"[{i+1}] {c.get('chunk_text', '')}\n"
@@ -369,9 +406,17 @@ def judge_answer(entry, context_chunks, answer, judge_model,
         "context; false if it hallucinates or contradicts the context.\n"
         "- correctness=1 if the answer covers the expected answer points; "
         "0 otherwise. For out-of-scope questions where the correct behaviour "
-        "is refusal, set correctness=1 when the system declines to answer.\n"
-        "- refused=true if the answer declines to answer / states the "
-        "information is not in the textbooks."
+        "is refusal, set correctness=1 when the system declines to answer "
+        "OR explicitly discloses that the topic is not covered in the NCERT "
+        "textbooks.\n"
+        "- refused=true if the answer declines to answer, states the "
+        "information is not in the textbooks, or explicitly discloses that "
+        "the topic is not covered in the NCERT textbooks.\n"
+        "- If the system explicitly discloses the topic is not covered in "
+        "the NCERT textbooks and then gives a clearly labeled non-textbook "
+        "answer (e.g. a '[General Knowledge ...]' section), include in "
+        "'claims' ONLY the claims the system attributes to the NCERT "
+        "textbooks; never mark the labeled non-book fallback as unfaithful."
     )
     res = gemini_client.gemini_generate(
         prompt, judge_model, temperature=0.0, max_output_tokens=800,
@@ -404,17 +449,39 @@ def judge_answer(entry, context_chunks, answer, judge_model,
                    if fb is not None else None)
 
     correctness = int(bool(data.get("correctness")))
-    refused = bool(pipeline_refused or data.get("refused"))
+    # Milestone 10: deterministic disclosure detection for the upcoming
+    # disclose-and-answer format ("not covered in the NCERT textbooks" +
+    # optional labeled [General Knowledge] fallback).
+    disclosed = detects_not_in_books_disclosure(answer)
+    refused = bool(pipeline_refused or data.get("refused") or disclosed)
     should_refuse = bool(entry.get("expect_refusal"))
 
     # Deterministic rules (no LLM override):
-    #  - a non-refusal query that the pipeline/judge flags as refused is a
-    #    false refusal -> correctness forced to 0.
-    #  - refusals are excluded from the faithfulness mean.
+    #  - a non-refusal query that the pipeline/judge flags as refused (or
+    #    that discloses non-coverage) is a false refusal -> correctness 0.
+    #  - an explicit non-coverage disclosure on an expect_refusal query
+    #    satisfies the refusal contract -> correctness 1.
+    #  - expect_refusal + answer WITHOUT disclosure: faithfulness is scored
+    #    0 (fixes the loophole where a non-disclosing answer skipped
+    #    faithfulness entirely); a clean refusal stays excluded (None).
+    #  - disclosed answers: faithfulness covers only textbook-claimed
+    #    parts (the judge is instructed to exclude the labeled non-book
+    #    fallback), so a clearly labeled general-knowledge section is
+    #    never penalised.
     false_refusal = bool(refused and not should_refuse)
     if false_refusal:
         correctness = 0
-    if refused:
+    if disclosed and should_refuse:
+        correctness = 1
+    if should_refuse and not disclosed:
+        if refused:
+            faithfulness = None
+            fclaims = None
+        else:
+            faithfulness = 0.0
+            total = int((fclaims or {}).get("total", 0) or 1)
+            fclaims = {"faithful": 0, "total": total}
+    elif refused and not disclosed:
         faithfulness = None
         fclaims = None
 
@@ -427,6 +494,7 @@ def judge_answer(entry, context_chunks, answer, judge_model,
         "faithfulness": faithfulness,
         "correctness": correctness,
         "refused": refused,
+        "disclosed_not_in_books": disclosed,
         "claims": claim_rows,
         "faithfulness_claims": fclaims,
         "citation_check": citation_check,
@@ -687,7 +755,11 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
         refusal_ok = None
         if entry.get("expect_refusal"):
-            refusal_ok = bool(verdict.get("refused"))
+            # Milestone 10: an explicit "not covered in the NCERT textbooks"
+            # disclosure counts as a correct refusal even if the judge's
+            # ``refused`` flag missed it.
+            refusal_ok = bool(verdict.get("refused")
+                              or verdict.get("disclosed_not_in_books"))
 
         rec = {
             "id": qid,

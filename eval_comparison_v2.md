@@ -47,6 +47,15 @@ Cells show `value [lo-hi]` (Wilson score 95% CI).
 | Correctness (mean) | 70.7% [55.5-82.4] | 70.7% [55.5-82.4] | 61.0% [45.7-74.3] |
 | Refusal accuracy | 100.0% [61.0-100.0] | 100.0% [61.0-100.0] | 100.0% [61.0-100.0] |
 
+## Paired significance - McNemar exact test
+
+Discordant pairs on per-query judge correctness (non-refusal queries): `b` = agentic correct / other wrong, `c` = other correct / agentic wrong. p is the exact two-sided binomial p-value under p=0.5.
+
+| Comparison | n pairs | b | c | McNemar p |
+|---|---|---|---|---|
+| v2_agentic vs baseline_v2 | 41 | 1 | 5 | 0.2188 |
+| v2_agentic vs m3_reranked | 41 | 1 | 5 | 0.2188 |
+
 ## Per-category breakdown
 
 ### Hit@5
