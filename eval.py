@@ -344,23 +344,26 @@ def _ci_for_binary(vals):
 # ── LLM calls ────────────────────────────────────────────────────────────────
 
 def generate_answer_gemini(prompt, model):
-    """Answer via Gemini custom payload. Returns (answer, model_used)."""
+    """Answer via Gemini custom payload.
+    Returns (answer, model_used, total_tokens)."""
     res = gemini_client.gemini_generate(
         prompt, model, temperature=0.2, max_output_tokens=1024,
     )
-    return res["text"], res["model"]
+    return res["text"], res["model"], int(res.get("tokens") or 0)
 
 
 def generate_answer_with_fallback(prompt, model):
-    """Try Gemini; on failure fall back to local LM Studio (flagged)."""
+    """Try Gemini; on failure fall back to local LM Studio (flagged).
+    Returns (answer, backend, model_used, total_tokens)."""
     try:
-        text, used = generate_answer_gemini(prompt, model)
+        text, used, tokens = generate_answer_gemini(prompt, model)
         if text.strip():
-            return text, "gemini", used
+            return text, "gemini", used, tokens
         raise RuntimeError("empty Gemini response")
     except Exception as exc:
         _warn(f"Gemini generation failed ({exc}); falling back to LM Studio")
-        return generate.generate_answer(prompt), "lm_studio_fallback", "local"
+        return (generate.generate_answer(prompt), "lm_studio_fallback",
+                "local", 0)
 
 
 def judge_answer(entry, context_chunks, answer, judge_model,
@@ -638,6 +641,8 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
         agent_extra = {}
         agent_error = None
+        gen_llm_calls = 0
+        gen_tok = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
         if mode == "agent":
             # 1+2. AgentPipeline: route -> filtered retrieve -> sufficiency
             # (<=1 retry) -> streamed grounded answer / strict refusal.
@@ -698,6 +703,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
         hit5 = hit_at(5)
         hit10 = hit_at(min(10, len(ranked_books)))
+        hit12 = hit_at(min(12, len(ranked_books)))
 
         # Page-level hit: gold page is entry["source"]["pdf_idx"] (0-based).
         # A hit requires an expected book AND a chunk starting on that page.
@@ -718,6 +724,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
         page_hit5 = page_hit_at(5)
         page_hit10 = page_hit_at(min(10, len(results)))
+        page_hit12 = page_hit_at(min(12, len(results)))
 
         if mode != "agent":
             # 2. answer generation (Gemini preferred; LM Studio fallback
@@ -726,8 +733,11 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             prompt = prompt_template.build_prompt(
                 question, results[:ANSWER_CONTEXT_K])
             t_gen0 = time.time()
-            answer, backend, gen_model = generate_answer_with_fallback(
-                prompt, generator)
+            answer, backend, gen_model, gen_tokens = \
+                generate_answer_with_fallback(prompt, generator)
+            gen_llm_calls = 1
+            gen_tok = {"input_tokens": 0, "output_tokens": 0,
+                       "total_tokens": gen_tokens}
             t_gen = time.time() - t_gen0
             latency = time.time() - t0  # retrieval + generation (excludes judge)
             latencies.append(latency)
@@ -769,8 +779,10 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             "expect_refusal": bool(entry.get("expect_refusal")),
             "hit_at_5": hit5,
             "hit_at_10": hit10,
+            "hit_at_12": hit12,
             "page_hit_at_5": page_hit5,
             "page_hit_at_10": page_hit10,
+            "page_hit_at_12": page_hit12,
             "gold_pdf_idx": gold_page,
             "retrieved_books": ranked_books,
             "answer": answer,
@@ -786,6 +798,8 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             "judge": verdict,
             "refusal_correct": refusal_ok,
             "pipeline": mode,
+            "llm_calls": gen_llm_calls,
+            "tokens": gen_tok,
         }
         if mode == "agent":
             rec.update(agent_extra)
@@ -841,12 +855,16 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         "n_queries": len(per_query),
         "hit_at_5": agg_hit(5, scored),
         "hit_at_10": agg_hit(10, scored),
+        "hit_at_12": agg_hit(12, scored),
         "hit_at_5_all": agg_hit(5, per_query),
         "hit_at_10_all": agg_hit(10, per_query),
+        "hit_at_12_all": agg_hit(12, per_query),
         "page_hit_at_5": agg_page_hit(5, scored),
         "page_hit_at_10": agg_page_hit(10, scored),
+        "page_hit_at_12": agg_page_hit(12, scored),
         "page_hit_at_5_all": agg_page_hit(5, per_query),
         "page_hit_at_10_all": agg_page_hit(10, per_query),
+        "page_hit_at_12_all": agg_page_hit(12, per_query),
         "n_page_queries": sum(
             1 for r in per_query
             if r.get("page_hit_at_5") is not None),
@@ -858,18 +876,25 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         # Wilson 95% CIs ([lo, hi]) for all proportion metrics.
         "hit_at_5_ci95": _ci_for_binary([r["hit_at_5"] for r in scored]),
         "hit_at_10_ci95": _ci_for_binary([r["hit_at_10"] for r in scored]),
+        "hit_at_12_ci95": _ci_for_binary([r["hit_at_12"] for r in scored]),
         "hit_at_5_all_ci95": _ci_for_binary(
             [r["hit_at_5"] for r in per_query]),
         "hit_at_10_all_ci95": _ci_for_binary(
             [r["hit_at_10"] for r in per_query]),
+        "hit_at_12_all_ci95": _ci_for_binary(
+            [r["hit_at_12"] for r in per_query]),
         "page_hit_at_5_ci95": _ci_for_binary(
             [r["page_hit_at_5"] for r in scored]),
         "page_hit_at_10_ci95": _ci_for_binary(
             [r["page_hit_at_10"] for r in scored]),
+        "page_hit_at_12_ci95": _ci_for_binary(
+            [r["page_hit_at_12"] for r in scored]),
         "page_hit_at_5_all_ci95": _ci_for_binary(
             [r["page_hit_at_5"] for r in per_query]),
         "page_hit_at_10_all_ci95": _ci_for_binary(
             [r["page_hit_at_10"] for r in per_query]),
+        "page_hit_at_12_all_ci95": _ci_for_binary(
+            [r["page_hit_at_12"] for r in per_query]),
         "correctness_mean_ci95": _ci_for_binary(corr),
         "faithfulness_mean_ci95": faith_ci,
         "refusal_accuracy_ci95": _ci_for_binary(ref_ok),

@@ -81,24 +81,34 @@ This extracts text from all PDFs, chunks them, embeds and indexes them. It resum
 python rag_pipeline.py "What is Newton's second law?"
 ```
 
-### Agentic RAG CLI (Milestone 5)
+### Agentic RAG CLI (Milestone 5+)
 
 `agent_cli.py` exposes the Gemini-powered agentic pipeline: a structured-JSON
 router resolves follow-ups and decides retrieval scope, filtered hybrid
 search + cross-encoder reranking + verbatim page expansion feed a streamed,
-grounded answer, and out-of-scope questions get a strict refusal.
+grounded answer.
 
 Milestone 7 added a **fast path**: single-turn, single-subject queries with a
 strong pooled retrieval score are answered directly by the M3 pipeline without
 extra Gemini routing calls, cutting latency for the common case.
 
-Milestone 8 replaced the single sufficiency floor with **pooled evidence
-gating**: retrieval scores are pooled across sub-queries, and three bands are
-used - `pooled_max >= AGENT_ACCEPT_THRESHOLD` answers immediately,
-`[AGENT_REJECT_THRESHOLD, ACCEPT)` triggers one Gemini sufficiency check, and
-below REJECT the pipeline retries once then refuses. Thresholds
-(`-1.6397` / `-6.3698`) were ROC-calibrated on `eval_tune_v2.json`
-(see `tuning_roc_m8.md`).
+Milestone 11 finalized the pipeline behaviour:
+
+- **No TinyBERT hard veto** — the M8 ACCEPT/REJECT gate was removed; the only
+  pre-LLM skip fires when *both* dense cosine and BM25 scores are near zero.
+- **LLM query cleanup** — conversational/profile chatter is stripped and
+  typos/Hinglish normalized into clean search terms for FAISS+BM25, while the
+  original query + student profile still drive answer generation.
+- **Generous context** — `TOP_K = ANSWER_CONTEXT_K = 12` verbatim pages with
+  balanced slots across sub-queries.
+- **Disclose-and-answer** — out-of-corpus questions get an explicit
+  *"not covered in the NCERT textbooks"* disclosure, optionally followed by a
+  clearly labeled `[General Knowledge - Not from NCERT Textbooks]` answer.
+- **Grounded arithmetic & synthesis** — Gemini may apply retrieved formulas to
+  user-given numbers (steps + `[Book, p. N]` citations) and may add a labeled
+  `[Synthesis / Connecting Note]` bridging cross-book facts.
+- The A/B winner on the dev set was kept: **TinyBERT-L-2 top-12 rerank +
+  verbatim page expansion** (`RERANK_ENABLED=True`).
 
 ```bash
 python agent_cli.py "What is Ohm's law?"        # single query (streamed)
@@ -125,12 +135,38 @@ python eval.py --eval eval_test.json --out eval_m5.json --mode agent
 ```
 
 `--mode rag` (default) reproduces the M1-M3 benchmark; `--mode agent` runs
-the Milestone-5 pipeline and additionally logs `llm_calls`, token cost,
-TTFT and total latency per query. The requested judge model is
-`gemini-3.5-flash` (the actual model is recorded per query; Gemini quota
-failover can downgrade to a flash-lite variant). A run that used LM Studio
-fallback exits with code 2 and is flagged `fallback_contaminated` in the
-output JSON.
+the Milestone-5+ pipeline and additionally logs `llm_calls`, token cost,
+TTFT and total latency per query. A run that used LM Studio fallback is
+flagged `fallback_contaminated` in the output JSON.
+
+#### Milestone 13 sealed benchmark (`eval_test_v3.json`, 150 queries)
+
+Final 3-way comparison on the sealed held-out set (130 answerable +
+20 out-of-corpus incl. 10 near-domain refusals; zero overlap with the
+tune/dev v2 sets), all with **0 LM Studio fallback contamination**,
+generator `gemini-3.5-flash-lite`, judge `gemini-3.1-flash-lite`
+(425/450 judge calls; remainder failed over to other Gemini models,
+recorded per query):
+
+| Metric | `baseline` | `reranked` | `v3_agentic` |
+|---|---:|---:|---:|
+| Correctness (non-refusal) | 82.5% | 84.5% | 86.9% |
+| Hit@5 book (non-refusal) | 93.8% | 93.8% | 98.5% |
+| Hit@12 book (non-refusal) | 96.2% | 96.2% | 99.2% |
+| Page Hit@12 (non-refusal) | 68.5% | 73.1% | 69.2% |
+| Faithfulness (all non-disclosing) | 99.8% | 100.0% | 99.8% |
+| Disclosure accuracy (far + near) | 100% | 100% | 100% |
+| p50 / p95 total latency (s) | 1.4 / 2.7 | 2.1 / 3.2 | 3.7 / 7.0 |
+| p50 TTFT (s, streamed answer) | n/a | n/a | 1.0 |
+| LLM calls / query | 1.0 | 1.0 | 2.4 |
+
+Exact McNemar two-sided p-values on per-query correctness:
+`v3_agentic` vs `baseline` p=0.327, vs `reranked` p=0.557 — the
+agentic pipeline's correctness gain is **not statistically significant**
+on this set, though it roughly doubles retrieval depth quality
+(Hit@12 99.2% vs 96.2%) at ~2.4x LLM calls and ~2.5x p50 latency.
+Full tables with Wilson 95% CIs:
+[`eval_comparison_v3.md`](eval_comparison_v3.md).
 
 #### Milestone 9 sealed benchmark (`eval_test_v2.json`, 47 queries)
 
@@ -175,11 +211,9 @@ All tunable parameters live in [`config.py`](config.py):
 | `CHUNK_SIZE_TOKENS` | `200` | Tokens per chunk |
 | `CHUNK_OVERLAP_TOKENS` | `50` | Overlap between chunks |
 | `EMBED_WORKERS` | `4` | Parallel embedding threads |
-| `TOP_K` | `5` | Chunks returned to the LLM |
+| `TOP_K` | `12` | Chunks/pages retrieved & fed to the LLM (M11) |
 | `HYBRID_ALPHA` | `0.5` | Semantic vs keyword weight |
-| `RERANK_ENABLED` | `True` | Cross-encoder rerank + page expansion (M3) |
-| `AGENT_ACCEPT_THRESHOLD` | `-1.6397` | Pooled-evidence accept floor (M8, ROC-calibrated) |
-| `AGENT_REJECT_THRESHOLD` | `-6.3698` | Pooled-evidence reject floor (M8, ROC-calibrated) |
+| `RERANK_ENABLED` | `True` | TinyBERT cross-encoder rerank + page expansion (M3/M11 winner) |
 | `LLM_MODEL_NAME` | `qwen/qwen3-4b` | Chat model name in LM Studio (fallback only) |
 
 ---
