@@ -1,0 +1,1976 @@
+[
+  {
+    "id": "v3-012",
+    "question": "What is the difference between a primary key and a foreign key in a relational database?",
+    "gold_pdf_idx": 137,
+    "expected_books": [
+      "ncert_class12_computer_science_computer_science",
+      "ncert_class12_informatics_practices_informatics_practices"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "difference between primary key and foreign key in relational database",
+        "primary key vs foreign key SQL"
+      ],
+      "grade_scope": "any",
+      "subjects": [
+        "Computer Science",
+        "Informatics Practices"
+      ]
+    },
+    "n_subqueries": 2,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 146,
+        "printed": "137"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 136,
+        "printed": "125"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 146,
+        "printed": "137"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 136,
+        "printed": "125"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 159,
+        "printed": "150"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 149,
+        "printed": "138"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_informatics_practices_informatics_practices",
+        "pdf_idx": 29,
+        "printed": "20"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 184,
+        "printed": "173"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 148,
+        "printed": "137"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 140,
+        "printed": "129"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class12_informatics_practices_informatics_practices",
+        "pdf_idx": 34,
+        "printed": "25"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 161,
+        "printed": "152"
+      },
+      {
+        "i": 12,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 155,
+        "printed": "146"
+      },
+      {
+        "i": 13,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 150,
+        "printed": "141"
+      },
+      {
+        "i": 14,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 151,
+        "printed": "140"
+      },
+      {
+        "i": 15,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 134,
+        "printed": "123"
+      },
+      {
+        "i": 16,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 144,
+        "printed": "135"
+      },
+      {
+        "i": 17,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 144,
+        "printed": "135"
+      },
+      {
+        "i": 18,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 138,
+        "printed": "127"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 146,
+        "printed": "137"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 144,
+        "printed": "135"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 136,
+        "printed": "125"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 138,
+        "printed": "127"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 145,
+        "printed": "136"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 135,
+        "printed": "124"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 155,
+        "printed": "146"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 134,
+        "printed": "123"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 144,
+        "printed": "135"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_computer_science_computer_science",
+        "pdf_idx": 149,
+        "printed": "138"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class11_informatics_practices_informatics_practices",
+        "pdf_idx": 159,
+        "printed": "150"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class12_informatics_practices_informatics_practices",
+        "pdf_idx": 29,
+        "printed": "20"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-052",
+    "question": "What is the expression for the Lorentz force on a charge moving in electric and magnetic fields?",
+    "gold_pdf_idx": 127,
+    "expected_books": [
+      "ncert_class12_physics_physics_part_i"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "expression for Lorentz force on a charge moving in electric and magnetic fields"
+      ],
+      "grade_scope": "any",
+      "subjects": [
+        "Physics"
+      ]
+    },
+    "n_subqueries": 1,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 124,
+        "printed": "109"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 178,
+        "printed": "163"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 189,
+        "printed": "174"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 126,
+        "printed": "111"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 149,
+        "printed": "134"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 31,
+        "printed": "16"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 139,
+        "printed": "124"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 216,
+        "printed": "201"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 122,
+        "printed": "107"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 147,
+        "printed": "132"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 124,
+        "printed": "109"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 178,
+        "printed": "163"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 189,
+        "printed": "174"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 126,
+        "printed": "111"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 149,
+        "printed": "134"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 216,
+        "printed": "201"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 122,
+        "printed": "107"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 147,
+        "printed": "132"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 31,
+        "printed": "16"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 139,
+        "printed": "124"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-062",
+    "question": "What is the escape velocity from the Earth's surface in terms of g and R?",
+    "gold_pdf_idx": 151,
+    "expected_books": [
+      "ncert_class11_physics_physics_part_i"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "escape velocity from Earth surface in terms of g and R",
+        "gravitation escape velocity formula derivation"
+      ],
+      "grade_scope": "any",
+      "subjects": [
+        "Physics"
+      ]
+    },
+    "n_subqueries": 2,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 158,
+        "printed": "143"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 148,
+        "printed": "133"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 126,
+        "printed": "277"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 150,
+        "printed": "135"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 34,
+        "printed": "19"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 92,
+        "printed": "77"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 145,
+        "printed": "126"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 53,
+        "printed": "38"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 54,
+        "printed": "39"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 123,
+        "printed": "104"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 135,
+        "printed": "286"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 58,
+        "printed": "43"
+      },
+      {
+        "i": 12,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 153,
+        "printed": "138"
+      },
+      {
+        "i": 13,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 157,
+        "printed": "138"
+      },
+      {
+        "i": 14,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 122,
+        "printed": "273"
+      },
+      {
+        "i": 15,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 23,
+        "printed": "8"
+      },
+      {
+        "i": 16,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 147,
+        "printed": "128"
+      },
+      {
+        "i": 17,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 132,
+        "printed": "117"
+      },
+      {
+        "i": 18,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 149,
+        "printed": "134"
+      },
+      {
+        "i": 19,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 98,
+        "printed": "249"
+      },
+      {
+        "i": 20,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 146,
+        "printed": "131"
+      },
+      {
+        "i": 21,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 91,
+        "printed": "76"
+      },
+      {
+        "i": 22,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 133,
+        "printed": "284"
+      },
+      {
+        "i": 23,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 104,
+        "printed": "255"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 158,
+        "printed": "143"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 135,
+        "printed": "286"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 148,
+        "printed": "133"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 122,
+        "printed": "273"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 150,
+        "printed": "135"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 23,
+        "printed": "8"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 123,
+        "printed": "104"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 132,
+        "printed": "117"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 153,
+        "printed": "138"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class11_physics_physics_part_ii",
+        "pdf_idx": 98,
+        "printed": "249"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 157,
+        "printed": "138"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_physics_physics_part_i",
+        "pdf_idx": 91,
+        "printed": "76"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-075",
+    "question": "What are the Union, State and Concurrent lists?",
+    "gold_pdf_idx": 29,
+    "expected_books": [
+      "ncert_class10_social_science_democratic_politics",
+      "ncert_class11_political_science_india_constitution_at_work"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "Union list State list Concurrent list Indian Constitution"
+      ],
+      "grade_scope": "any",
+      "subjects": [
+        "Political Science",
+        "Social Science"
+      ]
+    },
+    "n_subqueries": 1,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 172,
+        "printed": "159"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 184,
+        "printed": "171"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class10_social_science_democratic_politics",
+        "pdf_idx": 41,
+        "printed": "28"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_i",
+        "pdf_idx": 177,
+        "printed": "156"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 123,
+        "printed": "110"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class10_social_science_democratic_politics",
+        "pdf_idx": 30,
+        "printed": "17"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii",
+        "pdf_idx": 151,
+        "printed": "134"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 174,
+        "printed": "161"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 170,
+        "printed": "157"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_i",
+        "pdf_idx": 178,
+        "printed": "157"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class10_social_science_democratic_politics",
+        "pdf_idx": 42,
+        "printed": "29"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 172,
+        "printed": "159"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 184,
+        "printed": "171"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class10_social_science_democratic_politics",
+        "pdf_idx": 41,
+        "printed": "28"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_i",
+        "pdf_idx": 177,
+        "printed": "156"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 123,
+        "printed": "110"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class10_social_science_democratic_politics",
+        "pdf_idx": 30,
+        "printed": "17"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 170,
+        "printed": "157"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_i",
+        "pdf_idx": 178,
+        "printed": "157"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class10_social_science_democratic_politics",
+        "pdf_idx": 42,
+        "printed": "29"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii",
+        "pdf_idx": 151,
+        "printed": "134"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class11_political_science_india_constitution_at_work",
+        "pdf_idx": 174,
+        "printed": "161"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-082",
+    "question": "Do all traits follow Mendel's dominance rule, or are there exceptions?",
+    "gold_pdf_idx": 71,
+    "expected_books": [
+      "ncert_class12_biology_biology"
+    ],
+    "router_output": null,
+    "n_subqueries": 0,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 70,
+        "printed": "25"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 88,
+        "printed": "43"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 174,
+        "printed": "163"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 144,
+        "printed": "133"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 161,
+        "printed": "150"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 160,
+        "printed": "149"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 65,
+        "printed": "20"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 89,
+        "printed": "44"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 142,
+        "printed": "131"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 64,
+        "printed": "19"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 163,
+        "printed": "152"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 162,
+        "printed": "151"
+      },
+      {
+        "i": 12,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 143,
+        "printed": "132"
+      },
+      {
+        "i": 13,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 90,
+        "printed": "45"
+      },
+      {
+        "i": 14,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 69,
+        "printed": "24"
+      },
+      {
+        "i": 15,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 175,
+        "printed": "164"
+      },
+      {
+        "i": 16,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 68,
+        "printed": "23"
+      },
+      {
+        "i": 17,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 173,
+        "printed": "162"
+      },
+      {
+        "i": 18,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 87,
+        "printed": "42"
+      },
+      {
+        "i": 19,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 63,
+        "printed": "18"
+      },
+      {
+        "i": 20,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 140,
+        "printed": "129"
+      },
+      {
+        "i": 21,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 73,
+        "printed": "28"
+      },
+      {
+        "i": 22,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 75,
+        "printed": "30"
+      },
+      {
+        "i": 23,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 157,
+        "printed": "146"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 70,
+        "printed": "25"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 88,
+        "printed": "43"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 174,
+        "printed": "163"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 144,
+        "printed": "133"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 161,
+        "printed": "150"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 160,
+        "printed": "149"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 65,
+        "printed": "20"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 89,
+        "printed": "44"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 142,
+        "printed": "131"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 64,
+        "printed": "19"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 163,
+        "printed": "152"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_biotechnology_biotechnology",
+        "pdf_idx": 162,
+        "printed": "151"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-087",
+    "question": "Why are Zn, Cd and Hg not considered transition elements?",
+    "gold_pdf_idx": 102,
+    "expected_books": [
+      "ncert_class12_chemistry_chemistry_i"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "Why are Zinc Cadmium and Mercury not considered transition elements"
+      ],
+      "grade_scope": "any",
+      "subjects": [
+        "Chemistry"
+      ]
+    },
+    "n_subqueries": 1,
+    "gold_in_retrieved": true,
+    "gold_in_sources": true,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 102,
+        "printed": "89"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 108,
+        "printed": "95"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 66,
+        "printed": "55"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 104,
+        "printed": "91"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 110,
+        "printed": "97"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 127,
+        "printed": "114"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class11_chemistry_chemistry_part_i",
+        "pdf_idx": 95,
+        "printed": "84"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 117,
+        "printed": "104"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 130,
+        "printed": "117"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class11_chemistry_chemistry_part_i",
+        "pdf_idx": 106,
+        "printed": "95"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 129,
+        "printed": "116"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 64,
+        "printed": "53"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 102,
+        "printed": "89"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 108,
+        "printed": "95"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 66,
+        "printed": "55"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 104,
+        "printed": "91"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 110,
+        "printed": "97"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 127,
+        "printed": "114"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 117,
+        "printed": "104"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 129,
+        "printed": "116"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 64,
+        "printed": "53"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class11_chemistry_chemistry_part_i",
+        "pdf_idx": 95,
+        "printed": "84"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class12_chemistry_chemistry_i",
+        "pdf_idx": 130,
+        "printed": "117"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_chemistry_chemistry_part_i",
+        "pdf_idx": 106,
+        "printed": "95"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-095",
+    "question": "Class 10 reflex action versus Class 11 neural control: what are the parts of the nervous system and a neuron?",
+    "gold_pdf_idx": 112,
+    "expected_books": [
+      "ncert_class10_science_science",
+      "ncert_class11_biology_biology"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "Class 10 reflex action",
+        "Class 11 neural control and coordination parts of the nervous system and neuron"
+      ],
+      "grade_scope": "any",
+      "subjects": [
+        "Biology",
+        "Science"
+      ]
+    },
+    "n_subqueries": 2,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 246,
+        "printed": "235"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 241,
+        "printed": "230"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 248,
+        "printed": "237"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 113,
+        "printed": "102"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 250,
+        "printed": "239"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 243,
+        "printed": "232"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 94,
+        "printed": "83"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 116,
+        "printed": "105"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 259,
+        "printed": "248"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 192,
+        "printed": "181"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 122,
+        "printed": "111"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 229,
+        "printed": "218"
+      },
+      {
+        "i": 12,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 212,
+        "printed": "201"
+      },
+      {
+        "i": 13,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 232,
+        "printed": "221"
+      },
+      {
+        "i": 14,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 251,
+        "printed": "240"
+      },
+      {
+        "i": 15,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 260,
+        "printed": "249"
+      },
+      {
+        "i": 16,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 97,
+        "printed": "86"
+      },
+      {
+        "i": 17,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 201,
+        "printed": "190"
+      },
+      {
+        "i": 18,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 111,
+        "printed": "100"
+      },
+      {
+        "i": 19,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 172,
+        "printed": "161"
+      },
+      {
+        "i": 20,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 120,
+        "printed": "109"
+      },
+      {
+        "i": 21,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 225,
+        "printed": "214"
+      },
+      {
+        "i": 22,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 181,
+        "printed": "170"
+      },
+      {
+        "i": 23,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 161,
+        "printed": "150"
+      },
+      {
+        "i": 24,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 119,
+        "printed": "108"
+      },
+      {
+        "i": 25,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 12,
+        "printed": "1"
+      },
+      {
+        "i": 26,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 124,
+        "printed": "113"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 113,
+        "printed": "102"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 246,
+        "printed": "235"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 116,
+        "printed": "105"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 241,
+        "printed": "230"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 122,
+        "printed": "111"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 248,
+        "printed": "237"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 97,
+        "printed": "86"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 250,
+        "printed": "239"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 111,
+        "printed": "100"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 243,
+        "printed": "232"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class10_science_science",
+        "pdf_idx": 124,
+        "printed": "113"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 94,
+        "printed": "83"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-102",
+    "question": "How are amino acids linked in proteins and what are protein structure levels?",
+    "gold_pdf_idx": 148,
+    "expected_books": [
+      "ncert_class11_biology_biology",
+      "ncert_class12_chemistry_chemistry_ii"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "peptide bond amino acids linked in proteins",
+        "levels of protein structure primary secondary tertiary quaternary"
+      ],
+      "grade_scope": "include_lower",
+      "subjects": [
+        "Biology",
+        "Chemistry"
+      ]
+    },
+    "n_subqueries": 2,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 149,
+        "printed": "294"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 123,
+        "printed": "112"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 147,
+        "printed": "292"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 130,
+        "printed": "119"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 110,
+        "printed": "65"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 119,
+        "printed": "74"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 120,
+        "printed": "109"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 116,
+        "printed": "105"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 157,
+        "printed": "302"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 150,
+        "printed": "295"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 44,
+        "printed": "45"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 117,
+        "printed": "262"
+      },
+      {
+        "i": 12,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 126,
+        "printed": "271"
+      },
+      {
+        "i": 13,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 114,
+        "printed": "259"
+      },
+      {
+        "i": 14,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 145,
+        "printed": "290"
+      },
+      {
+        "i": 15,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 106,
+        "printed": "61"
+      },
+      {
+        "i": 16,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 144,
+        "printed": "289"
+      },
+      {
+        "i": 17,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 149,
+        "printed": "294"
+      },
+      {
+        "i": 18,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 94,
+        "printed": "49"
+      },
+      {
+        "i": 19,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 224,
+        "printed": "179"
+      },
+      {
+        "i": 20,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 154,
+        "printed": "299"
+      },
+      {
+        "i": 21,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 119,
+        "printed": "264"
+      },
+      {
+        "i": 22,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 146,
+        "printed": "291"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 147,
+        "printed": "292"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 149,
+        "printed": "294"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 110,
+        "printed": "65"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 150,
+        "printed": "295"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 123,
+        "printed": "112"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_biology_biology",
+        "pdf_idx": 44,
+        "printed": "45"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class11_biology_biology",
+        "pdf_idx": 120,
+        "printed": "109"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 117,
+        "printed": "262"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 157,
+        "printed": "302"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 119,
+        "printed": "264"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 145,
+        "printed": "290"
+      },
+      {
+        "i": 11,
+        "book_id": "ncert_class12_chemistry_chemistry_ii",
+        "pdf_idx": 146,
+        "printed": "291"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-125",
+    "question": "If MPC is 0.8 and investment rises by Rs 100 crore, what is the rise in income?",
+    "gold_pdf_idx": 42,
+    "expected_books": [
+      "ncert_class12_economics_introductory_macroeconomics"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "marginal propensity to consume MPC 0.8 investment multiplier income rise calculation"
+      ],
+      "grade_scope": "any",
+      "subjects": [
+        "Economics"
+      ]
+    },
+    "n_subqueries": 1,
+    "gold_in_retrieved": false,
+    "gold_in_sources": false,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 84,
+        "printed": "54"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 107,
+        "printed": "77"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 64,
+        "printed": "34"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 71,
+        "printed": "41"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 86,
+        "printed": "56"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 74,
+        "printed": "44"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 72,
+        "printed": "42"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 87,
+        "printed": "57"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 105,
+        "printed": "75"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 62,
+        "printed": "32"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 84,
+        "printed": "54"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 107,
+        "printed": "77"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 64,
+        "printed": "34"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 71,
+        "printed": "41"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 86,
+        "printed": "56"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 72,
+        "printed": "42"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 87,
+        "printed": "57"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 105,
+        "printed": "75"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 62,
+        "printed": "32"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class12_economics_introductory_macroeconomics",
+        "pdf_idx": 74,
+        "printed": "44"
+      }
+    ],
+    "stored_page_hit12": false
+  },
+  {
+    "id": "v3-129",
+    "question": "why do we see lightning first and hear thunder later??",
+    "gold_pdf_idx": 148,
+    "expected_books": [
+      "ncert_class08_science_science"
+    ],
+    "router_output": {
+      "needs_retrieval": true,
+      "standalone_queries": [
+        "why do we see lightning first and hear thunder later"
+      ],
+      "grade_scope": "include_lower",
+      "subjects": [
+        "Science",
+        "Physics"
+      ]
+    },
+    "n_subqueries": 1,
+    "gold_in_retrieved": true,
+    "gold_in_sources": true,
+    "retrieved": [
+      {
+        "i": 0,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 163,
+        "printed": "150"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 167,
+        "printed": "154"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 16,
+        "printed": "77"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class08_science_curiosity",
+        "pdf_idx": 111,
+        "printed": "92"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 174,
+        "printed": "161"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 216,
+        "printed": "197"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 148,
+        "printed": "135"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class08_science_curiosity",
+        "pdf_idx": 108,
+        "printed": "89"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 214,
+        "printed": "195"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 170,
+        "printed": "157"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 166,
+        "printed": "153"
+      }
+    ],
+    "sources": [
+      {
+        "i": 0,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 163,
+        "printed": "150"
+      },
+      {
+        "i": 1,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 167,
+        "printed": "154"
+      },
+      {
+        "i": 2,
+        "book_id": "ncert_class12_physics_physics_part_i",
+        "pdf_idx": 16,
+        "printed": "77"
+      },
+      {
+        "i": 3,
+        "book_id": "ncert_class08_science_curiosity",
+        "pdf_idx": 111,
+        "printed": "92"
+      },
+      {
+        "i": 4,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 216,
+        "printed": "197"
+      },
+      {
+        "i": 5,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 148,
+        "printed": "135"
+      },
+      {
+        "i": 6,
+        "book_id": "ncert_class08_science_curiosity",
+        "pdf_idx": 108,
+        "printed": "89"
+      },
+      {
+        "i": 7,
+        "book_id": "ncert_class09_science_exploration",
+        "pdf_idx": 214,
+        "printed": "195"
+      },
+      {
+        "i": 8,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 170,
+        "printed": "157"
+      },
+      {
+        "i": 9,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 166,
+        "printed": "153"
+      },
+      {
+        "i": 10,
+        "book_id": "ncert_class08_science_science",
+        "pdf_idx": 174,
+        "printed": "161"
+      }
+    ],
+    "stored_page_hit12": false
+  }
+]

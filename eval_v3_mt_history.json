@@ -1,0 +1,2653 @@
+{
+  "note": "multi_turn entries rerun WITH history for all configs; rag configs received the transcript prepended to query+prompt",
+  "generator": "gemini-3.5-flash-lite",
+  "judge": "gemini-3.1-flash-lite",
+  "k": 12,
+  "baseline_hist": [
+    {
+      "id": "v3-106",
+      "question": "What does Le Chatelier's principle state?",
+      "augmented_query": "What does Le Chatelier's principle state?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Le Chatelier’s principle states that a change in any factor (such as temperature, pressure, concentration, etc.) that determines the equilibrium conditions of a system will cause the system to shift or change in such a direction so as to reduce or counteract the effect of the change [1, 3, 4, 7].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Le Chatelier’s principle states that a change in any factor (such as temperature, pressure, concentration, etc.) that determines the equilibrium conditions of a system will cause the system to shift o",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Le Chatelier|equilibrium",
+            "oppos|counteract"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately defines the principle and includes the required point about the system shifting to oppose the change.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-107",
+      "question": "Why does that happen when the pressure is increased?",
+      "augmented_query": "Conversation so far:\nStudent: What does Le Chatelier's principle state?\nAssistant: If a system at equilibrium is disturbed by changing concentration, pressure or temperature, it shifts to oppose the change.\n\nCurrent question: Why does that happen when the pressure is increased?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "When the pressure is increased (for instance, by reducing the volume of a gaseous reaction where the number of moles of reactants and products differ), the system shifts in a direction that reduces or counteracts the effect of the change [1, 4, 5]. Specifically, the equilibrium shifts in the direction where the number of moles of gas or pressure decreases [4].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "When the pressure is increased, the system shifts in a direction that reduces or counteracts the effect of the change.",
+            "faithful": true
+          },
+          {
+            "text": "The equilibrium shifts in the direction where the number of moles of gas or pressure decreases.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "moles"
+          ],
+          "missing": [
+            "fewer|smaller"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies that the equilibrium shifts to favor fewer moles of gas to counteract the pressure increase.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-108",
+      "question": "And what about adding a catalyst there?",
+      "augmented_query": "Conversation so far:\nStudent: What does Le Chatelier's principle state?\nAssistant: If a system at equilibrium is disturbed by changing concentration, pressure or temperature, it shifts to oppose the change.\nStudent: Why does that happen when the pressure is increased?\nAssistant: Because the system shifts to reduce the pressure.\n\nCurrent question: And what about adding a catalyst there?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Based on the provided context:\n\nA catalyst does not affect the equilibrium composition of a reaction mixture, nor does it affect the direction of equilibrium [1]. Instead, it increases the rate of the chemical reaction by providing a new, lower-energy pathway for converting reactants to products and vice-versa [1].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "A catalyst does not affect the equilibrium composition of a reaction mixture.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst does not affect the direction of equilibrium.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst increases the rate of the chemical reaction by providing a new, lower-energy pathway for converting reactants to products and vice-versa.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "catalyst",
+            "not|no"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies that a catalyst does not shift equilibrium and increases the reaction rate.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-109",
+      "question": "What is the role of RNA polymerase in transcription?",
+      "augmented_query": "What is the role of RNA polymerase in transcription?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Based on the provided context, the roles of RNA polymerase in transcription are as follows:\n\n* **Catalyzing Transcription:** It is the enzyme responsible for transcribing DNA into RNA in both prokaryotes and eukaryotes [1, 3]. In prokaryotes, a single type of RNA polymerase catalyzes the transcription of all types of RNA (mRNA, rRNA, and tRNA) [1]. In eukaryotes, there are three distinct types of RNA polymerases with specific roles (such as RNA polymerase I, II, and III transcribing different types of RNA) [1, 4].\n* **Binding to the Promoter and Initiation:** RNA polymerase binds to the promoter region of a transcription unit, which tells the polymerase where to start synthesis, in which direction to proceed, and provides a binding site [2, 5, 8]. In bacteria, the sigma subunit/factor recognizes the promoter, helps bind to it, and assists in initiation [2, 5]. It also melts/opens the DNA duplex (or unwinds the helix) around the TATAAT sequence (Pribnow box) to begin transcription [2, 5, 8].\n* **Synthesis and Elongation:** It uses ribonucleoside triphosphates (rNTPs) as substrates and polymerizes them in a template-dependent fashion following the rule of complementarity to synthesize a new polynucleotide chain in the 5'→3' direction [1, 2, 5, 7]. It does not require a primer to initiate the synthesis [1, 5]. It moves along the template strand, progressively unwinding the DNA at the leading edge of the transcription bubble, joins nucleotides to the 3'OH end of the growing RNA molecule, and facilitates elongation [2, 9]. \n* **Termination:** Once the polymerase reaches the terminator region/sequence, the nascent RNA falls off, the RNA-DNA hybrid dissociates, the RNA polymerase separates from the template DNA, and transcription is terminated [2, 9, 11]. In some cases, it associates transiently with a termination factor ($\\rho$ / rho protein) to terminate transcription [2, 11].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "RNA polymerase is the enzyme responsible for transcribing DNA into RNA in both prokaryotes and eukaryotes.",
+            "faithful": true
+          },
+          {
+            "text": "In prokaryotes, a single type of RNA polymerase catalyzes the transcription of all types of RNA.",
+            "faithful": true
+          },
+          {
+            "text": "In eukaryotes, there are three distinct types of RNA polymerases with specific roles.",
+            "faithful": true
+          },
+          {
+            "text": "RNA polymerase binds to the promoter region of a transcription unit to initiate transcription.",
+            "faithful": true
+          },
+          {
+            "text": "In bacteria, the sigma factor recognizes the promoter and assists in initiation.",
+            "faithful": true
+          },
+          {
+            "text": "RNA polymerase unwinds the DNA helix to begin transcription.",
+            "faithful": true
+          },
+          {
+            "text": "It uses ribonucleoside triphosphates as substrates to synthesize a new polynucleotide chain in the 5'→3' direction.",
+            "faithful": true
+          },
+          {
+            "text": "RNA polymerase does not require a primer to initiate synthesis.",
+            "faithful": true
+          },
+          {
+            "text": "It moves along the template strand and joins nucleotides to the 3'OH end of the growing RNA molecule.",
+            "faithful": true
+          },
+          {
+            "text": "Upon reaching the terminator sequence, the RNA polymerase separates from the template DNA and transcription is terminated.",
+            "faithful": true
+          },
+          {
+            "text": "In some cases, RNA polymerase associates with a rho protein to terminate transcription.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 11,
+          "total": 11
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "RNA polymerase",
+            "template"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately describes the role of RNA polymerase in transcription based on the provided textbook excerpts.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-110",
+      "question": "Where does it bind to get started?",
+      "augmented_query": "Conversation so far:\nStudent: What is the role of RNA polymerase in transcription?\nAssistant: RNA polymerase uses a DNA template to make RNA.\n\nCurrent question: Where does it bind to get started?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "To initiate transcription, RNA polymerase binds to a DNA sequence called the promoter, which is located upstream to the start site [1, 7].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To initiate transcription, RNA polymerase binds to a DNA sequence called the promoter.",
+            "faithful": true
+          },
+          {
+            "text": "The promoter is located upstream to the start site.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "promoter"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the promoter as the binding site for initiation.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-111",
+      "question": "And what makes it stop?",
+      "augmented_query": "Conversation so far:\nStudent: What is the role of RNA polymerase in transcription?\nAssistant: RNA polymerase uses a DNA template to make RNA.\nStudent: Where does it bind to get started?\nAssistant: It binds to a specific sequence upstream of the gene.\n\nCurrent question: And what makes it stop?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Based on the provided context, the RNA polymerase stops transcription when it reaches the terminator sequence (or terminator region) in the DNA [2, 5, 6]. \n\nAdditionally:\n* Once it reaches the terminator region, the nascent RNA falls off, along with the RNA polymerase [2], and the newly synthesized RNA chain gets released as the RNA-DNA hybrid dissociates [5, 6].\n* In some cases in bacteria, the RNA polymerase requires a rho protein for termination (rho-dependent termination), while in others it is terminated via rho-independent termination [6].\n* It also transiently associates with a termination factor ($\\rho$) to terminate transcription [2, 11].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The RNA polymerase stops transcription when it reaches the terminator sequence in the DNA.",
+            "faithful": true
+          },
+          {
+            "text": "Once it reaches the terminator region, the nascent RNA falls off, along with the RNA polymerase.",
+            "faithful": true
+          },
+          {
+            "text": "The newly synthesized RNA chain gets released as the RNA-DNA hybrid dissociates.",
+            "faithful": true
+          },
+          {
+            "text": "In some cases in bacteria, the RNA polymerase requires a rho protein for termination, while in others it is terminated via rho-independent termination.",
+            "faithful": true
+          },
+          {
+            "text": "It also transiently associates with a termination factor (rho) to terminate transcription.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "terminator"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the terminator as the factor responsible for stopping transcription.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-112",
+      "question": "What is Faraday's law of electromagnetic induction?",
+      "augmented_query": "What is Faraday's law of electromagnetic induction?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided context, Faraday's law of electromagnetic induction states that:\n\n* The magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit [Class 12 Physics – Physics Part-I]. \n* Expressed in terms of a formula for a coil of $N$ turns, the induced emf ($\\varepsilon$) is directly related to the rate of change of flux ($\\Phi_B$) through it: $\\varepsilon = - \\frac{d(N\\Phi_B)}{dt}$, where the negative sign (as stated by Lenz's law) indicates that the polarity of the induced emf opposes the change in magnetic flux that produces it [Class 12 Physics – Physics Part-I].\n* Rephrasing the law in terms of fields, a magnetic field changing with time gives rise to an electric field [Class 12 Physics – Physics Part-I].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit.",
+            "faithful": true
+          },
+          {
+            "text": "For a coil of N turns, the induced emf is given by the formula ε = - d(NΦB)/dt.",
+            "faithful": true
+          },
+          {
+            "text": "The negative sign indicates that the polarity of the induced emf opposes the change in magnetic flux that produces it.",
+            "faithful": true
+          },
+          {
+            "text": "A magnetic field changing with time gives rise to an electric field.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "flux",
+            "emf"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identifies the law and provides the correct mathematical expression.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-113",
+      "question": "Which law tells us the direction of that?",
+      "augmented_query": "Conversation so far:\nStudent: State Faraday's law of electromagnetic induction.\nAssistant: The induced emf is the negative rate of change of magnetic flux.\n\nCurrent question: Which law tells us the direction of that?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Lenz's law tells us the polarity (or direction) of the induced emf [1, 9]. Specifically, it states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produces it [1, 9].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Lenz's law tells us the polarity (or direction) of the induced emf.",
+            "faithful": true
+          },
+          {
+            "text": "Lenz's law states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produces it.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Lenz",
+            "oppos"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies Lenz's law and explains that it opposes the change in magnetic flux.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-114",
+      "question": "Does the same thing happen in a generator?",
+      "augmented_query": "Conversation so far:\nStudent: State Faraday's law of electromagnetic induction.\nAssistant: The induced emf is the negative rate of change of magnetic flux.\nStudent: Which law tells us the direction of that?\nAssistant: Lenz's law gives the polarity: induced effects oppose the change.\n\nCurrent question: Does the same thing happen in a generator?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": null,
+        "correctness": 0,
+        "refused": true,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "I don't know.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [],
+          "missing": [
+            "coil",
+            "flux|induc"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": true,
+        "notes": "The system failed to identify that the principles of electromagnetic induction apply to generators.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-115",
+      "question": "What are the three lists in the division of powers between Centre and states in India?",
+      "augmented_query": "What are the three lists in the division of powers between Centre and states in India?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided context, the three lists for the division of legislative powers between the Union Government (Centre) and the States are:\n\n1. **Union List** [Class 10 Social Science – Democratic Politics]\n2. **State List** [Class 10 Social Science – Democratic Politics]\n3. **Concurrent List** [Class 12 Sociology – Indian Society]",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The three lists for the division of legislative powers between the Union Government and the States are the Union List, the State List, and the Concurrent List.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Union",
+            "Concurrent"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified the three lists and provided accurate citations.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-116",
+      "question": "Which one of those can the Centre override in a conflict?",
+      "augmented_query": "Conversation so far:\nStudent: What are the three lists in the division of powers between Centre and states in India?\nAssistant: They are the Union List, State List and Concurrent List.\n\nCurrent question: Which one of those can the Centre override in a conflict?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided context, in the case of a conflict between laws made by the Union and State governments on a subject in the **Concurrent List**, the law made by the Union (Central) Government will prevail [Class 10 Social Science – Democratic Politics, Class 8 Social Science – Exploring Society India and Beyond Part-I].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "In the case of a conflict between laws made by the Union and State governments on a subject in the Concurrent List, the law made by the Union Government will prevail.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Concurrent",
+            "Union"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified that Union law prevails on the Concurrent List as per the provided textbook context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-117",
+      "question": "And who gets the subjects not in any of them?",
+      "augmented_query": "Conversation so far:\nStudent: What are the three lists in the division of powers between Centre and states in India?\nAssistant: They are the Union List, State List and Concurrent List.\nStudent: Which one of those can the Centre override in a conflict?\nAssistant: The Concurrent List, where Union law prevails.\n\nCurrent question: And who gets the subjects not in any of them?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "According to the Constitution, the Union Government has the power to legislate on subjects that do not fall in any of the three lists (known as 'residuary' subjects) [Class 10 Social Science – Democratic Politics].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "According to the Constitution, the Union Government has the power to legislate on subjects that do not fall in any of the three lists (known as 'residuary' subjects).",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "residuary|residual",
+            "Union"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified that the Union Government holds the power to legislate on residuary subjects.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-118",
+      "question": "What principle does a stack use for insertion and removal?",
+      "augmented_query": "What principle does a stack use for insertion and removal?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "A stack uses the Last-In-First-Out (LIFO) principle for the insertion and removal of elements [1, 6, 10].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "A stack uses the Last-In-First-Out (LIFO) principle for the insertion and removal of elements.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "LIFO"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified the LIFO principle as the basis for stack operations.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-119",
+      "question": "How do I add an item to it in Python?",
+      "augmented_query": "Conversation so far:\nStudent: What principle does a stack use for insertion and removal?\nAssistant: A stack follows LIFO (last in first out).\n\nCurrent question: How do I add an item to it in Python?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "To add an item to a stack in Python, you can use the built-in `append()` method of a list [Class 12 Computer Science – Computer Science, 5, 9]. \n\nFor example, you can define a push function using `append()` to insert a new element at the top (the rightmost end) of the stack [Class 12 Computer Science – Computer Science, 7, 9]:\n```python\ndef opPush(glassStack, element):\n    glassStack.append(element)\n```",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To add an item to a stack in Python, you can use the built-in append() method of a list.",
+            "faithful": true
+          },
+          {
+            "text": "You can define a push function using append() to insert a new element at the top (the rightmost end) of the stack.",
+            "faithful": true
+          },
+          {
+            "text": "def opPush(glassStack, element): glassStack.append(element)",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "append"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the append method as the way to add items to a list-based stack in Python.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-120",
+      "question": "And to take one off?",
+      "augmented_query": "Conversation so far:\nStudent: What principle does a stack use for insertion and removal?\nAssistant: A stack follows LIFO (last in first out).\nStudent: How do I add an item to it in Python?\nAssistant: With a Python list, use append().\n\nCurrent question: And to take one off?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "To take an item off (delete the topmost element) from a stack in Python, you use the built-in method `pop()` of the list [5, 6].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To take an item off (delete the topmost element) from a stack in Python, you use the built-in method pop() of the list.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "pop"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the pop() method as the operation to remove an element from a stack.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    }
+  ],
+  "reranked_hist": [
+    {
+      "id": "v3-106",
+      "question": "What does Le Chatelier's principle state?",
+      "augmented_query": "What does Le Chatelier's principle state?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided NCERT textbook context, Le Chatelier's principle states that:\n\n* A change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counteract the effect of the change [Source: Class 11 Chemistry – Chemistry Part-I [1], [5]].\n* In the case of the addition of a reactant or product, a new equilibrium will be set up in which the concentration of the reactant or product should be less than what it was after the addition, but more than what it was in the original mixture [Source: Class 11 Chemistry – Chemistry Part-I [1]].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "A change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counteract the effect of the change.",
+            "faithful": true
+          },
+          {
+            "text": "In the case of the addition of a reactant or product, a new equilibrium will be set up in which the concentration of the reactant or product should be less than what it was after the addition, but mor",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Le Chatelier|equilibrium",
+            "oppos|counteract"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately states the principle and includes the required concept of opposing the change.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-107",
+      "question": "Why does that happen when the pressure is increased?",
+      "augmented_query": "Conversation so far:\nStudent: What does Le Chatelier's principle state?\nAssistant: If a system at equilibrium is disturbed by changing concentration, pressure or temperature, it shifts to oppose the change.\n\nCurrent question: Why does that happen when the pressure is increased?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided NCERT text, when the pressure of a gaseous reaction system is increased (for example, by halving the volume), the equilibrium shifts in the direction where the number of moles of gas or pressure decreases [Source: Class 11 Chemistry – Chemistry Part-I, Context 4]. \n\nThis occurs because:\n* According to Le Chatelier's principle, a system responds to a change (such as an increase in pressure) by shifting in a manner that reduces or counteracts the effect of that change [Source: Class 11 Chemistry – Chemistry Part-I, Context 1, 4].\n* Alternatively, looking at the reaction quotient $Q_c$, the change alters the concentrations/partial pressures such that the system is no longer at equilibrium, causing a net reaction to take place in the direction that re-establishes equilibrium [Source: Class 11 Chemistry – Chemistry Part-I, Context 1, 4].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "When the pressure of a gaseous reaction system is increased, the equilibrium shifts in the direction where the number of moles of gas or pressure decreases.",
+            "faithful": true
+          },
+          {
+            "text": "According to Le Chatelier's principle, a system responds to a change by shifting in a manner that reduces or counteracts the effect of that change.",
+            "faithful": true
+          },
+          {
+            "text": "The change in pressure alters the concentrations/partial pressures such that the system is no longer at equilibrium, causing a net reaction to take place in the direction that re-establishes equilibri",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "moles"
+          ],
+          "missing": [
+            "fewer|smaller"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies that the equilibrium shifts to favour fewer moles of gas to counteract the pressure increase.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-108",
+      "question": "And what about adding a catalyst there?",
+      "augmented_query": "Conversation so far:\nStudent: What does Le Chatelier's principle state?\nAssistant: If a system at equilibrium is disturbed by changing concentration, pressure or temperature, it shifts to oppose the change.\nStudent: Why does that happen when the pressure is increased?\nAssistant: Because the system shifts to reduce the pressure.\n\nCurrent question: And what about adding a catalyst there?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided NCERT textbook context, adding a catalyst does not affect the equilibrium composition of a reaction mixture, nor does it appear in the balanced chemical equation or the equilibrium constant expression [Class 11 Chemistry – Chemistry Part-I, Context 3 & 8]. Instead, a catalyst increases the rate of both the forward and reverse chemical reactions by making available a new low-energy pathway for the conversion of reactants to products (and vice-versa) by lowering the activation energy for both reactions by exactly the same amount [Class 11 Chemistry – Chemistry Part-I, Context 2 & 8].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Adding a catalyst does not affect the equilibrium composition of a reaction mixture.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst does not appear in the balanced chemical equation or the equilibrium constant expression.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst increases the rate of both the forward and reverse chemical reactions.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst makes available a new low-energy pathway for the conversion of reactants to products by lowering the activation energy for both reactions by exactly the same amount.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "catalyst",
+            "not|no"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identifies that a catalyst does not shift equilibrium and speeds up the reaction rate.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-109",
+      "question": "What is the role of RNA polymerase in transcription?",
+      "augmented_query": "What is the role of RNA polymerase in transcription?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided NCERT textbook context, the role of RNA polymerase in transcription includes the following points:\n\n* It is a DNA-dependent RNA polymerase enzyme responsible for catalysing the synthesis of complementary RNA polynucleotide chains on a DNA template (transcription) in both prokaryotes and eukaryotes [Source: Class 11 Biotechnology – Biotechnology].\n* It polymerises in a template-dependent fashion following the rule of complementarity [Source: Class 12 Biology – Biology].\n* It facilitates the opening (or initial melting) of the DNA helix and continues elongation [Source: Class 12 Biology – Biology, Source: Class 11 Biotechnology – Biotechnology].\n* It moves along the template strand progressively, unwinds the DNA at the leading edge of the transcription bubble, and joins nucleotides to the 3'OH end of the growing RNA molecule complementary to the template sequence [Source: Class 11 Biotechnology – Biotechnology].\n* It pairs the base of an incoming ribonucleoside triphosphate (rNTP) with the complementary base at the start site on the DNA template strand without requiring a primer, and catalyses the formation of a phosphodiester bond to add nucleotides [Source: Class 11 Biotechnology – Biotechnology, Source: Class 11 Biotechnology – Biotechnology].\n* While it is only inherently capable of catalysing the elongation step on its own, it associates transiently with initiation-factor ($\\sigma$) and termination-factor ($\\rho$) to initiate and terminate transcription, altering its specificity [Source: Class 12 Biology – Biology, Source: Class 11 Biotechnology – Biotechnology].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "RNA polymerase is a DNA-dependent enzyme responsible for catalysing the synthesis of complementary RNA polynucleotide chains on a DNA template in both prokaryotes and eukaryotes.",
+            "faithful": true
+          },
+          {
+            "text": "It polymerises in a template-dependent fashion following the rule of complementarity.",
+            "faithful": true
+          },
+          {
+            "text": "It facilitates the opening of the DNA helix and continues elongation.",
+            "faithful": true
+          },
+          {
+            "text": "It moves along the template strand, unwinds the DNA at the leading edge of the transcription bubble, and joins nucleotides to the 3'OH end of the growing RNA molecule.",
+            "faithful": true
+          },
+          {
+            "text": "It pairs incoming ribonucleoside triphosphates with the complementary base on the DNA template without requiring a primer and catalyses phosphodiester bond formation.",
+            "faithful": true
+          },
+          {
+            "text": "It associates with initiation and termination factors to regulate the initiation and termination of transcription.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "RNA polymerase",
+            "template"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identifies the role of RNA polymerase as described in the provided NCERT textbook excerpts.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-110",
+      "question": "Where does it bind to get started?",
+      "augmented_query": "Conversation so far:\nStudent: What is the role of RNA polymerase in transcription?\nAssistant: RNA polymerase uses a DNA template to make RNA.\n\nCurrent question: Where does it bind to get started?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "RNA polymerase binds to a DNA sequence called the **promoter**, which is located upstream to the start site towards the 5'-end of the structural gene [Class 12 Biology – Biology, Class 11 Biotechnology – Biotechnology]. In bacteria, the sigma subunit (or sigma factor) of the RNA polymerase is what recognizes and binds to the promoter [Class 11 Biotechnology – Biotechnology, Class 12 Biotechnology – Biotechnology].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "RNA polymerase binds to a DNA sequence called the promoter.",
+            "faithful": true
+          },
+          {
+            "text": "The promoter is located upstream to the start site towards the 5'-end of the structural gene.",
+            "faithful": true
+          },
+          {
+            "text": "In bacteria, the sigma subunit (or sigma factor) of the RNA polymerase is what recognizes and binds to the promoter.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "promoter"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the promoter as the binding site and provides additional accurate context from the source material.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-111",
+      "question": "And what makes it stop?",
+      "augmented_query": "Conversation so far:\nStudent: What is the role of RNA polymerase in transcription?\nAssistant: RNA polymerase uses a DNA template to make RNA.\nStudent: Where does it bind to get started?\nAssistant: It binds to a specific sequence upstream of the gene.\n\nCurrent question: And what makes it stop?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Transcription stops when the RNA polymerase reaches the terminator region or terminator sequence in the DNA [Class 12 Biology – Biology, Class 11 Biotechnology – Biotechnology]. Specifically:\n\n* Once the polymerase reaches the terminator region, the nascent RNA falls off along with the RNA polymerase, resulting in the termination of transcription [Class 12 Biology – Biology].\n* In some prokaryotic cases, RNA polymerase requires a rho protein (rho-dependent termination), while in others it is terminated via rho-independent termination [Class 11 Biotechnology – Biotechnology].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Transcription stops when the RNA polymerase reaches the terminator region or terminator sequence in the DNA.",
+            "faithful": true
+          },
+          {
+            "text": "Once the polymerase reaches the terminator region, the nascent RNA falls off along with the RNA polymerase, resulting in the termination of transcription.",
+            "faithful": true
+          },
+          {
+            "text": "In some prokaryotic cases, RNA polymerase requires a rho protein (rho-dependent termination), while in others it is terminated via rho-independent termination.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "terminator"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the terminator as the factor that stops transcription.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-112",
+      "question": "What is Faraday's law of electromagnetic induction?",
+      "augmented_query": "What is Faraday's law of electromagnetic induction?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided NCERT textbook context, Faraday's law of electromagnetic induction states that the magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit [Class 12 Physics – Physics Part-I]. \n\nMathematically, it is given by:\n$$\\varepsilon = -\\frac{d\\Phi_B}{dt}$$\nwhere the negative sign indicates the direction of the induced emf and current [Class 12 Physics – Physics Part-I]. \n\nFor a closely wound coil of $N$ turns, the total induced emf is:\n$$\\varepsilon = -N \\frac{d\\Phi_B}{dt}$$",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Faraday's law of electromagnetic induction states that the magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit.",
+            "faithful": true
+          },
+          {
+            "text": "Mathematically, the induced emf is given by ε = -dΦB/dt.",
+            "faithful": true
+          },
+          {
+            "text": "The negative sign indicates the direction of the induced emf and current.",
+            "faithful": true
+          },
+          {
+            "text": "For a closely wound coil of N turns, the total induced emf is ε = -N dΦB/dt.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "flux",
+            "emf"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately provided the definition and mathematical expression for Faraday's law as found in the provided text.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-113",
+      "question": "Which law tells us the direction of that?",
+      "augmented_query": "Conversation so far:\nStudent: State Faraday's law of electromagnetic induction.\nAssistant: The induced emf is the negative rate of change of magnetic flux.\n\nCurrent question: Which law tells us the direction of that?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Lenz's law tells us the direction of the induced emf and current [3]. Specifically, Lenz's law states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produces it, and the negative sign in Faraday's law indicates this fact [3].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Lenz's law tells us the direction of the induced emf and current.",
+            "faithful": true
+          },
+          {
+            "text": "Lenz's law states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produces it.",
+            "faithful": true
+          },
+          {
+            "text": "The negative sign in Faraday's law indicates the fact that the induced current opposes the change in magnetic flux.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Lenz",
+            "oppos"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified Lenz's law and explained that it opposes the change in magnetic flux.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-114",
+      "question": "Does the same thing happen in a generator?",
+      "augmented_query": "Conversation so far:\nStudent: State Faraday's law of electromagnetic induction.\nAssistant: The induced emf is the negative rate of change of magnetic flux.\nStudent: Which law tells us the direction of that?\nAssistant: Lenz's law gives the polarity: induced effects oppose the change.\n\nCurrent question: Does the same thing happen in a generator?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Yes. In an AC generator, the rotation of the coil causes the magnetic flux through it to change, which induces an emf in the coil [Class 12 Physics – Physics Part-I]. The instantaneous value of the induced emf for a rotating coil of $N$ turns is given by:\n\n$$\\varepsilon = -N \\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t} = NBA\\omega \\sin \\omega t$$\n\n[Class 12 Physics – Physics Part-I]",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "In an AC generator, the rotation of the coil causes the magnetic flux through it to change, which induces an emf in the coil.",
+            "faithful": true
+          },
+          {
+            "text": "The instantaneous value of the induced emf for a rotating coil of N turns is given by ε = NBAω sin ωt.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "coil",
+            "flux|induc"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies that a rotating coil in a magnetic field causes a change in flux, leading to an induced emf.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-115",
+      "question": "What are the three lists in the division of powers between Centre and states in India?",
+      "augmented_query": "What are the three lists in the division of powers between Centre and states in India?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Based on the provided context, the three lists in the division of powers between the Centre and States in India are:\n\n1. **Union List** [Class 11 Political Science – India Constitution at Work, Class 10 Social Science – Democratic Politics]\n2. **State List** [Class 11 Political Science – India Constitution at Work, Class 10 Social Science – Democratic Politics]\n3. **Concurrent List** [Class 11 Political Science – India Constitution at Work, Class 10 Social Science – Democratic Politics]",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The three lists in the division of powers between the Centre and States in India are the Union List, the State List, and the Concurrent List.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Union",
+            "Concurrent"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified the three lists as specified in the NCERT textbook context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-116",
+      "question": "Which one of those can the Centre override in a conflict?",
+      "augmented_query": "Conversation so far:\nStudent: What are the three lists in the division of powers between Centre and states in India?\nAssistant: They are the Union List, State List and Concurrent List.\n\nCurrent question: Which one of those can the Centre override in a conflict?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided context, in the case of a conflict between laws made by the Union and State Governments on subjects mentioned in the **Concurrent List**, the law made by the Union Government will prevail [Source: Class 10 Social Science – Democratic Politics / Class 11 Political Science – India Constitution at Work].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "In the case of a conflict between laws made by the Union and State Governments on subjects mentioned in the Concurrent List, the law made by the Union Government will prevail.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Concurrent",
+            "Union"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified that Union law prevails on the Concurrent List in case of conflict.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-117",
+      "question": "And who gets the subjects not in any of them?",
+      "augmented_query": "Conversation so far:\nStudent: What are the three lists in the division of powers between Centre and states in India?\nAssistant: They are the Union List, State List and Concurrent List.\nStudent: Which one of those can the Centre override in a conflict?\nAssistant: The Concurrent List, where Union law prevails.\n\nCurrent question: And who gets the subjects not in any of them?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "According to the Constitution, the Union Government has the power to legislate on any subjects that do not fall in any of the three lists, which are referred to as 'residuary' subjects [Class 10 Social Science – Democratic Politics, 6].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "According to the Constitution, the Union Government has the power to legislate on any subjects that do not fall in any of the three lists, which are referred to as 'residuary' subjects.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "residuary|residual",
+            "Union"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified that residuary subjects fall under the Union government's legislative power.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-118",
+      "question": "What principle does a stack use for insertion and removal?",
+      "augmented_query": "What principle does a stack use for insertion and removal?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided context, a stack follows the **Last-In-First-Out (LIFO)** principle for insertion and removal [1, 2, 6].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "A stack follows the Last-In-First-Out (LIFO) principle for insertion and removal.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "LIFO"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified the LIFO principle as the basis for stack operations.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-119",
+      "question": "How do I add an item to it in Python?",
+      "augmented_query": "Conversation so far:\nStudent: What principle does a stack use for insertion and removal?\nAssistant: A stack follows LIFO (last in first out).\n\nCurrent question: How do I add an item to it in Python?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "To add an item to a stack in Python, you use the built-in `append()` method of a list [1, 4].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To add an item to a stack in Python, you use the built-in append() method of a list.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "append"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the append method as the way to add items to a stack implemented via a list in Python.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    },
+    {
+      "id": "v3-120",
+      "question": "And to take one off?",
+      "augmented_query": "Conversation so far:\nStudent: What principle does a stack use for insertion and removal?\nAssistant: A stack follows LIFO (last in first out).\nStudent: How do I add an item to it in Python?\nAssistant: With a Python list, use append().\n\nCurrent question: And to take one off?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "To take an item off a stack in Python, you use the built-in `pop()` method of the list [1].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To take an item off a stack in Python, you use the built-in pop() method of the list.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "pop"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the pop operation as the method for removing elements from a stack.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null
+    }
+  ],
+  "agentic_hist": [
+    {
+      "id": "v3-106",
+      "question": "What does Le Chatelier's principle state?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Le Chatelier’s principle states that a change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counteract the effect of the change [Class 11 Chemistry Part-I, p. 185]. \n\nThis principle is applicable to all physical and chemical equilibria [Class 11 Chemistry Part-I, p. 185]. It can be used to study the effect of various factors—such as temperature, concentration, pressure, catalyst, and inert gases—on the direction of equilibrium and to control the yield of products [Class 11 Chemistry Part-I, p. 207].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Le Chatelier’s principle states that a change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counter",
+            "faithful": true
+          },
+          {
+            "text": "This principle is applicable to all physical and chemical equilibria.",
+            "faithful": true
+          },
+          {
+            "text": "It can be used to study the effect of various factors—such as temperature, concentration, pressure, catalyst, and inert gases—on the direction of equilibrium and to control the yield of products.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 3,
+          "n_valid": 3,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "185",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "185",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "207",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Le Chatelier|equilibrium",
+            "oppos|counteract"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the core definition of Le Chatelier's principle as stated in the provided text.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 2,
+      "latency_s": 3.186011552810669
+    },
+    {
+      "id": "v3-107",
+      "question": "Why does that happen when the pressure is increased?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided NCERT textbook excerpts, here is why changes happen when pressure is increased, depending on the system:\n\n* **For Gases and Reactions Involving Gases:** \n  * When the pressure over a gas solution is increased by compressing it to a smaller volume, the number of gaseous particles per unit volume increases. This raises the rate at which gaseous particles strike the surface of the solution to enter it, which in turn increases the gas's solubility until a new equilibrium is reached [Class 12 Chemistry-I, p. 7]. \n  * According to Le Chatelier's principle, if a system at equilibrium is subjected to an increase in pressure (such as in the reaction $\\text{C(s)} + \\text{CO}_2\\text{(g)} \\rightleftharpoons 2\\text{CO(g)}$), the reaction goes in the reverse direction if the number of moles of gas increases in the forward direction [Class 11 Chemistry Part-I, p. 187]. Conversely, increasing the pressure can improve the yield of a reaction if the number of moles formed in the reaction is less than those of the reactants [Class 11 Chemistry Part-I, p. 188].\n\n* **For Solids and Liquids:** \n  * Pressure does not have any significant effect on the solubility of solids in liquids because solids and liquids are highly incompressible and practically remain unaffected by changes in pressure [Class 12 Chemistry-I, p. 6].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "When the pressure over a gas solution is increased, the number of gaseous particles per unit volume increases, raising the rate at which they strike the surface and increasing solubility until a new e",
+            "faithful": true
+          },
+          {
+            "text": "According to Le Chatelier's principle, increasing pressure shifts the equilibrium in the direction that reduces the number of moles of gas.",
+            "faithful": true
+          },
+          {
+            "text": "Pressure does not have any significant effect on the solubility of solids in liquids because they are highly incompressible.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 4,
+          "n_valid": 4,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "7",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "187",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "188",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "6",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "moles",
+            "fewer|smaller"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies that increasing pressure favours the side with fewer moles of gas.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 8.112780570983887
+    },
+    {
+      "id": "v3-108",
+      "question": "And what about adding a catalyst there?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Based on the provided textbooks, here is what happens when a catalyst is added to a system at equilibrium:\n\n* **Effect on Equilibrium Composition and Constant:** A catalyst **does not affect the equilibrium composition** of a reaction mixture, and it **does not change the equilibrium constant** ($K$) of a reaction [Class 11 Chemistry Part-I, p. 188, 207; Class 12 Chemistry-I, p. 82]. It also does not appear in the balanced chemical equation or in the equilibrium constant expression [Class 11 Chemistry Part-I, p. 188].\n* **Rate and Speeding Up Equilibrium:** A catalyst increases the rate of both the forward and reverse chemical reactions by making available a new, lower-energy pathway (or reaction mechanism) that reduces the activation energy and lowers the potential energy barrier [Class 11 Chemistry Part-I, p. 188, 207; Class 12 Chemistry-I, p. 82]. It catalyses the forward and backward reactions to the exact same extent, which helps in attaining the equilibrium state faster rather than shifting it [Class 12 Chemistry-I, p. 82]. \n* **Thermodynamics:** A catalyst lowers the activation energy for the forward and reverse reactions by *exactly the same amount* [Class 11 Chemistry Part-I, p. 188]. Furthermore, a catalyst does not alter the Gibbs energy ($\\Delta G$) of a reaction; it only catalyses spontaneous reactions and is of little help if a reaction has an exceedingly small equilibrium constant $K$ [Class 11 Chemistry Part-I, p. 188; Class 12 Chemistry-I, p. 82].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "A catalyst does not affect the equilibrium composition of a reaction mixture.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst does not change the equilibrium constant of a reaction.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst does not appear in the balanced chemical equation or in the equilibrium constant expression.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst increases the rate of both the forward and reverse chemical reactions by making available a new, lower-energy pathway.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst helps in attaining the equilibrium state faster.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst lowers the activation energy for the forward and reverse reactions by exactly the same amount.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst does not alter the Gibbs energy of a reaction.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 7,
+          "total": 7
+        },
+        "citation_check": {
+          "n_citations": 6,
+          "n_valid": 6,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Chemistry Part-I, p. 188, 207; Class 12 Chemistry-I",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "188",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I, p. 188, 207; Class 12 Chemistry-I",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "188",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I, p. 188; Class 12 Chemistry-I",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "catalyst",
+            "not|no"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identifies that a catalyst does not shift equilibrium and speeds up its attainment.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 5.15518045425415
+    },
+    {
+      "id": "v3-109",
+      "question": "What is the role of RNA polymerase in transcription?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided NCERT textbook excerpts, the role of RNA polymerase in transcription includes the following:\n\n* **Catalyzing Elongation:** RNA polymerase catalyses the polymerization of ribonucleotides in a template-dependent fashion following the rule of complementarity to synthesize a new polynucleotide chain in the $5'\\rightarrow3'$ direction using ribonucleoside triphosphates (rNTPs) as substrates [Class 12 Biology, p. 60; Class 11 Biotechnology, p. 187, p. 188]. It is capable of catalysing the elongation step and moves along the template strand progressively, unwinding the DNA at the leading edge of the transcription bubble while joining nucleotides to the $3'\\text{OH}$ end of the growing RNA molecule [Class 12 Biology, p. 60; Class 11 Biotechnology, p. 188, p. 189].\n* **Opening the Helix and Transcription Bubble:** It facilitates the opening of the DNA helix and unwinds a DNA segment approximately 17 base pairs long at the TATAAT sequence (Pribnow box) to form a transcription bubble [Class 12 Biology, p. 60; Class 11 Biotechnology, p. 187, p. 188, p. 189]. \n* **Initiation and Termination (with Factors):** RNA polymerase binds to the promoter region (recognizing the start site and determining the direction of transcription) to initiate transcription [Class 11 Biotechnology, p. 187, p. 188]. In bacteria, the core enzyme associates transiently with an initiation factor ($\\sigma$ / sigma subunit) to correctly initiate transcription, and with a termination factor ($\\rho$ / rho protein) or termination sequence to terminate transcription when it reaches the terminator region, causing the nascent RNA and the polymerase to fall off/separate from the template DNA [Class 12 Biology, p. 60; Class 11 Biotechnology, p. 187, p. 188, p. 189].\n* **No Primer Requirement:** The RNA polymerase enzyme does not require a primer for initiating the synthesis of the polynucleotide chain [Class 11 Biotechnology, p. 187, p. 188].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "RNA polymerase catalyses the polymerization of ribonucleotides in a template-dependent fashion following the rule of complementarity to synthesize a new polynucleotide chain in the 5'->3' direction us",
+            "faithful": true
+          },
+          {
+            "text": "RNA polymerase is capable of catalysing the elongation step and moves along the template strand progressively, unwinding the DNA at the leading edge of the transcription bubble while joining nucleotid",
+            "faithful": true
+          },
+          {
+            "text": "It facilitates the opening of the DNA helix and unwinds a DNA segment approximately 17 base pairs long at the TATAAT sequence to form a transcription bubble.",
+            "faithful": true
+          },
+          {
+            "text": "RNA polymerase binds to the promoter region to initiate transcription.",
+            "faithful": true
+          },
+          {
+            "text": "In bacteria, the core enzyme associates transiently with an initiation factor to correctly initiate transcription, and with a termination factor or termination sequence to terminate transcription.",
+            "faithful": true
+          },
+          {
+            "text": "The RNA polymerase enzyme does not require a primer for initiating the synthesis of the polynucleotide chain.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 6,
+          "n_valid": 6,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Biology, p. 60; Class 11 Biotechnology, p. 187",
+              "page": "188",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology, p. 60; Class 11 Biotechnology, p. 188",
+              "page": "189",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology, p. 60; Class 11 Biotechnology, p. 187, p. 188",
+              "page": "189",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology, p. 187",
+              "page": "188",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology, p. 60; Class 11 Biotechnology, p. 187, p. 188",
+              "page": "189",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology, p. 187",
+              "page": "188",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "RNA polymerase",
+            "template"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately synthesizes the role of RNA polymerase based on the provided textbook excerpts.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 2,
+      "latency_s": 4.127748489379883
+    },
+    {
+      "id": "v3-110",
+      "question": "Where does it bind to get started?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided textbook excerpts, to start transcription, RNA polymerase associates transiently with an **initiation-factor ($\\sigma$)** [Class 12 Biology, p. 60]. \n\nIn prokaryotes, the activity of RNA polymerase at a given promoter is regulated by its interaction with regulatory proteins, and the enzyme's ability to recognise start sites is affected by these interactions [Class 12 Biology, p. 66]. Furthermore, when the repressor protein binds to the operator region of the operon, it prevents RNA polymerase from transcribing the operon, but the presence of an inducer (such as lactose) inactivates the repressor and allows RNA polymerase access to the promoter to begin transcription [Class 12 Biology, p. 67].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To start transcription, RNA polymerase associates transiently with an initiation-factor (σ).",
+            "faithful": true
+          },
+          {
+            "text": "In prokaryotes, the activity of RNA polymerase at a given promoter is regulated by its interaction with regulatory proteins, and the enzyme's ability to recognise start sites is affected by these inte",
+            "faithful": true
+          },
+          {
+            "text": "When the repressor protein binds to the operator region of the operon, it prevents RNA polymerase from transcribing the operon.",
+            "faithful": true
+          },
+          {
+            "text": "The presence of an inducer (such as lactose) inactivates the repressor and allows RNA polymerase access to the promoter to begin transcription.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 3,
+          "n_valid": 3,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Biology",
+              "page": "60",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "66",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "promoter"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies that RNA polymerase binds to the promoter to initiate transcription.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 4.512044906616211
+    },
+    {
+      "id": "v3-111",
+      "question": "And what makes it stop?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided excerpts, transcription is stopped when the RNA polymerase reaches the **terminator region** [Class 12 Biology, p. 60]. \n\nSpecifically, the process concludes with the following steps:\n* Once the polymerase reaches the terminator region, the nascent RNA falls off, along with the RNA polymerase, resulting in the termination of transcription [Class 12 Biology, p. 60].\n* The RNA polymerase is only capable of catalysing elongation on its own and associates transiently with a **termination-factor ($\\rho$)** to terminate transcription [Class 12 Biology, p. 60]. Association with this factor alters the specificity of the RNA polymerase to terminate the process (see Fig. 5.10, [Class 12 Biology, p. 60]).\n* Additionally, the **terminator** is located towards the 3'-end (downstream) of the coding strand and usually defines the end of the transcription process (see Fig. 5.9, [Class 12 Biology, p. 58]).",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Transcription is stopped when the RNA polymerase reaches the terminator region.",
+            "faithful": true
+          },
+          {
+            "text": "Once the polymerase reaches the terminator region, the nascent RNA falls off, along with the RNA polymerase, resulting in the termination of transcription.",
+            "faithful": true
+          },
+          {
+            "text": "The RNA polymerase associates transiently with a termination-factor (ρ) to terminate transcription.",
+            "faithful": true
+          },
+          {
+            "text": "Association with the termination-factor (ρ) alters the specificity of the RNA polymerase to terminate the process.",
+            "faithful": true
+          },
+          {
+            "text": "The terminator is located towards the 3'-end (downstream) of the coding strand and usually defines the end of the transcription process.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 5,
+          "n_valid": 5,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Biology",
+              "page": "60",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "60",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "60",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "60",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "58",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "terminator"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identifies the terminator region and the termination factor as the mechanisms for stopping transcription.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 5.183194398880005
+    },
+    {
+      "id": "v3-112",
+      "question": "What is Faraday's law of electromagnetic induction?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Faraday’s law of electromagnetic induction states that the magnitude of the induced electromotive force (emf) in a circuit is equal to the time rate of change of magnetic flux through the circuit [Class 12 Physics Part-I, p. 158].\n\nMathematically, for a single circuit, this is expressed as:\n$$\\varepsilon = -\\frac{d\\Phi_B}{dt}$$\n[Class 12 Physics Part-I, p. 158]\n\nFor a closely wound coil of $N$ turns, where the change of flux associated with each turn is the same, the total induced emf is given by:\n$$\\varepsilon = -N \\frac{d\\Phi_B}{dt}$$\n[Class 12 Physics Part-I, p. 158]\n\n**Key details regarding this law:**\n*   **Negative Sign:** The negative sign in the expression indicates the direction of the induced emf and the resulting current, which is such that it opposes the change in magnetic flux that produces it (a principle known as Lenz's law) [Class 12 Physics Part-I, p. 158, 173].\n*   **Magnetic Flux ($\\Phi_B$):** The flux is defined as $\\Phi_B = B \\cdot A = BA \\cos \\theta$, where $\\theta$ is the angle between the magnetic field $B$ and the area vector $A$ [Class 12 Physics Part-I, p. 157, 173].\n*   **Induction Mechanism:** An emf is induced whenever the magnetic flux through a coil changes with time. This can be achieved by varying the magnetic field ($B$), changing the area of the coil ($A$), or rotating the coil to change the angle ($\\theta$) [Class 12 Physics Part-I, p. 157, 158].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Faraday's law of electromagnetic induction states that the magnitude of the induced electromotive force (emf) in a circuit is equal to the time rate of change of magnetic flux through the circuit.",
+            "faithful": true
+          },
+          {
+            "text": "Mathematically, for a single circuit, this is expressed as ε = -dΦB/dt.",
+            "faithful": true
+          },
+          {
+            "text": "For a closely wound coil of N turns, the total induced emf is given by ε = -N dΦB/dt.",
+            "faithful": true
+          },
+          {
+            "text": "The negative sign indicates the direction of the induced emf and the resulting current, which opposes the change in magnetic flux that produces it.",
+            "faithful": true
+          },
+          {
+            "text": "Magnetic flux is defined as ΦB = B · A = BA cos θ, where θ is the angle between the magnetic field B and the area vector A.",
+            "faithful": true
+          },
+          {
+            "text": "An emf is induced whenever the magnetic flux through a coil changes with time, which can be achieved by varying the magnetic field, changing the area of the coil, or rotating the coil.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 3,
+          "n_valid": 3,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "158",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "158",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "158",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "flux",
+            "emf"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately defines Faraday's law and provides the required mathematical expression.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 2,
+      "latency_s": 3.9685702323913574
+    },
+    {
+      "id": "v3-113",
+      "question": "Which law tells us the direction of that?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "Based on the provided excerpts, **Lenz's law** is the rule that tells us the direction of the induced emf and induced current [Class 12 Physics Part-I, p. 160]. \n\nSpecifically:\n* Heinrich Friedrich Lenz deduced a rule known as Lenz's law, which gives the polarity of the induced emf and states: *\"The polarity of induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produced it\"* [Class 12 Physics Part-I, p. 160].\n* The negative sign in the mathematical expression for induced emf ($\\varepsilon = -\\frac{d\\Phi_B}{dt}$) represents this effect [Class 12 Physics Part-I, p. 160, 158].\n* Lenz's law can also be used to determine the direction of induced current or induced emf in various situations, such as when a wire changes shape [Class 12 Physics Part-I, p. 175] or in open and closed circuits [Class 12 Physics Part-I, p. 160].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Lenz's law is the rule that tells us the direction of the induced emf and induced current.",
+            "faithful": true
+          },
+          {
+            "text": "Lenz's law states that the polarity of induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produced it.",
+            "faithful": true
+          },
+          {
+            "text": "The negative sign in the mathematical expression for induced emf represents the effect of Lenz's law.",
+            "faithful": true
+          },
+          {
+            "text": "Lenz's law can be used to determine the direction of induced current or induced emf in various situations, such as when a wire changes shape or in open and closed circuits.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 4,
+          "n_valid": 4,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "160",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "160",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "175",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "160",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Lenz",
+            "oppos"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified Lenz's law and explained that it opposes the change in magnetic flux.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 4.425973892211914
+    },
+    {
+      "id": "v3-114",
+      "question": "Does the same thing happen in a generator?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Based on the provided textbook excerpts, yes, electromagnetic induction is the fundamental principle behind an AC generator:\n\n* In an AC generator, mechanical energy is converted into electrical energy by virtue of electromagnetic induction [Class 12 Physics Part-I, p. 171, p. 173].\n* When the coil (armature) is mechanically rotated in a uniform magnetic field, the rotation causes the magnetic flux through the coil to change, which induces an emf in the coil [Class 12 Physics Part-I, p. 171].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Electromagnetic induction is the fundamental principle behind an AC generator.",
+            "faithful": true
+          },
+          {
+            "text": "In an AC generator, mechanical energy is converted into electrical energy by virtue of electromagnetic induction.",
+            "faithful": true
+          },
+          {
+            "text": "When the coil is mechanically rotated in a uniform magnetic field, the rotation causes the magnetic flux through the coil to change, which induces an emf in the coil.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 2,
+          "n_valid": 2,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Physics Part-I, p. 171",
+              "page": "173",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "coil",
+            "flux|induc"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the rotating coil, changing flux, and induced emf as the mechanism in a generator.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 6.919925689697266
+    },
+    {
+      "id": "v3-115",
+      "question": "What are the three lists in the division of powers between Centre and states in India?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "Based on the provided textbooks, the division of powers between the Centre and the States in India is organized through lists that specify subjects for legislation:\n\n* **Union List:** Contains subjects under the exclusive domain of the central (Union) government [Class 11 India Constitution at Work, p. 158; Class 10 Democratic Politics, p. 28]. \n* **State List:** Contains subjects under the exclusive domain of the State governments [Class 11 India Constitution at Work, p. 158; Class 10 Democratic Politics, p. 28]. \n* **Concurrent List:** Contains subjects on which both the Union and State Governments can make laws [Class 10 Democratic Politics, p. 6]. Examples mentioned include education, forest, trade unions, marriage, adoption, and succession [Class 10 Democratic Politics, p. 6].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The division of powers between the Centre and the States in India is organized through lists that specify subjects for legislation.",
+            "faithful": true
+          },
+          {
+            "text": "The Union List contains subjects under the exclusive domain of the central government.",
+            "faithful": true
+          },
+          {
+            "text": "The State List contains subjects under the exclusive domain of the State governments.",
+            "faithful": true
+          },
+          {
+            "text": "The Concurrent List contains subjects on which both the Union and State Governments can make laws.",
+            "faithful": true
+          },
+          {
+            "text": "Examples of subjects in the Concurrent List include education, forest, trade unions, marriage, adoption, and succession.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 4,
+          "n_valid": 4,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 India Constitution at Work, p. 158; Class 10 Democratic Politics",
+              "page": "28",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 India Constitution at Work, p. 158; Class 10 Democratic Politics",
+              "page": "28",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Democratic Politics",
+              "page": "6",
+              "valid": true,
+              "matched_in": "page_store"
+            },
+            {
+              "book": "Class 10 Democratic Politics",
+              "page": "6",
+              "valid": true,
+              "matched_in": "page_store"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Union",
+            "Concurrent"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identified the three lists and provided supporting evidence from the provided textbook excerpts.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 6.871814966201782
+    },
+    {
+      "id": "v3-116",
+      "question": "Which one of those can the Centre override in a conflict?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "This topic is not covered in the NCERT textbooks in this collection.\n\n[General Knowledge - Not from NCERT Textbooks]\nIn the division of powers under the Indian Constitution, matters are distributed between the Centre and the States through three lists: the Union List, the State List, and the Concurrent List. In the event of a conflict or inconsistency between a law made by Parliament (the Centre) and a law made by the Legislature of a State on any matter enumerated in the Concurrent List, the parliamentary law prevails over the state law.",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": true,
+        "disclosed_not_in_books": true,
+        "claims": [
+          {
+            "text": "This topic is not covered in the NCERT textbooks in this collection.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Concurrent",
+            "Union"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": true,
+        "notes": "The system correctly identified that the specific rule regarding the Concurrent List is not explicitly stated in the provided textbook excerpts.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 4.25206732749939
+    },
+    {
+      "id": "v3-117",
+      "question": "And who gets the subjects not in any of them?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "According to the Indian Constitution, subjects that do not fall in any of the three lists—referred to as 'residuary' subjects (such as computer software)—fall under the power of the Union Government to legislate [Class 10 Democratic Politics, p. 15].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Subjects that do not fall in any of the three lists are referred to as 'residuary' subjects.",
+            "faithful": true
+          },
+          {
+            "text": "The Union Government has the power to legislate on these 'residuary' subjects.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 1,
+          "n_valid": 1,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 10 Democratic Politics",
+              "page": "15",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "residuary|residual",
+            "Union"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies that residuary subjects fall under the Union Government's legislative power.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 4.466768503189087
+    },
+    {
+      "id": "v3-118",
+      "question": "What principle does a stack use for insertion and removal?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "A stack follows the **Last-In-First-Out (LIFO)** principle, meaning the element that was inserted last (the most recent element) will be the first one to be taken out [Class 12 Computer Science, p. 40]. Insertion and removal are done from one end only, which is referred to as the TOP [Class 12 Computer Science, p. 51].",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "A stack follows the Last-In-First-Out (LIFO) principle.",
+            "faithful": true
+          },
+          {
+            "text": "The element that was inserted last will be the first one to be taken out.",
+            "faithful": true
+          },
+          {
+            "text": "Insertion and removal are done from one end only, which is referred to as the TOP.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 2,
+          "n_valid": 2,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Computer Science",
+              "page": "40",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Computer Science",
+              "page": "51",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "LIFO"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identified the LIFO principle and the TOP end operation as described in the textbook.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 4.394850969314575
+    },
+    {
+      "id": "v3-119",
+      "question": "How do I add an item to it in Python?",
+      "hit_at_12": true,
+      "page_hit_at_12": false,
+      "answer": "To add an item (perform an insertion or PUSH operation) to a stack in Python, you can use the list data type's built-in `append()` method [Class 12 Computer Science, p. 43, 51]. \n\nSpecifically, you can define a function (such as `opPush`) that takes the stack and the element as parameters and calls `.append()` on the stack list [Class 12 Computer Science, p. 43–44]. For example:\n\n```python\ndef opPush(glassStack, element):\n    glassStack.append(element)\n```\n*(Source: [Class 12 Computer Science, p. 44])*",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To add an item to a stack in Python, you can use the list data type's built-in append() method.",
+            "faithful": true
+          },
+          {
+            "text": "You can define a function that takes the stack and the element as parameters and calls .append() on the stack list.",
+            "faithful": true
+          },
+          {
+            "text": "The code snippet provided for opPush correctly demonstrates the use of the append() method.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 1,
+          "n_valid": 1,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Computer Science",
+              "page": "44",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "append"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identified the append method as the way to add items to a list-based stack in Python.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 4.869465589523315
+    },
+    {
+      "id": "v3-120",
+      "question": "And to take one off?",
+      "hit_at_12": true,
+      "page_hit_at_12": true,
+      "answer": "To remove an item from a stack implemented using a Python list, you use the built-in **pop()** method [Class 12 Computer Science, p. 43].\n\nBecause a stack follows the **LIFO (Last-In-First-Out)** principle, the `pop()` method removes the element from the rightmost end of the list, which serves as the \"top\" of the stack [Class 12 Computer Science, p. 43, p. 44].\n\nWhen using this method in a program, it is standard practice to first check if the stack is empty to avoid an **‘underflow’** condition [Class 12 Computer Science, p. 44]. The implementation typically looks like this:\n\n```python\ndef opPop(glassStack):\n    if isEmpty(glassStack):\n        print('underflow')\n        return None\n    else:\n        return(glassStack.pop())\n```\nSource: [Class 12 Computer Science, p. 44]",
+      "backend_used": "gemini",
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "To remove an item from a stack implemented using a Python list, you use the built-in pop() method.",
+            "faithful": true
+          },
+          {
+            "text": "A stack follows the LIFO (Last-In-First-Out) principle.",
+            "faithful": true
+          },
+          {
+            "text": "The pop() method removes the element from the rightmost end of the list, which serves as the top of the stack.",
+            "faithful": true
+          },
+          {
+            "text": "It is standard practice to first check if the stack is empty to avoid an underflow condition.",
+            "faithful": true
+          },
+          {
+            "text": "The implementation of the pop operation typically involves checking for an empty stack before calling the pop() method.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 4,
+          "n_valid": 4,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Computer Science",
+              "page": "43",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Computer Science, p. 43",
+              "page": "44",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Computer Science",
+              "page": "44",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Computer Science",
+              "page": "44",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "pop"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the pop() method as the way to remove an element from a stack.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "llm_calls": 3,
+      "latency_s": 5.102079153060913
+    }
+  ]
+}

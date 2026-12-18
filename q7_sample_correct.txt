@@ -1,0 +1,100 @@
+=== Q7b 20 RANDOM CORRECT AGENTIC ANSWERS ===
+--- v3-095 [cross_grade] judge=gemini-3.1-flash-lite faith=1.0
+Q: Class 10 reflex action versus Class 11 neural control: what are the parts of the nervous system and a neuron?
+GOLD: The nervous system has central and peripheral parts; neurons consist of dendrites, cell body and axon and conduct impulses.
+A: Based on the provided textbook excerpts, here are the parts of the nervous system and a neuron:  ### Parts of the Nervous System * **Central Nervous System (CNS):** Consists of the brain and the spinal cord [Class 10 Science, p. 103; Class 11 Biology, p. 237]. The brain is the main coordinating centre [Class 10 Science, p. 103] and acts as the "command and control system" [Class 11 Biology, p. 235]. The brain is divided into three major parts:   1. **Fore-brain:** The main thinking part of the brain [Class 10 Science, p. 103]; in Class 11 details, it consists of the cerebrum, thalamus, and hypothalamus [Class 11 Biology, p. 237].   2. **Mid-brain:** Receives and integrates visual, tactile, a
+
+--- v3-019 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What is the repo rate?
+GOLD: The rate at which the central bank (RBI) lends short-term funds to commercial banks against securities.
+A: The repo rate is the interest rate at which the central bank lends money in a repurchase agreement (repo)—an agreement where the central bank buys a security with a specification about the date and price of its resale [Class 12 Introductory Macroeconomics, p. 22].
+
+--- v3-005 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What is the difference between 'coming together' and 'holding together' federations?
+GOLD: In coming-together federations independent states join to form a larger unit (e.g. USA); in holding-together federations a large country shares power between the centre and states (e.g. India).
+A: Based on the provided excerpts, the differences between the two routes through which federations are formed are as follows:  * **'Coming together' federations:** This route involves independent States coming together on their own to form a bigger unit, so that by pooling sovereignty and retaining their identity, they can increase their security [Class 10 Democratic Politics, p. 15]. In this category of federations, all the constituent States usually have equal power and are strong vis-à-vis the federal government [Class 10 Democratic Politics, p. 15]. Examples include the USA, Switzerland, and Australia [Class 10 Democratic Politics, p. 15]. * **'Holding together' federations:** This route i
+
+--- v3-111 [multi_turn] judge=gemini-3.1-flash-lite faith=1.0
+Q: And what makes it stop?
+GOLD: Transcription ends at the terminator region downstream of the gene.
+A: Transcription stops when the RNA polymerase reaches the terminator region [Class 12 Biology, p. 60].   Specifically, the transcription unit has a terminator located towards the 3'-end (downstream) of the coding strand, which usually defines the end of the transcription process (see Fig. 5.9, [Class 12 Biology, p. 58]). In bacteria, the RNA polymerase associates transiently with a **termination-factor ($\rho$)** to terminate transcription, and once the polymerase reaches the terminator region, the nascent RNA falls off along with the RNA polymerase, resulting in the termination of transcription [Class 12 Biology, p. 60].
+
+--- v3-042 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What is PCR used for?
+GOLD: The polymerase chain reaction amplifies a specific DNA segment using primers and thermostable Taq polymerase.
+A: Based on the provided textbooks, Polymerase Chain Reaction (PCR) is used for the following purposes:  * To amplify a small amount of DNA into thousands to millions of copies [Class 12 Biotechnology, p. 64, 52] (sometimes referred to as molecular photocopying [Class 12 Biotechnology, p. 52]). * To generate multiple copies of DNA from a few copies in vitro [Class 12 Biology, p. 138]. * To quantify mRNA to assess the expression of a gene [Class 12 Biotechnology, p. 56]. * To amplify minute DNA samples collected from crime scenes and fossils for further investigation [Class 12 Biotechnology, p. 56]. * To detect very low concentrations of a bacteria or virus when disease symptoms are not yet visi
+
+--- v3-038 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What is classical conditioning?
+GOLD: Learning in which a neutral stimulus, paired repeatedly with an unconditioned stimulus, comes to elicit a conditioned response, as in Pavlov's experiments.
+A: Based on the provided textbooks, **classical conditioning** is defined as a learning situation (and a type of conditioning) in which one stimulus becomes a signal for another stimulus, so that an organism comes to associate stimuli [Class 11 Introduction to Psychology, p. 80, 93].   Key features and procedures of classical conditioning include: * **The Process:** A neutral or conditioned stimulus (CS) that signals an unconditioned stimulus (US) begins to produce a conditioned response (CR) that anticipates and prepares the organism for the US [Class 11 Introduction to Psychology, p. 80, 93].  * **Classic Experiment:** Ivan P. Pavlov first investigated classical conditioning during studies on
+
+--- v3-035 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What are the stages of the demographic transition theory?
+GOLD: Three stages: high birth and death rates with slow growth; falling death rates with high birth rates and rapid growth; low birth and death rates with slow growth.
+A: Based on the provided excerpts, the demographic transition theory describes how the population of any region changes through stages as society progresses from a rural agrarian and illiterate society to an urban industrial and literate society [Class 12 Fundamentals of Human Geography, p. 10].   The theory is explained through a three-staged model (collectively known as the demographic cycle) [Class 12 Fundamentals of Human Geography, p. 10]:  * **Stage 1 (High Fluctuating / High birth and death rates):** This stage features high fertility and high mortality because people reproduce more to compensate for deaths caused by epidemics and variable food supply [Class 12 Fundamentals of Human Geog
+
+--- v3-022 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What happens when an acid reacts with a metal?
+GOLD: Hydrogen gas is evolved and a salt is formed.
+A: Based on the provided NCERT textbook excerpts, when an acid reacts with a metal, it gives a salt and evolves hydrogen gas [Class 10 Science, p. 23, 43, 33].   This relationship can be summarized by the following general reaction: $$\text{Metal} + \text{Acid} \rightarrow \text{Salt} + \text{Hydrogen gas}$$ [Class 10 Science, p. 44, 20]  **Additional details from the text:** * Hydrogen gas is generally produced when a reactive metal reacts with a dilute acid [Class 10 Science, p. 44]. * However, hydrogen gas is *not* normally evolved when a metal reacts with nitric acid ($\text{HNO}_3$), because $\text{HNO}_3$ is a strong oxidising agent that oxidizes the produced hydrogen to water while itsel
+
+--- v3-018 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What is GDP and what does it measure?
+GOLD: Gross Domestic Product is the market value of all final goods and services produced within a country's domestic territory in a year.
+A: Based on the provided NCERT textbook excerpts, here is what GDP is and what it measures:  * **Definition and Measurement of GDP:**    * Gross Domestic Product (GDP) is the value of all final goods and services produced within a country during a particular year [Class 10 Understanding Economic Development, p. 23].    * It can also be defined as the sum of production in the different sectors of the economy [Class 10 Understanding Economic Development, p. 23].    * Alternatively, GDP can be measured as the sum total of the gross value added (GVA) of all the firms in the economy [Class 12 Introductory Macroeconomics, p. i].  * **What GDP Shows:**    * GDP shows how big the economy is [Class 10 U
+
+--- v3-101 [cross_subject] judge=gemini-3.1-flash-lite faith=1.0
+Q: How do enzymes work as catalysts, and how does that relate to activation energy in kinetics?
+GOLD: Enzymes lower activation energy by forming enzyme-substrate complexes, speeding reactions as catalysts do in kinetics.
+A: Based on the provided NCERT textbook excerpts, here is how enzymes work as catalysts and their relation to activation energy:  ### How Enzymes Work as Catalysts * **Structure and Active Site:** Almost all enzymes are globular proteins [Class 12 Chemistry-II, p. 295]. When the polypeptide chain of an enzyme criss-crosses upon itself, it forms crevices or pockets called ‘active sites’ into which the substrate fits [Class 11 Biology, p. 113]. * **Enzyme-Substrate Complex Formation:** Each enzyme has a substrate-binding site that produces a short-lived, highly reactive enzyme-substrate (ES) complex [Class 11 Biology, p. 115]. The catalytic cycle proceeds through the following steps:   1. The sub
+
+--- v3-081 [enumeration] judge=gemini-3.1-flash-lite faith=1.0
+Q: What are the Big Five dimensions of personality?
+GOLD: Openness to experience, conscientiousness, extraversion, agreeableness and neuroticism.
+A: Based on the provided textbooks, Paul Costa and Robert McCrae examined all possible personality traits and identified a set of five factors often called the **Big Five Factors** [Class 12 Psychology, p. 33]. These five dimensions of personality are:  1. **Openness to experience**: Characterises people who are imaginative, curious, open to new ideas, and interested in cultural pursuits (while those who score low are rigid) [Class 12 Psychology, p. 33]. 2. **Extraversion**: Characterises people who are socially active, assertive, outgoing, talkative, and fun-loving (with shy people on the opposite side) [Class 12 Psychology, p. 33]. 3. **Agreeableness**: Characterises people who are helpful, c
+
+--- v3-016 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What was the Champaran satyagraha?
+GOLD: Gandhi's 1917 campaign in Champaran, Bihar, on behalf of peasants forced to grow indigo, his first major intervention in India.
+A: Based on the provided textbooks, the Champaran movement/satyagraha can be described as follows:  * **Origin and Cause:** The movement began in 1917 when a peasant from Bihar approached Mahatma Gandhi at the annual Congress in Lucknow in December 1916 (or persuaded him upon his return) to visit Champaran and see the harsh treatment and plight of the peasants by British indigo planters under the oppressive plantation system [Class 8 Our-Pasts-III, p. 37], [Class 12 Themes in Indian History-III, p. 289], [Class 12 Themes in Indian History-III, p. 289].  * **Objectives:** Mahatma Gandhi spent much of 1917 in Champaran seeking to obtain security of tenure for the peasants as well as the freedom t
+
+--- v3-087 [exception] judge=gemini-3.1-flash-lite faith=1.0
+Q: Why are Zn, Cd and Hg not considered transition elements?
+GOLD: Their d orbitals are completely filled (d10) in the atom and in common oxidation states.
+A: Zn, Cd, and Hg are not considered transition elements because their outer orbitals are represented by the general formula $(n-1)d^{10}ns^2$, meaning their $d$ orbitals are completely filled in the ground state as well as in their common oxidation states [Class 12 Chemistry-I, p. 91].
+
+--- v3-064 [formula] judge=gemini-3.1-flash-lite faith=1.0
+Q: What is the time period of a simple pendulum?
+GOLD: T = 2 pi sqrt(L/g).
+A: Based on the provided NCERT textbook excerpts, here is the answer to your question:  ### Definition of Time Period * The time taken by a pendulum to complete one oscillation is called its time period [Class 7 Curiosity, p. 109, Class 7 Curiosity, p. 118]. * One complete oscillation occurs when the bob starts from its mean position $O$, moves to extreme position $A$, changes direction and moves to another extreme position $B$, changes direction, and comes back to $O$ (see Fig. 8.7b, [Class 7 Curiosity, p. 109]). It also completes one oscillation when the bob moves from one extreme position $A$ to another extreme position $B$ and comes back to $A$ [Class 7 Curiosity, p. 109].  ### Formula and 
+
+--- v3-006 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: What is threshold frequency in the photoelectric effect?
+GOLD: The minimum frequency of incident radiation below which no photoelectrons are emitted from a metal surface, however intense the light.
+A: Based on the provided textbooks, the **threshold frequency** ($\nu_0$) is defined as a certain minimum cut-off frequency of incident radiation below which no photoelectric emission takes place, no matter how intense the incident light is [Class 12 Physics Part-II, p. 280].   Key points about the threshold frequency from the excerpts: * **Dependence:** It is a characteristic value that is different for different metals [Class 12 Physics Part-II, p. 280, 287]. * **Relation to Work Function:** It is related to the work function ($\phi_0$ or $W_0$) by the equation $\nu_0 = \frac{\phi_0}{h}$ (where $h$ is Planck's constant), meaning that greater work functions require higher threshold frequencies
+
+--- v3-034 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: When and why was the Emergency declared in India?
+GOLD: It was declared in June 1975 by Indira Gandhi's government under Article 352, citing internal disturbance.
+A: Based on the provided textbooks, here is when and why the Emergency was declared in India:  * **When it was declared:**    * The state of emergency was declared on **25 June 1975** [Class 12 Politics in India Since Independence, p. 98, p. 92] (and also referred to as being imposed in 1975–77 [Class 9 Understanding Society India and Beyond PART-I, p. 155]).   * **Why it was declared:**    * The government declared the Emergency invoking Article 352 of the Constitution on the grounds of a threat of **internal disturbances** (or perceived threat of internal disturbance / internal disorder) [Class 12 Politics in India Since Independence, p. 98, p. 92; Class 9 Understanding Society India and Beyo
+
+--- v3-036 [single_book] judge=gemini-3.1-flash-lite faith=1.0
+Q: How is the Human Development Index measured?
+GOLD: HDI combines health (life expectancy), education (knowledge) and standard of living (access to resources).
+A: Based on the provided NCERT textbook excerpts, the Human Development Index (HDI) is measured and calculated as follows:  * **Key Areas Assessed:** The HDI ranks countries based on their performance in three key areas of human development: **health**, **education**, and **access to resources** [Class 12 Fundamentals of Human Geography, p. 17].  * **Indicators Chosen:**   * **Health:** Assessed using **life expectancy at birth** [Class 12 Fundamentals of Human Geography, p. 17].   * **Education:** Represented by the **adult literacy rate** and the **gross enrolment ratio** [Class 12 Fundamentals of Human Geography, p. 17].   * **Access to Resources:** Measured in terms of **purchasing power (i
+
+--- v3-074 [enumeration] judge=gemini-3.1-flash-lite faith=1.0
+Q: What are the differences between mitosis and meiosis?
+GOLD: Mitosis gives two identical diploid daughter cells in one division; meiosis gives four haploid cells after two divisions with crossing over.
+A: Based on the provided NCERT textbook excerpts, the differences between mitosis and meiosis are as follows:  * **Number of Divisions and Daughter Cells:** Mitosis results in daughter cells through a single division, whereas meiosis is a two-step division process where the parent cell divides twice, one after the other, to form four daughter cells [Class 9 Exploration, p. 22; Class 11 Biology, p. 125]. * **Chromosome and DNA Number (Ploidy):** Mitosis is an equational division where the number of chromosomes and the genetic complement in the progeny cells remain the same as the parent cell [Class 11 Biology, p. 122, 125]. In contrast, meiosis is a reduction division that reduces the chromosome
+
+--- v3-089 [exception] judge=gemini-3.5-flash-lite faith=1.0
+Q: Why is first ionisation enthalpy of nitrogen higher than that of oxygen?
+GOLD: Nitrogen has a stable half-filled p subshell, so removing an electron needs more energy than from oxygen.
+A: The first ionization enthalpy of nitrogen is higher than that of oxygen because in a nitrogen atom, three 2p-electrons reside in different atomic orbitals (following Hund's rule), whereas in an oxygen atom, two of the four 2p-electrons must occupy the same 2p-orbital, resulting in an increased electron-electron repulsion [Class 11 Chemistry Part-I, p. 89]. Consequently, it is easier to remove the fourth 2p-electron from oxygen than it is to remove one of the three 2p-electrons from nitrogen [Class 11 Chemistry Part-I, p. 89].
+
+--- v3-083 [exception] judge=gemini-3.1-flash-lite faith=1.0
+Q: Why does nitric acid not liberate hydrogen gas when it reacts with metals?
+GOLD: It is a strong oxidising agent and oxidises the hydrogen produced to water, itself being reduced to nitrogen oxides; only Mg and Mn give H2 with very dilute HNO3.
+A: Hydrogen gas is not evolved when a metal reacts with nitric acid ($\text{HNO}_3$) because $\text{HNO}_3$ is a strong oxidising agent [Class 10 Science, p. 44]. It oxidises the produced hydrogen ($\text{H}_2$) to water ($\text{H}_2\text{O}$) and itself gets reduced to any of the nitrogen oxides ($\text{N}_2\text{O}$, $\text{NO}$, $\text{NO}_2$) [Class 10 Science, p. 44].

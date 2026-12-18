@@ -1,0 +1,2718 @@
+{
+  "counts": {
+    "history": 10,
+    "cleanup_changed": 118,
+    "numeric": 40,
+    "gated": 119,
+    "plain": 31
+  },
+  "correctness_mean": 0.8682170542635659,
+  "n_correctness": 129,
+  "latency_p50": 3.478,
+  "latency_p95": 6.770150000000004,
+  "llm_calls_mean": 2.1466666666666665,
+  "cleanup": {
+    "v3-001": {
+      "original": "What role does a salt bridge play in a galvanic cell?",
+      "search_query": "role of a salt bridge in a galvanic cell",
+      "changed": true
+    },
+    "v3-002": {
+      "original": "What is mutual inductance?",
+      "search_query": "What is mutual inductance?",
+      "changed": false
+    },
+    "v3-003": {
+      "original": "What does Mendel's law of segregation say?",
+      "search_query": "Mendel's law of segregation",
+      "changed": true
+    },
+    "v3-004": {
+      "original": "Why are mitochondria called the powerhouse of the cell?",
+      "search_query": "Why are mitochondria called the powerhouse of the cell",
+      "changed": true
+    },
+    "v3-005": {
+      "original": "What is the difference between 'coming together' and 'holding together' federations?",
+      "search_query": "difference between coming together and holding together federations",
+      "changed": true
+    },
+    "v3-006": {
+      "original": "What is threshold frequency in the photoelectric effect?",
+      "search_query": "threshold frequency photoelectric effect",
+      "changed": true
+    },
+    "v3-007": {
+      "original": "What is the depletion region in a p-n junction?",
+      "search_query": "What is the depletion region in a p-n junction?",
+      "changed": false
+    },
+    "v3-008": {
+      "original": "Why is DNA replication described as semi-conservative?",
+      "search_query": "Why is DNA replication described as semi-conservative?",
+      "changed": false
+    },
+    "v3-009": {
+      "original": "What is the greenhouse effect?",
+      "search_query": "What is the greenhouse effect?",
+      "changed": false
+    },
+    "v3-010": {
+      "original": "What is a Series in Pandas?",
+      "search_query": "What is a Series in Pandas?",
+      "changed": false
+    },
+    "v3-011": {
+      "original": "What principle does a stack follow for insertion and deletion?",
+      "search_query": "What principle does a stack follow for insertion and deletion?",
+      "changed": false
+    },
+    "v3-012": {
+      "original": "What is the difference between a primary key and a foreign key in a relational database?",
+      "search_query": "difference between primary key and foreign key in relational database",
+      "changed": true
+    },
+    "v3-013": {
+      "original": "State Hess's law of constant heat summation.",
+      "search_query": "Hess's law of constant heat summation",
+      "changed": true
+    },
+    "v3-014": {
+      "original": "What is drift velocity?",
+      "search_query": "What is drift velocity?",
+      "changed": false
+    },
+    "v3-015": {
+      "original": "What was the role of mansabdars in the Mughal administration?",
+      "search_query": "role of mansabdars in the Mughal administration",
+      "changed": true
+    },
+    "v3-016": {
+      "original": "What was the Champaran satyagraha?",
+      "search_query": "Champaran Satyagraha",
+      "changed": true
+    },
+    "v3-017": {
+      "original": "What does price elasticity of demand measure?",
+      "search_query": "What does price elasticity of demand measure",
+      "changed": true
+    },
+    "v3-018": {
+      "original": "What is GDP and what does it measure?",
+      "search_query": "What is GDP and what does it measure?",
+      "changed": false
+    },
+    "v3-019": {
+      "original": "What is the repo rate?",
+      "search_query": "What is the repo rate?",
+      "changed": false
+    },
+    "v3-020": {
+      "original": "Where do the light reactions of photosynthesis take place?",
+      "search_query": "Where do the light reactions of photosynthesis take place",
+      "changed": true
+    },
+    "v3-021": {
+      "original": "Where does the Krebs cycle occur in a eukaryotic cell?",
+      "search_query": "Where does the Krebs cycle occur in a eukaryotic cell?",
+      "changed": false
+    },
+    "v3-022": {
+      "original": "What happens when an acid reacts with a metal?",
+      "search_query": "What happens when an acid reacts with a metal?",
+      "changed": false
+    },
+    "v3-023": {
+      "original": "What is the function of the iris in the human eye?",
+      "search_query": "function of the iris in the human eye",
+      "changed": true
+    },
+    "v3-024": {
+      "original": "What is a reflex action?",
+      "search_query": "What is a reflex action?",
+      "changed": false
+    },
+    "v3-025": {
+      "original": "What is the role of the ozone layer and what damages it?",
+      "search_query": "role of the ozone layer and substances that deplete it",
+      "changed": true
+    },
+    "v3-026": {
+      "original": "What is the kharif cropping season in India?",
+      "search_query": "What is the kharif cropping season in India?",
+      "changed": false
+    },
+    "v3-027": {
+      "original": "Which cities does the Golden Quadrilateral connect?",
+      "search_query": "Which cities does the Golden Quadrilateral connect?",
+      "changed": false
+    },
+    "v3-028": {
+      "original": "What does the MGNREGA 2005 guarantee?",
+      "search_query": "MGNREGA 2005 guarantees",
+      "changed": true
+    },
+    "v3-029": {
+      "original": "What is a Self-Help Group?",
+      "search_query": "What is a Self-Help Group?",
+      "changed": false
+    },
+    "v3-030": {
+      "original": "Why is power sharing desirable?",
+      "search_query": "Why is power sharing desirable?",
+      "changed": false
+    },
+    "v3-031": {
+      "original": "What is the difference between negative and positive liberty?",
+      "search_query": "difference between negative and positive liberty",
+      "changed": true
+    },
+    "v3-032": {
+      "original": "What is Rawls' 'veil of ignorance'?",
+      "search_query": "Rawls veil of ignorance",
+      "changed": true
+    },
+    "v3-033": {
+      "original": "What was the Cuban Missile Crisis?",
+      "search_query": "Cuban Missile Crisis",
+      "changed": true
+    },
+    "v3-034": {
+      "original": "When and why was the Emergency declared in India?",
+      "search_query": "When and why was the Emergency declared in India",
+      "changed": true
+    },
+    "v3-035": {
+      "original": "What are the stages of the demographic transition theory?",
+      "search_query": "stages of the demographic transition theory",
+      "changed": true
+    },
+    "v3-036": {
+      "original": "How is the Human Development Index measured?",
+      "search_query": "How is the Human Development Index measured?",
+      "changed": false
+    },
+    "v3-037": {
+      "original": "What is the Coriolis force?",
+      "search_query": "Coriolis force definition and explanation",
+      "changed": true
+    },
+    "v3-038": {
+      "original": "What is classical conditioning?",
+      "search_query": "What is classical conditioning?",
+      "changed": false
+    },
+    "v3-039": {
+      "original": "What is socialisation?",
+      "search_query": "What is socialisation?",
+      "changed": false
+    },
+    "v3-040": {
+      "original": "What is the role of SEBI?",
+      "search_query": "role of SEBI",
+      "changed": true
+    },
+    "v3-041": {
+      "original": "What are the elements of the marketing mix?",
+      "search_query": "elements of the marketing mix",
+      "changed": true
+    },
+    "v3-042": {
+      "original": "What is PCR used for?",
+      "search_query": "What is PCR used for?",
+      "changed": false
+    },
+    "v3-043": {
+      "original": "What is the function of Sertoli cells?",
+      "search_query": "function of Sertoli cells",
+      "changed": true
+    },
+    "v3-044": {
+      "original": "What is convergent evolution?",
+      "search_query": "What is convergent evolution?",
+      "changed": false
+    },
+    "v3-045": {
+      "original": "What is ecological succession?",
+      "search_query": "What is ecological succession?",
+      "changed": false
+    },
+    "v3-046": {
+      "original": "State the work-energy theorem.",
+      "search_query": "State the work-energy theorem.",
+      "changed": false
+    },
+    "v3-047": {
+      "original": "State Kepler's third law of planetary motion.",
+      "search_query": "Kepler's third law of planetary motion",
+      "changed": true
+    },
+    "v3-048": {
+      "original": "What is Bernoulli's principle?",
+      "search_query": "What is Bernoulli's principle?",
+      "changed": false
+    },
+    "v3-049": {
+      "original": "State the first law of thermodynamics.",
+      "search_query": "State the first law of thermodynamics.",
+      "changed": false
+    },
+    "v3-050": {
+      "original": "What is Markovnikov's rule?",
+      "search_query": "Markovnikov's rule",
+      "changed": true
+    },
+    "v3-051": {
+      "original": "What is the Cannizzaro reaction?",
+      "search_query": "Cannizzaro reaction",
+      "changed": true
+    },
+    "v3-052": {
+      "original": "What is the expression for the Lorentz force on a charge moving in electric and magnetic fields?",
+      "search_query": "expression for Lorentz force on a moving charge in electric and magnetic fields",
+      "changed": true
+    },
+    "v3-053": {
+      "original": "State Coulomb's law in vector or scalar form with the constant k.",
+      "search_query": "Coulomb's law vector and scalar form with constant k",
+      "changed": true
+    },
+    "v3-054": {
+      "original": "What is the formula for the capacitance of a parallel plate capacitor?",
+      "search_query": "capacitance of a parallel plate capacitor formula",
+      "changed": true
+    },
+    "v3-055": {
+      "original": "What is the lens formula?",
+      "search_query": "What is the lens formula?",
+      "changed": false
+    },
+    "v3-056": {
+      "original": "Write Einstein's photoelectric equation.",
+      "search_query": "Einstein's photoelectric equation",
+      "changed": true
+    },
+    "v3-057": {
+      "original": "What is the law of radioactive decay and the relation between half-life and decay constant?",
+      "search_query": "law of radioactive decay and relation between half-life and decay constant",
+      "changed": true
+    },
+    "v3-058": {
+      "original": "Write the Nernst equation for an electrochemical cell.",
+      "search_query": "Nernst equation for an electrochemical cell",
+      "changed": true
+    },
+    "v3-059": {
+      "original": "What is the integrated rate equation for a first-order reaction?",
+      "search_query": "integrated rate equation for a first-order reaction",
+      "changed": true
+    },
+    "v3-060": {
+      "original": "How is the elevation in boiling point related to molality?",
+      "search_query": "relation between elevation in boiling point and molality",
+      "changed": true
+    },
+    "v3-061": {
+      "original": "What is the average translational kinetic energy of a gas molecule?",
+      "search_query": "average translational kinetic energy of a gas molecule",
+      "changed": true
+    },
+    "v3-062": {
+      "original": "What is the escape velocity from the Earth's surface in terms of g and R?",
+      "search_query": "escape velocity from the Earth's surface in terms of g and R",
+      "changed": true
+    },
+    "v3-063": {
+      "original": "What is the relation between torque, moment of inertia and angular acceleration?",
+      "search_query": "relation between torque moment of inertia and angular acceleration",
+      "changed": true
+    },
+    "v3-064": {
+      "original": "What is the time period of a simple pendulum?",
+      "search_query": "What is the time period of a simple pendulum?",
+      "changed": false
+    },
+    "v3-065": {
+      "original": "What is the efficiency of a Carnot engine?",
+      "search_query": "efficiency of a Carnot engine",
+      "changed": true
+    },
+    "v3-066": {
+      "original": "What is the Gibbs energy relation for spontaneity?",
+      "search_query": "Gibbs free energy relation for spontaneity",
+      "changed": true
+    },
+    "v3-067": {
+      "original": "How is pH defined?",
+      "search_query": "How is pH defined?",
+      "changed": false
+    },
+    "v3-068": {
+      "original": "What is the formula for the investment multiplier?",
+      "search_query": "formula for investment multiplier",
+      "changed": true
+    },
+    "v3-069": {
+      "original": "How is the fiscal deficit defined?",
+      "search_query": "definition of fiscal deficit",
+      "changed": true
+    },
+    "v3-070": {
+      "original": "List the layers of the atmosphere from the surface upward.",
+      "search_query": "layers of the atmosphere from the surface upward",
+      "changed": true
+    },
+    "v3-071": {
+      "original": "Name the phases of the cell cycle.",
+      "search_query": "phases of the cell cycle",
+      "changed": true
+    },
+    "v3-072": {
+      "original": "What are the functions of money?",
+      "search_query": "functions of money",
+      "changed": true
+    },
+    "v3-073": {
+      "original": "What are the functions of management?",
+      "search_query": "functions of management",
+      "changed": true
+    },
+    "v3-074": {
+      "original": "What are the differences between mitosis and meiosis?",
+      "search_query": "differences between mitosis and meiosis",
+      "changed": true
+    },
+    "v3-075": {
+      "original": "What are the Union, State and Concurrent lists?",
+      "search_query": "Union, State and Concurrent lists",
+      "changed": true
+    },
+    "v3-076": {
+      "original": "Give the three sectors of the economy with examples.",
+      "search_query": "three sectors of the economy with examples",
+      "changed": true
+    },
+    "v3-077": {
+      "original": "What are the types of RNA and their roles in protein synthesis?",
+      "search_query": "types of RNA and their roles in protein synthesis",
+      "changed": true
+    },
+    "v3-078": {
+      "original": "What are the five kingdoms in Whittaker's classification?",
+      "search_query": "Whittaker's five kingdom classification",
+      "changed": true
+    },
+    "v3-079": {
+      "original": "What types of isomerism occur in coordination compounds?",
+      "search_query": "types of isomerism in coordination compounds",
+      "changed": true
+    },
+    "v3-080": {
+      "original": "What are the major soil types of India?",
+      "search_query": "major soil types of India",
+      "changed": true
+    },
+    "v3-081": {
+      "original": "What are the Big Five dimensions of personality?",
+      "search_query": "Big Five personality traits dimensions",
+      "changed": true
+    },
+    "v3-082": {
+      "original": "Do all traits follow Mendel's dominance rule, or are there exceptions?",
+      "search_query": "exceptions to Mendel's law of dominance",
+      "changed": true
+    },
+    "v3-083": {
+      "original": "Why does nitric acid not liberate hydrogen gas when it reacts with metals?",
+      "search_query": "Why does nitric acid not liberate hydrogen gas when it reacts with metals",
+      "changed": true
+    },
+    "v3-084": {
+      "original": "What are the exceptions to the octet rule?",
+      "search_query": "What are the exceptions to the octet rule?",
+      "changed": false
+    },
+    "v3-085": {
+      "original": "Why is water's expansion on cooling below 4 C anomalous?",
+      "search_query": "Why is water's expansion on cooling below 4 C anomalous?",
+      "changed": false
+    },
+    "v3-086": {
+      "original": "Do all conductors obey Ohm's law?",
+      "search_query": "Do all conductors obey Ohm's law",
+      "changed": true
+    },
+    "v3-087": {
+      "original": "Why are Zn, Cd and Hg not considered transition elements?",
+      "search_query": "Why are zinc cadmium and mercury not considered transition elements",
+      "changed": true
+    },
+    "v3-088": {
+      "original": "Why are viruses not treated as ordinary living organisms?",
+      "search_query": "Why are viruses not considered living organisms",
+      "changed": true
+    },
+    "v3-089": {
+      "original": "Why is first ionisation enthalpy of nitrogen higher than that of oxygen?",
+      "search_query": "Why is first ionisation enthalpy of nitrogen higher than that of oxygen?",
+      "changed": false
+    },
+    "v3-090": {
+      "original": "I'm in Class 10: how does the drift of electrons explain current in a wire, and how does it connect to Ohm's law?",
+      "search_query": "drift velocity of electrons electric current in a wire relation to Ohm's law",
+      "changed": true
+    },
+    "v3-091": {
+      "original": "I'm a Class 10 student: how does a current-carrying wire make a magnetic field, and what does the Biot-Savart law add?",
+      "search_query": "how does a current-carrying wire create a magnetic field and what does the Biot-Savart law add",
+      "changed": true
+    },
+    "v3-092": {
+      "original": "Class 10 heredity versus Class 12 inheritance: how do Mendel's crosses relate to the chromosome theory?",
+      "search_query": "Class 10 heredity vs Class 12 inheritance Mendel's crosses chromosome theory",
+      "changed": true
+    },
+    "v3-093": {
+      "original": "In Class 10 I learnt about acids and bases; how does pH relate to ionisation equilibrium of weak acids?",
+      "search_query": "relationship between pH and ionization equilibrium of weak acids",
+      "changed": true
+    },
+    "v3-094": {
+      "original": "I learnt mirrors and reflection in Class 8; what are the mirror formula and sign conventions in the senior book?",
+      "search_query": "mirror formula and sign conventions",
+      "changed": true
+    },
+    "v3-095": {
+      "original": "Class 10 reflex action versus Class 11 neural control: what are the parts of the nervous system and a neuron?",
+      "search_query": "reflex action versus neural control parts of the nervous system and neuron",
+      "changed": true
+    },
+    "v3-096": {
+      "original": "In Class 10 I studied federalism; how does the Constitution at Work book describe Centre-State relations?",
+      "search_query": "Constitution at Work Centre-State relations federalism",
+      "changed": true
+    },
+    "v3-097": {
+      "original": "I'm in Class 10: how do the carbon compounds I studied relate to haloalkanes and their nomenclature?",
+      "search_query": "relationship between carbon compounds and haloalkanes nomenclature",
+      "changed": true
+    },
+    "v3-098": {
+      "original": "How does the greenhouse effect connect with threats to biodiversity and ecosystems?",
+      "search_query": "greenhouse effect connection with threats to biodiversity and ecosystems",
+      "changed": true
+    },
+    "v3-099": {
+      "original": "How are Python lists related to Pandas Series?",
+      "search_query": "relationship between Python lists and Pandas Series",
+      "changed": true
+    },
+    "v3-100": {
+      "original": "How did the framing of the Indian Constitution through the Constituent Assembly relate to how institutions function today?",
+      "search_query": "framing of the Indian Constitution Constituent Assembly and its relation to current institutional functioning",
+      "changed": true
+    },
+    "v3-101": {
+      "original": "How do enzymes work as catalysts, and how does that relate to activation energy in kinetics?",
+      "search_query": "how enzymes work as catalysts and relation to activation energy in kinetics",
+      "changed": true
+    },
+    "v3-102": {
+      "original": "How are amino acids linked in proteins and what are protein structure levels?",
+      "search_query": "amino acid linkage in proteins and protein structure levels",
+      "changed": true
+    },
+    "v3-103": {
+      "original": "How did Five Year Plans relate to the planning model in post-independence politics?",
+      "search_query": "relationship between Five Year Plans and the planning model in post-independence Indian politics",
+      "changed": true
+    },
+    "v3-104": {
+      "original": "How are human capital and human development related to economic growth?",
+      "search_query": "Relationship between human capital, human development, and economic growth",
+      "changed": true
+    },
+    "v3-105": {
+      "original": "How do learning and socialisation differ in explaining how people acquire behaviour?",
+      "search_query": "Difference between learning and socialisation in acquiring behavior",
+      "changed": true
+    },
+    "v3-106": {
+      "original": "What does Le Chatelier's principle state?",
+      "search_query": "Le Chatelier's principle statement",
+      "changed": true
+    },
+    "v3-107": {
+      "original": "Why does that happen when the pressure is increased?",
+      "search_query": "effect of increased pressure",
+      "changed": true
+    },
+    "v3-108": {
+      "original": "And what about adding a catalyst there?",
+      "search_query": "effect of adding a catalyst",
+      "changed": true
+    },
+    "v3-109": {
+      "original": "What is the role of RNA polymerase in transcription?",
+      "search_query": "role of RNA polymerase in transcription",
+      "changed": true
+    },
+    "v3-110": {
+      "original": "Where does it bind to get started?",
+      "search_query": "Where does it bind to initiate transcription",
+      "changed": true
+    },
+    "v3-111": {
+      "original": "And what makes it stop?",
+      "search_query": "What causes it to stop",
+      "changed": true
+    },
+    "v3-112": {
+      "original": "What is Faraday's law of electromagnetic induction?",
+      "search_query": "Faraday's law of electromagnetic induction",
+      "changed": true
+    },
+    "v3-113": {
+      "original": "Which law tells us the direction of that?",
+      "search_query": "Which law determines the direction of magnetic field or induced current",
+      "changed": true
+    },
+    "v3-114": {
+      "original": "Does the same thing happen in a generator?",
+      "search_query": "How does an electrical generator work",
+      "changed": true
+    },
+    "v3-115": {
+      "original": "What are the three lists in the division of powers between Centre and states in India?",
+      "search_query": "three lists in the division of powers between Centre and states in India",
+      "changed": true
+    },
+    "v3-116": {
+      "original": "Which one of those can the Centre override in a conflict?",
+      "search_query": "Central government override state laws conflict Indian constitution",
+      "changed": true
+    },
+    "v3-117": {
+      "original": "And who gets the subjects not in any of them?",
+      "search_query": "residual powers constitution union state concurrent lists",
+      "changed": true
+    },
+    "v3-118": {
+      "original": "What principle does a stack use for insertion and removal?",
+      "search_query": "What principle does a stack use for insertion and removal?",
+      "changed": false
+    },
+    "v3-119": {
+      "original": "How do I add an item to it in Python?",
+      "search_query": "how to add an item to a list or dictionary in Python",
+      "changed": true
+    },
+    "v3-120": {
+      "original": "And to take one off?",
+      "search_query": "how to remove one",
+      "changed": true
+    },
+    "v3-121": {
+      "original": "Two point charges of 2 uC and 3 uC are 0.3 m apart in vacuum. What is the force between them?",
+      "search_query": "force between two point charges of 2 uC and 3 uC separated by 0.3 m in vacuum",
+      "changed": true
+    },
+    "v3-122": {
+      "original": "A radioactive sample of 80 g has a half-life of 10 days. How much remains after 30 days?",
+      "search_query": "radioactive sample 80 g half-life 10 days amount remaining after 30 days",
+      "changed": true
+    },
+    "v3-123": {
+      "original": "A Carnot engine works between 400 K and 300 K. What is its efficiency?",
+      "search_query": "Carnot engine efficiency between 400 K and 300 K",
+      "changed": true
+    },
+    "v3-124": {
+      "original": "A simple pendulum is 1 m long and g = 9.8 m/s^2. Find its time period.",
+      "search_query": "time period of a simple pendulum of length 1 m with g = 9.8 m/s^2",
+      "changed": true
+    },
+    "v3-125": {
+      "original": "If MPC is 0.8 and investment rises by Rs 100 crore, what is the rise in income?",
+      "search_query": "calculate rise in income given MPC 0.8 and investment rise of 100 crore",
+      "changed": true
+    },
+    "v3-126": {
+      "original": "bro how does the heart pump blood, like what are the chambers",
+      "search_query": "how does the heart pump blood and what are its chambers",
+      "changed": true
+    },
+    "v3-127": {
+      "original": "Newton ka third law kya hota hai?",
+      "search_query": "Newton's third law of motion",
+      "changed": true
+    },
+    "v3-128": {
+      "original": "whts the diff b/w speed n velocity",
+      "search_query": "difference between speed and velocity",
+      "changed": true
+    },
+    "v3-129": {
+      "original": "why do we see lightning first and hear thunder later??",
+      "search_query": "why do we see lightning first and hear thunder later",
+      "changed": true
+    },
+    "v3-130": {
+      "original": "mere pet mein acid kyun banta hai, which acid is that",
+      "search_query": "causes of stomach acid production and which acid is present in the stomach",
+      "changed": true
+    },
+    "v3-131": {
+      "original": "Prove the Pythagoras theorem using similar triangles from NCERT Class 10 Mathematics.",
+      "search_query": "Prove Pythagoras theorem using similar triangles",
+      "changed": true
+    },
+    "v3-132": {
+      "original": "Solve x^2 - 5x + 6 = 0 as in Class 10 Maths.",
+      "search_query": "Solve x^2 - 5x + 6 = 0",
+      "changed": true
+    },
+    "v3-133": {
+      "original": "Integrate sin x cos x as taught in Class 12 Maths.",
+      "search_query": "integrate sin x cos x",
+      "changed": true
+    },
+    "v3-134": {
+      "original": "Explain the story of Abhijnanashakuntalam from the Class 8 Sanskrit book.",
+      "search_query": "Abhijnanashakuntalam story",
+      "changed": true
+    },
+    "v3-135": {
+      "original": "Summarise 'The Last Lesson' from Class 12 English Flamingo.",
+      "search_query": "The Last Lesson Class 12 English Flamingo summary",
+      "changed": true
+    },
+    "v3-136": {
+      "original": "Explain the meaning of Kabir's dohe from the Hindi Sparsh textbook.",
+      "search_query": "meaning of Kabir dohe Hindi Sparsh textbook",
+      "changed": true
+    },
+    "v3-137": {
+      "original": "What is the central theme of Ozymandias in the Class 11 English Hornbill book?",
+      "search_query": "central theme of Ozymandias Hornbill Class 11 English",
+      "changed": true
+    },
+    "v3-138": {
+      "original": "Give me a recipe for hyderabadi biryani.",
+      "search_query": "recipe for Hyderabadi biryani",
+      "changed": true
+    },
+    "v3-139": {
+      "original": "How do I set up a Redux store in a React app?",
+      "search_query": "how to set up a Redux store in a React app",
+      "changed": true
+    },
+    "v3-140": {
+      "original": "Who won the 2018 FIFA World Cup?",
+      "search_query": "Who won the 2018 FIFA World Cup",
+      "changed": true
+    },
+    "v3-141": {
+      "original": "What does NCERT Class 12 Physics say about Bell's inequality and quantum entanglement?",
+      "search_query": "Bell's inequality and quantum entanglement",
+      "changed": true
+    },
+    "v3-142": {
+      "original": "What is the CRISPR-Cas9 Prime Editing protocol in NCERT Class 12 Biology?",
+      "search_query": "CRISPR Cas9 Prime Editing protocol NCERT Class 12 Biology",
+      "changed": true
+    },
+    "v3-143": {
+      "original": "How does NCERT Class 12 Computer Science implement B+ trees in C++?",
+      "search_query": "NCERT Class 12 Computer Science B+ trees implementation in C++",
+      "changed": true
+    },
+    "v3-144": {
+      "original": "Derive the Schrodinger wave equation solution for hydrogen as in NCERT Class 12 Physics.",
+      "search_query": "Derive the Schrodinger wave equation solution for hydrogen NCERT Class 12 Physics",
+      "changed": true
+    },
+    "v3-145": {
+      "original": "What does NCERT Class 12 Physics say about the discovery of the Higgs boson?",
+      "search_query": "discovery of the Higgs boson",
+      "changed": true
+    },
+    "v3-146": {
+      "original": "Explain the Suzuki coupling mechanism from NCERT Class 12 Chemistry.",
+      "search_query": "Suzuki coupling mechanism NCERT Class 12 Chemistry",
+      "changed": true
+    },
+    "v3-147": {
+      "original": "Explain Lagrangian mechanics as covered in NCERT Class 11 Physics.",
+      "search_query": "Lagrangian mechanics NCERT Class 11 Physics",
+      "changed": true
+    },
+    "v3-148": {
+      "original": "How does NCERT Class 12 Computer Science explain backpropagation in deep neural networks?",
+      "search_query": "backpropagation in deep neural networks NCERT Class 12 Computer Science",
+      "changed": true
+    },
+    "v3-149": {
+      "original": "How does NCERT Class 12 explain deploying applications with Kubernetes?",
+      "search_query": "deploying applications with Kubernetes NCERT Class 12",
+      "changed": true
+    },
+    "v3-150": {
+      "original": "What does NCERT Class 12 Economics say about the Black-Scholes option pricing model?",
+      "search_query": "Black-Scholes option pricing model NCERT Class 12 Economics",
+      "changed": true
+    }
+  },
+  "per_query": [
+    {
+      "id": "v3-001",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.872,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-002",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 4.762,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-003",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.631,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-004",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.178,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-005",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.737,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-006",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.393,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-007",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": null,
+      "latency_s": 1.706,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-008",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 0,
+      "latency_s": 1.98,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-009",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.06,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-010",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.62,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-011",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.37,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-012",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.259,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-013",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.334,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-014",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.854,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-015",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.817,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-016",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.527,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-017",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.937,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-018",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.032,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-019",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.962,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-020",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.904,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-021",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.897,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-022",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.82,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-023",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.671,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-024",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 0,
+      "latency_s": 1.803,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-025",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 6.467,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-026",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 0,
+      "latency_s": 2.112,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-027",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.884,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-028",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.405,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-029",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.792,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-030",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.855,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-031",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.546,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-032",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 2.343,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-033",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 3.137,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-034",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.897,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-035",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.956,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-036",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.464,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-037",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.387,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-038",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.488,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-039",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.364,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-040",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.474,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-041",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.813,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-042",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 0,
+      "latency_s": 2.42,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-043",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.926,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-044",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.144,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-045",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 0,
+      "latency_s": 1.56,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-046",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.839,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-047",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.897,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-048",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.664,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-049",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.831,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-050",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.113,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-051",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.757,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-052",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 9.151,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-053",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.223,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-054",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.864,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-055",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.074,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-056",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.326,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-057",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 7.361,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-058",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.557,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-059",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.668,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-060",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.201,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-061",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.989,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-062",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 4.356,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-063",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.357,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-064",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.475,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-065",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.625,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-066",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.902,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-067",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.89,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-068",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.997,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-069",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.022,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-070",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.885,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-071",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.778,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-072",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.958,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-073",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.558,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-074",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 6.183,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-075",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.838,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-076",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 3.197,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-077",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.509,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-078",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.948,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-079",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.014,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-080",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 3.52,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-081",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.024,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-082",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.954,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-083",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.091,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-084",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.214,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-085",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.024,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-086",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.515,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-087",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.487,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-088",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.075,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-089",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 2.281,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-090",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 5.615,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-091",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.708,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-092",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 6.609,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-093",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 6.435,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-094",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 7.54,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-095",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 11.061,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-096",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.219,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-097",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.252,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-098",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 10.008,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-099",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 2.807,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-100",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.529,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-101",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.893,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-102",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 6.319,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-103",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.24,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-104",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 6.902,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-105",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 3.946,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-106",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.026,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-107",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 4.699,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-108",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 7.188,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-109",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.229,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-110",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.939,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-111",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.356,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-112",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.145,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-113",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.727,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-114",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.669,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-115",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.189,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-116",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.825,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-117",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.449,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-118",
+      "used": "reranked",
+      "gate": {
+        "history": false,
+        "cleanup_changed": false,
+        "numeric": false,
+        "gated": false
+      },
+      "correctness": 1,
+      "latency_s": 1.686,
+      "llm_calls": 1.0
+    },
+    {
+      "id": "v3-119",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.601,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-120",
+      "used": "agentic",
+      "gate": {
+        "history": true,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.27,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-121",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 7.204,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-122",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.684,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-123",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.777,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-124",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.249,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-125",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 0,
+      "latency_s": 6.37,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-126",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.809,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-127",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.27,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-128",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.7,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-129",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.149,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-130",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.424,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-131",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.449,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-132",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.323,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-133",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.482,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-134",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 1.622,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-135",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.114,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-136",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.86,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-137",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 2.153,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-138",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.295,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-139",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": false,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.504,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-140",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.463,
+      "llm_calls": 2
+    },
+    {
+      "id": "v3-141",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.505,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-142",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.808,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-143",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.647,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-144",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 3.593,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-145",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 6.403,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-146",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.803,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-147",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.101,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-148",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.158,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-149",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 4.162,
+      "llm_calls": 3
+    },
+    {
+      "id": "v3-150",
+      "used": "agentic",
+      "gate": {
+        "history": false,
+        "cleanup_changed": true,
+        "numeric": true,
+        "gated": true
+      },
+      "correctness": 1,
+      "latency_s": 5.466,
+      "llm_calls": 3
+    }
+  ]
+}

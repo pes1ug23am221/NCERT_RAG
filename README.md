@@ -168,6 +168,21 @@ on this set, though it roughly doubles retrieval depth quality
 Full tables with Wilson 95% CIs:
 [`eval_comparison_v3.md`](eval_comparison_v3.md).
 
+**Post-M13 review follow-up** (uncommitted-analysis artifacts now tracked:
+`scripts/m13_*.py`, `eval_v3_mt_history.json`, `gate_sim.json`,
+`m13_pagehit_probe.json`, `m13_rejudge.json`, `q7_*.txt`): a 12-point audit
+of the sealed runs found the agentic multi-turn edge was a **history
+artifact** (rag configs ignored `entry["history"]`; with history all
+configs hit 15/15 on the 15 multi-turn items), 5 McNemar pairs were lost
+to judge JSON parse errors, 2 enumeration misses were mid-sentence
+truncations, agentic over-disclosed on 5/130 answerable queries, and its
+Page Hit@12 gap traces to retrieval misses upstream of slot balancing.
+Review decision: **`reranked` + history is the intended default**;
+`v3_agentic` stays behind a flag pending an over-disclosure guard,
+output-budget/truncation fixes, and retrieval ablations. Re-judging a
+50-query sample showed 94% correctness agreement (same-family judges
+only — a cross-family check is still pending).
+
 #### Milestone 9 sealed benchmark (`eval_test_v2.json`, 47 queries)
 
 Three runs on the sealed held-out set (zero overlap with
