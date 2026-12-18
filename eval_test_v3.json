@@ -1,0 +1,3682 @@
+[
+ {
+  "id": "v3-001",
+  "question": "What role does a salt bridge play in a galvanic cell?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_i"
+  ],
+  "expected_answer": "The salt bridge completes the inner circuit by allowing ions to migrate between the two half-cells, keeping each solution electrically neutral.",
+  "expected_answer_points": [
+   "completes the inner circuit",
+   "ion migration / electrical neutrality"
+  ],
+  "required_keywords": [
+   "salt bridge",
+   "ion"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_i",
+   "pdf_idx": 46,
+   "printed_label": "33",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-I.pdf"
+  }
+ },
+ {
+  "id": "v3-002",
+  "question": "What is mutual inductance?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "When a changing current in one coil induces an emf in a neighbouring coil, the effect is called mutual inductance; the induced emf is proportional to the rate of change of current in the first coil.",
+  "expected_answer_points": [
+   "changing current in one coil induces emf in another",
+   "proportional to rate of change of current"
+  ],
+  "required_keywords": [
+   "mutual",
+   "emf"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 180,
+   "printed_label": "165",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-003",
+  "question": "What does Mendel's law of segregation say?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "The two alleles of a gene separate during gamete formation so each gamete receives only one allele of each pair.",
+  "expected_answer_points": [
+   "alleles separate",
+   "each gamete gets one allele"
+  ],
+  "required_keywords": [
+   "allele",
+   "gamete"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 88,
+   "printed_label": "43",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-004",
+  "question": "Why are mitochondria called the powerhouse of the cell?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "They are the site of aerobic respiration and produce most of the cell's ATP.",
+  "expected_answer_points": [
+   "aerobic respiration",
+   "produce ATP"
+  ],
+  "required_keywords": [
+   "ATP",
+   "mitochondri"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 108,
+   "printed_label": "97",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-005",
+  "question": "What is the difference between 'coming together' and 'holding together' federations?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_democratic_politics",
+   "ncert_class11_political_science_india_constitution_at_work"
+  ],
+  "expected_answer": "In coming-together federations independent states join to form a larger unit (e.g. USA); in holding-together federations a large country shares power between the centre and states (e.g. India).",
+  "expected_answer_points": [
+   "independent states pool sovereignty",
+   "large country devolves power"
+  ],
+  "required_keywords": [
+   "coming together",
+   "holding together"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_democratic_politics",
+   "pdf_idx": 28,
+   "printed_label": "15",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Democratic Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-006",
+  "question": "What is threshold frequency in the photoelectric effect?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "The minimum frequency of incident radiation below which no photoelectrons are emitted from a metal surface, however intense the light.",
+  "expected_answer_points": [
+   "minimum frequency",
+   "no emission below it regardless of intensity"
+  ],
+  "required_keywords": [
+   "threshold",
+   "frequency"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_ii",
+   "pdf_idx": 74,
+   "printed_label": "277",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-007",
+  "question": "What is the depletion region in a p-n junction?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "A region around the junction depleted of mobile charge carriers, containing immobile ionised donor and acceptor ions that set up a barrier potential.",
+  "expected_answer_points": [
+   "devoid of mobile carriers",
+   "built-in potential barrier"
+  ],
+  "required_keywords": [
+   "depletion",
+   "junction"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_ii",
+   "pdf_idx": 131,
+   "printed_label": "334",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-008",
+  "question": "Why is DNA replication described as semi-conservative?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "Each daughter DNA has one parental strand and one newly synthesised strand, as shown by the Meselson-Stahl experiment.",
+  "expected_answer_points": [
+   "one old and one new strand",
+   "Meselson and Stahl"
+  ],
+  "required_keywords": [
+   "semi-conservative|semiconservative",
+   "strand"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 120,
+   "printed_label": "75",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-009",
+  "question": "What is the greenhouse effect?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_geography_fundamental_of_physical_geography"
+  ],
+  "expected_answer": "Atmospheric gases absorb outgoing terrestrial (long-wave) radiation and re-radiate part of it back, warming the lower atmosphere.",
+  "expected_answer_points": [
+   "gases absorb long-wave radiation",
+   "warming of lower atmosphere"
+  ],
+  "required_keywords": [
+   "greenhouse",
+   "radiation"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_geography_fundamental_of_physical_geography",
+   "pdf_idx": 105,
+   "printed_label": "96",
+   "relative_path": "Class_11/Geography/Class_11_Geography_Fundamental of Physical Geography.pdf"
+  }
+ },
+ {
+  "id": "v3-010",
+  "question": "What is a Series in Pandas?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_informatics_practices_informatics_practices"
+  ],
+  "expected_answer": "A one-dimensional labelled array that can hold data of any type, with an index for the labels.",
+  "expected_answer_points": [
+   "one-dimensional",
+   "labelled index"
+  ],
+  "required_keywords": [
+   "Series",
+   "index"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_informatics_practices_informatics_practices",
+   "pdf_idx": 38,
+   "printed_label": "29",
+   "relative_path": "Class_12/Informatics Practices/Class_12_Informatics Practices_Informatics Practices.pdf"
+  }
+ },
+ {
+  "id": "v3-011",
+  "question": "What principle does a stack follow for insertion and deletion?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_computer_science_computer_science"
+  ],
+  "expected_answer": "A stack follows LIFO (last in, first out); push adds and pop removes at the top.",
+  "expected_answer_points": [
+   "LIFO",
+   "push and pop at top"
+  ],
+  "required_keywords": [
+   "LIFO",
+   "stack"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_computer_science_computer_science",
+   "pdf_idx": 53,
+   "printed_label": "42",
+   "relative_path": "Class_12/Computer Science/Class_12_Computer Science_Computer Science.pdf"
+  }
+ },
+ {
+  "id": "v3-012",
+  "question": "What is the difference between a primary key and a foreign key in a relational database?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_computer_science_computer_science",
+   "ncert_class12_informatics_practices_informatics_practices"
+  ],
+  "expected_answer": "A primary key uniquely identifies each row in a table; a foreign key is an attribute in one table that refers to the primary key of another table.",
+  "expected_answer_points": [
+   "primary key unique",
+   "foreign key references another table's primary key"
+  ],
+  "required_keywords": [
+   "primary key",
+   "foreign key"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_computer_science_computer_science",
+   "pdf_idx": 137,
+   "printed_label": "126",
+   "relative_path": "Class_12/Computer Science/Class_12_Computer Science_Computer Science.pdf"
+  }
+ },
+ {
+  "id": "v3-013",
+  "question": "State Hess's law of constant heat summation.",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "The enthalpy change of a reaction is the same whether it occurs in one step or several steps, as it depends only on initial and final states.",
+  "expected_answer_points": [
+   "independent of path",
+   "same total enthalpy change"
+  ],
+  "required_keywords": [
+   "Hess",
+   "enthalpy"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 162,
+   "printed_label": "151",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-014",
+  "question": "What is drift velocity?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "The average velocity acquired by free electrons in a conductor under an applied electric field, superimposed on their random thermal motion.",
+  "expected_answer_points": [
+   "average velocity of electrons",
+   "due to applied electric field"
+  ],
+  "required_keywords": [
+   "drift",
+   "electron"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 100,
+   "printed_label": "85",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-015",
+  "question": "What was the role of mansabdars in the Mughal administration?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_history_themes_in_indian_history_ii"
+  ],
+  "expected_answer": "Mansabdars were imperial officers holding a rank (mansab) that fixed their status, pay and the number of troops they maintained.",
+  "expected_answer_points": [
+   "rank-holding officers",
+   "military and administrative duties"
+  ],
+  "required_keywords": [
+   "mansab"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_history_themes_in_indian_history_ii",
+   "pdf_idx": 119,
+   "printed_label": "218",
+   "relative_path": "Class_12/History/Class_12_History_Themes in Indian History-II.pdf"
+  }
+ },
+ {
+  "id": "v3-016",
+  "question": "What was the Champaran satyagraha?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_history_themes_in_indian_history_iii"
+  ],
+  "expected_answer": "Gandhi's 1917 campaign in Champaran, Bihar, on behalf of peasants forced to grow indigo, his first major intervention in India.",
+  "expected_answer_points": [
+   "1917 Bihar",
+   "indigo peasants"
+  ],
+  "required_keywords": [
+   "Champaran",
+   "indigo"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_history_themes_in_indian_history_iii",
+   "pdf_idx": 76,
+   "printed_label": "289",
+   "relative_path": "Class_12/History/Class_12_History_Themes in Indian History-III.pdf"
+  }
+ },
+ {
+  "id": "v3-017",
+  "question": "What does price elasticity of demand measure?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_economics_introductory_microeconomics"
+  ],
+  "expected_answer": "The responsiveness of quantity demanded to a change in the price of a good, expressed as the percentage change in quantity divided by the percentage change in price.",
+  "expected_answer_points": [
+   "responsiveness of quantity demanded to price",
+   "percentage change ratio"
+  ],
+  "required_keywords": [
+   "elasticity",
+   "price"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_economics_introductory_microeconomics",
+   "pdf_idx": 37,
+   "printed_label": "28",
+   "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Microeconomics.pdf"
+  }
+ },
+ {
+  "id": "v3-018",
+  "question": "What is GDP and what does it measure?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_economics_introductory_macroeconomics"
+  ],
+  "expected_answer": "Gross Domestic Product is the market value of all final goods and services produced within a country's domestic territory in a year.",
+  "expected_answer_points": [
+   "final goods and services",
+   "within domestic territory in a year"
+  ],
+  "required_keywords": [
+   "GDP",
+   "final"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_economics_introductory_macroeconomics",
+   "pdf_idx": 34,
+   "printed_label": "4",
+   "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Macroeconomics.pdf"
+  }
+ },
+ {
+  "id": "v3-019",
+  "question": "What is the repo rate?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_economics_introductory_macroeconomics"
+  ],
+  "expected_answer": "The rate at which the central bank (RBI) lends short-term funds to commercial banks against securities.",
+  "expected_answer_points": [
+   "rate at which RBI lends to banks"
+  ],
+  "required_keywords": [
+   "repo",
+   "bank"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_economics_introductory_macroeconomics",
+   "pdf_idx": 51,
+   "printed_label": "20",
+   "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Macroeconomics.pdf"
+  }
+ },
+ {
+  "id": "v3-020",
+  "question": "Where do the light reactions of photosynthesis take place?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "In the thylakoid membranes of the grana in the chloroplast.",
+  "expected_answer_points": [
+   "thylakoid / grana membranes of chloroplast"
+  ],
+  "required_keywords": [
+   "thylakoid|grana",
+   "chloroplast"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 147,
+   "printed_label": "136",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-021",
+  "question": "Where does the Krebs cycle occur in a eukaryotic cell?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "In the mitochondrial matrix.",
+  "expected_answer_points": [
+   "mitochondrial matrix"
+  ],
+  "required_keywords": [
+   "matrix",
+   "mitochondri"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 175,
+   "printed_label": "164",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-022",
+  "question": "What happens when an acid reacts with a metal?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "Hydrogen gas is evolved and a salt is formed.",
+  "expected_answer_points": [
+   "hydrogen gas released",
+   "salt formed"
+  ],
+  "required_keywords": [
+   "hydrogen",
+   "salt"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 26,
+   "printed_label": "15",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-023",
+  "question": "What is the function of the iris in the human eye?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "The iris controls the size of the pupil and so regulates the amount of light entering the eye.",
+  "expected_answer_points": [
+   "controls pupil size",
+   "regulates light entering"
+  ],
+  "required_keywords": [
+   "iris",
+   "pupil"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 172,
+   "printed_label": "161",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-024",
+  "question": "What is a reflex action?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "A rapid, automatic response to a stimulus that is processed through the spinal cord via a reflex arc without involving conscious thought in the brain.",
+  "expected_answer_points": [
+   "automatic and quick",
+   "reflex arc via spinal cord"
+  ],
+  "required_keywords": [
+   "reflex",
+   "spinal"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 113,
+   "printed_label": "102",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-025",
+  "question": "What is the role of the ozone layer and what damages it?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "It shields the Earth from harmful ultraviolet radiation; chlorofluorocarbons (CFCs) deplete it.",
+  "expected_answer_points": [
+   "absorbs UV",
+   "CFCs damage it"
+  ],
+  "required_keywords": [
+   "ozone",
+   "UV|ultraviolet"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 224,
+   "printed_label": "213",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-026",
+  "question": "What is the kharif cropping season in India?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_contemporary_india"
+  ],
+  "expected_answer": "Crops sown with the onset of the monsoon and harvested in September-October, such as paddy, maize, jowar and bajra.",
+  "expected_answer_points": [
+   "sown with monsoon",
+   "harvested Sept-Oct"
+  ],
+  "required_keywords": [
+   "kharif",
+   "monsoon"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_contemporary_india",
+   "pdf_idx": 43,
+   "printed_label": "32",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Contemporary India.pdf"
+  }
+ },
+ {
+  "id": "v3-027",
+  "question": "Which cities does the Golden Quadrilateral connect?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_contemporary_india"
+  ],
+  "expected_answer": "It links the four metropolitan cities Delhi, Mumbai, Chennai and Kolkata by six-lane super highways.",
+  "expected_answer_points": [
+   "Delhi, Mumbai, Chennai, Kolkata"
+  ],
+  "required_keywords": [
+   "Delhi",
+   "Chennai"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_contemporary_india",
+   "pdf_idx": 83,
+   "printed_label": "72",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Contemporary India.pdf"
+  }
+ },
+ {
+  "id": "v3-028",
+  "question": "What does the MGNREGA 2005 guarantee?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_understanding_economic_development"
+  ],
+  "expected_answer": "It guarantees 100 days of wage employment per year to every rural household whose adult members volunteer for unskilled manual work.",
+  "expected_answer_points": [
+   "100 days of employment",
+   "rural households"
+  ],
+  "required_keywords": [
+   "100 days",
+   "employment"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_understanding_economic_development",
+   "pdf_idx": 40,
+   "printed_label": "29",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Understanding Economic Development.pdf"
+  }
+ },
+ {
+  "id": "v3-029",
+  "question": "What is a Self-Help Group?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_understanding_economic_development"
+  ],
+  "expected_answer": "A small group of rural poor, typically 15-20 members, who pool savings and provide loans to members, often linked to banks.",
+  "expected_answer_points": [
+   "small group of poor, mostly women",
+   "pooled savings and loans"
+  ],
+  "required_keywords": [
+   "savings",
+   "group"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_understanding_economic_development",
+   "pdf_idx": 62,
+   "printed_label": "51",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Understanding Economic Development.pdf"
+  }
+ },
+ {
+  "id": "v3-030",
+  "question": "Why is power sharing desirable?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_democratic_politics"
+  ],
+  "expected_answer": "For prudential reasons it reduces conflict and ensures stability; for moral reasons it is the very spirit of democracy.",
+  "expected_answer_points": [
+   "prudential reasons",
+   "moral reasons"
+  ],
+  "required_keywords": [
+   "prudential",
+   "moral"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_democratic_politics",
+   "pdf_idx": 19,
+   "printed_label": "6",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Democratic Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-031",
+  "question": "What is the difference between negative and positive liberty?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_political_science_political_theory"
+  ],
+  "expected_answer": "Negative liberty is absence of external constraints on individual action; positive liberty is the presence of conditions that enable individuals to develop their capacities.",
+  "expected_answer_points": [
+   "freedom from external constraint",
+   "conditions enabling self-development"
+  ],
+  "required_keywords": [
+   "negative",
+   "external"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_political_science_political_theory",
+   "pdf_idx": 38,
+   "printed_label": "39",
+   "relative_path": "Class_11/Political Science/Class_11_Political Science_Political Theory.pdf"
+  }
+ },
+ {
+  "id": "v3-032",
+  "question": "What is Rawls' 'veil of ignorance'?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_political_science_political_theory"
+  ],
+  "expected_answer": "A thought experiment in which people choose principles of justice without knowing their own position in society, ensuring fairness.",
+  "expected_answer_points": [
+   "people unaware of their position in society",
+   "leads to fair principles"
+  ],
+  "required_keywords": [
+   "veil of ignorance",
+   "justice"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_political_science_political_theory",
+   "pdf_idx": 71,
+   "printed_label": "72",
+   "relative_path": "Class_11/Political Science/Class_11_Political Science_Political Theory.pdf"
+  }
+ },
+ {
+  "id": "v3-033",
+  "question": "What was the Cuban Missile Crisis?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_political_science_contemporary_world_politics"
+  ],
+  "expected_answer": "The 1962 confrontation when the USSR placed nuclear missiles in Cuba and the US imposed a blockade, bringing the superpowers close to war.",
+  "expected_answer_points": [
+   "1962",
+   "Soviet missiles in Cuba, US response"
+  ],
+  "required_keywords": [
+   "Cuba",
+   "missile"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_political_science_contemporary_world_politics",
+   "pdf_idx": 15,
+   "printed_label": "4",
+   "relative_path": "Class_12/Political Science/Class_12_Political Science_Contemporary World Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-034",
+  "question": "When and why was the Emergency declared in India?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_political_science_politics_in_india_since_independence"
+  ],
+  "expected_answer": "It was declared in June 1975 by Indira Gandhi's government under Article 352, citing internal disturbance.",
+  "expected_answer_points": [
+   "June 1975",
+   "Article 352 internal disturbance"
+  ],
+  "required_keywords": [
+   "Emergency",
+   "1975"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_political_science_politics_in_india_since_independence",
+   "pdf_idx": 109,
+   "printed_label": "98",
+   "relative_path": "Class_12/Political Science/Class_12_Political Science_Politics in India Since Independence.pdf"
+  }
+ },
+ {
+  "id": "v3-035",
+  "question": "What are the stages of the demographic transition theory?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_geography_fundamentals_of_human_geography"
+  ],
+  "expected_answer": "Three stages: high birth and death rates with slow growth; falling death rates with high birth rates and rapid growth; low birth and death rates with slow growth.",
+  "expected_answer_points": [
+   "three stages",
+   "from high growth to stabilised population"
+  ],
+  "required_keywords": [
+   "stage",
+   "birth"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_geography_fundamentals_of_human_geography",
+   "pdf_idx": 19,
+   "printed_label": "10",
+   "relative_path": "Class_12/Geography/Class_12_Geography_Fundamentals of Human Geography.pdf"
+  }
+ },
+ {
+  "id": "v3-036",
+  "question": "How is the Human Development Index measured?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_geography_fundamentals_of_human_geography",
+   "ncert_class11_economics_indian_economic_development"
+  ],
+  "expected_answer": "HDI combines health (life expectancy), education (knowledge) and standard of living (access to resources).",
+  "expected_answer_points": [
+   "health",
+   "education",
+   "resources"
+  ],
+  "required_keywords": [
+   "health",
+   "education"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_geography_fundamentals_of_human_geography",
+   "pdf_idx": 26,
+   "printed_label": "17",
+   "relative_path": "Class_12/Geography/Class_12_Geography_Fundamentals of Human Geography.pdf"
+  }
+ },
+ {
+  "id": "v3-037",
+  "question": "What is the Coriolis force?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_geography_fundamental_of_physical_geography"
+  ],
+  "expected_answer": "An apparent force caused by Earth's rotation that deflects moving air to the right in the northern hemisphere and to the left in the southern.",
+  "expected_answer_points": [
+   "due to Earth's rotation",
+   "deflects winds right in N and left in S"
+  ],
+  "required_keywords": [
+   "Coriolis",
+   "rotation"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_geography_fundamental_of_physical_geography",
+   "pdf_idx": 87,
+   "printed_label": "78",
+   "relative_path": "Class_11/Geography/Class_11_Geography_Fundamental of Physical Geography.pdf"
+  }
+ },
+ {
+  "id": "v3-038",
+  "question": "What is classical conditioning?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_psychology_introduction_to_psychology"
+  ],
+  "expected_answer": "Learning in which a neutral stimulus, paired repeatedly with an unconditioned stimulus, comes to elicit a conditioned response, as in Pavlov's experiments.",
+  "expected_answer_points": [
+   "Pavlov",
+   "CS paired with UCS gives CR"
+  ],
+  "required_keywords": [
+   "Pavlov",
+   "conditioned"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_psychology_introduction_to_psychology",
+   "pdf_idx": 95,
+   "printed_label": "80",
+   "relative_path": "Class_11/Psychology/Class_11_Psychology_Introduction to Psychology.pdf"
+  }
+ },
+ {
+  "id": "v3-039",
+  "question": "What is socialisation?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_sociology_introducing_sociology"
+  ],
+  "expected_answer": "The process through which individuals learn the norms, values and behaviour of their society and become members of it.",
+  "expected_answer_points": [
+   "learning social norms and values",
+   "becoming a member of society"
+  ],
+  "required_keywords": [
+   "socialisation|socialization",
+   "norm|value"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_sociology_introducing_sociology",
+   "pdf_idx": 76,
+   "printed_label": "67",
+   "relative_path": "Class_11/Sociology/Class_11_Sociology_Introducing Sociology.pdf"
+  }
+ },
+ {
+  "id": "v3-040",
+  "question": "What is the role of SEBI?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_business_studies_business_studies_ii"
+  ],
+  "expected_answer": "SEBI regulates the securities market and protects the interests of investors.",
+  "expected_answer_points": [
+   "regulates securities market",
+   "protects investors"
+  ],
+  "required_keywords": [
+   "SEBI",
+   "investor"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_business_studies_business_studies_ii",
+   "pdf_idx": 13,
+   "printed_label": "218",
+   "relative_path": "Class_12/Business Studies/Class_12_Business Studies_Business Studies-II.pdf"
+  }
+ },
+ {
+  "id": "v3-041",
+  "question": "What are the elements of the marketing mix?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_business_studies_business_studies_ii"
+  ],
+  "expected_answer": "Product, price, place (physical distribution) and promotion.",
+  "expected_answer_points": [
+   "product",
+   "price",
+   "place",
+   "promotion"
+  ],
+  "required_keywords": [
+   "product",
+   "price",
+   "promotion"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_business_studies_business_studies_ii",
+   "pdf_idx": 37,
+   "printed_label": "242",
+   "relative_path": "Class_12/Business Studies/Class_12_Business Studies_Business Studies-II.pdf"
+  }
+ },
+ {
+  "id": "v3-042",
+  "question": "What is PCR used for?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biotechnology_biotechnology",
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "The polymerase chain reaction amplifies a specific DNA segment using primers and thermostable Taq polymerase.",
+  "expected_answer_points": [
+   "amplifies DNA",
+   "primers and Taq polymerase"
+  ],
+  "required_keywords": [
+   "primer",
+   "Taq"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biotechnology_biotechnology",
+   "pdf_idx": 66,
+   "printed_label": "53",
+   "relative_path": "Class_12/Biotechnology/Class_12_Biotechnology_Biotechnology.pdf"
+  }
+ },
+ {
+  "id": "v3-043",
+  "question": "What is the function of Sertoli cells?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "They provide nutrition and support to the developing sperm cells in the seminiferous tubules.",
+  "expected_answer_points": [
+   "nourish germ cells"
+  ],
+  "required_keywords": [
+   "Sertoli",
+   "sperm"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 42,
+   "printed_label": "43",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-044",
+  "question": "What is convergent evolution?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "Different species in similar habitats evolve similar adaptive features independently, giving analogous structures, e.g. Australian marsupials and placental mammals.",
+  "expected_answer_points": [
+   "similar features evolve independently",
+   "analogous structures"
+  ],
+  "required_keywords": [
+   "analogous|convergent",
+   "evolution"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 126,
+   "printed_label": "81",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-045",
+  "question": "What is ecological succession?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "The gradual and predictable change in species composition of a community over time, starting with pioneer species and ending in a climax community.",
+  "expected_answer_points": [
+   "pioneer species",
+   "climax community"
+  ],
+  "required_keywords": [
+   "succession",
+   "pioneer"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 231,
+   "printed_label": "186",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-046",
+  "question": "State the work-energy theorem.",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_i"
+  ],
+  "expected_answer": "The net work done on a body equals the change in its kinetic energy.",
+  "expected_answer_points": [
+   "net work = change in kinetic energy"
+  ],
+  "required_keywords": [
+   "work",
+   "kinetic energy"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_i",
+   "pdf_idx": 13,
+   "printed_label": "xiv",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-047",
+  "question": "State Kepler's third law of planetary motion.",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_i"
+  ],
+  "expected_answer": "The square of a planet's orbital period is proportional to the cube of the semi-major axis of its orbit.",
+  "expected_answer_points": [
+   "T squared proportional to a cubed"
+  ],
+  "required_keywords": [
+   "period",
+   "cube"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_i",
+   "pdf_idx": 152,
+   "printed_label": "137",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-048",
+  "question": "What is Bernoulli's principle?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "For steady, incompressible, non-viscous flow, pressure plus kinetic energy per unit volume plus potential energy per unit volume is constant along a streamline, so higher speed means lower pressure.",
+  "expected_answer_points": [
+   "P + 1/2 rho v^2 + rho g h constant",
+   "speed increases, pressure drops"
+  ],
+  "required_keywords": [
+   "pressure",
+   "velocity|speed"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 36,
+   "printed_label": "187",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-049",
+  "question": "State the first law of thermodynamics.",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "Heat supplied to a system equals the change in its internal energy plus the work done by the system (dQ = dU + W).",
+  "expected_answer_points": [
+   "dQ = dU + W",
+   "energy conservation"
+  ],
+  "required_keywords": [
+   "internal energy",
+   "heat"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 14,
+   "printed_label": "231",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-050",
+  "question": "What is Markovnikov's rule?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_ii"
+  ],
+  "expected_answer": "In addition of an unsymmetrical reagent to an unsymmetrical alkene, the negative part adds to the carbon with fewer hydrogen atoms.",
+  "expected_answer_points": [
+   "negative part to carbon with fewer hydrogens"
+  ],
+  "required_keywords": [
+   "Markovnikov",
+   "hydrogen"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_ii",
+   "pdf_idx": 86,
+   "printed_label": "311",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part II.pdf"
+  }
+ },
+ {
+  "id": "v3-051",
+  "question": "What is the Cannizzaro reaction?",
+  "category": "single_book",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_ii"
+  ],
+  "expected_answer": "Aldehydes with no alpha-hydrogen atom, on heating with concentrated alkali, undergo self oxidation-reduction to give an alcohol and a carboxylate salt.",
+  "expected_answer_points": [
+   "aldehydes without alpha-H",
+   "alcohol and carboxylic acid salt"
+  ],
+  "required_keywords": [
+   "Cannizzaro",
+   "aldehyde"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_ii",
+   "pdf_idx": 97,
+   "printed_label": "242",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-II.pdf"
+  }
+ },
+ {
+  "id": "v3-052",
+  "question": "What is the expression for the Lorentz force on a charge moving in electric and magnetic fields?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "F = q(E + v x B).",
+  "expected_answer_points": [
+   "electric part qE",
+   "magnetic part q v x B"
+  ],
+  "required_keywords": [
+   "qE|q\\(E",
+   "B"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 127,
+   "printed_label": "112",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-053",
+  "question": "State Coulomb's law in vector or scalar form with the constant k.",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "F = k q1 q2 / r^2, with k = 1/(4 pi epsilon0) ~ 9 x 10^9 N m^2 C^-2.",
+  "expected_answer_points": [
+   "inverse square",
+   "k = 1/4 pi epsilon0"
+  ],
+  "required_keywords": [
+   "q1",
+   "r"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 53,
+   "printed_label": "38",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-054",
+  "question": "What is the formula for the capacitance of a parallel plate capacitor?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "C = epsilon0 A / d in vacuum, where A is plate area and d the separation.",
+  "expected_answer_points": [
+   "epsilon0 A / d"
+  ],
+  "required_keywords": [
+   "A",
+   "d"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 12,
+   "printed_label": "73",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-055",
+  "question": "What is the lens formula?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "1/v - 1/u = 1/f.",
+  "expected_answer_points": [
+   "1/v - 1/u = 1/f"
+  ],
+  "required_keywords": [
+   "1/v",
+   "1/f"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_ii",
+   "pdf_idx": 44,
+   "printed_label": "247",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-056",
+  "question": "Write Einstein's photoelectric equation.",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "Kmax = h nu - phi0, where phi0 is the work function.",
+  "expected_answer_points": [
+   "Kmax = h nu - phi0"
+  ],
+  "required_keywords": [
+   "hν|h nu|h\\\\nu",
+   "work function"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_ii",
+   "pdf_idx": 78,
+   "printed_label": "281",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-057",
+  "question": "What is the law of radioactive decay and the relation between half-life and decay constant?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "N = N0 e^(-lambda t); T_1/2 = 0.693/lambda.",
+  "expected_answer_points": [
+   "N = N0 e^-lambda t",
+   "T half = 0.693/lambda"
+  ],
+  "required_keywords": [
+   "0.693",
+   "λ|lambda"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_ii",
+   "pdf_idx": 116,
+   "printed_label": "319",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-058",
+  "question": "Write the Nernst equation for an electrochemical cell.",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_i"
+  ],
+  "expected_answer": "E(cell) = E0(cell) - (RT/nF) ln Q; at 298 K, E = E0 - (0.059/n) log Q.",
+  "expected_answer_points": [
+   "E = E0 - (RT/nF) ln Q",
+   "0.059/n at 298 K"
+  ],
+  "required_keywords": [
+   "Nernst",
+   "0.059"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_i",
+   "pdf_idx": 52,
+   "printed_label": "39",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-I.pdf"
+  }
+ },
+ {
+  "id": "v3-059",
+  "question": "What is the integrated rate equation for a first-order reaction?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_i"
+  ],
+  "expected_answer": "k = (2.303/t) log([R]0/[R]).",
+  "expected_answer_points": [
+   "k = 2.303/t log R0/R"
+  ],
+  "required_keywords": [
+   "2.303",
+   "log"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_i",
+   "pdf_idx": 87,
+   "printed_label": "74",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-I.pdf"
+  }
+ },
+ {
+  "id": "v3-060",
+  "question": "How is the elevation in boiling point related to molality?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_i"
+  ],
+  "expected_answer": "Delta Tb = Kb m, where Kb is the molal elevation constant and m the molality.",
+  "expected_answer_points": [
+   "delta Tb = Kb m"
+  ],
+  "required_keywords": [
+   "Kb",
+   "molal"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_i",
+   "pdf_idx": 30,
+   "printed_label": "17",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-I.pdf"
+  }
+ },
+ {
+  "id": "v3-061",
+  "question": "What is the average translational kinetic energy of a gas molecule?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "(3/2) kB T.",
+  "expected_answer_points": [
+   "3/2 kB T",
+   "depends only on temperature"
+  ],
+  "required_keywords": [
+   "3/2|3/2|\\(3",
+   "T"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 99,
+   "printed_label": "250",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-062",
+  "question": "What is the escape velocity from the Earth's surface in terms of g and R?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_i"
+  ],
+  "expected_answer": "v_e = sqrt(2gR) ~ 11.2 km/s.",
+  "expected_answer_points": [
+   "sqrt(2gR)",
+   "11.2 km/s"
+  ],
+  "required_keywords": [
+   "2gR",
+   "11.2"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_i",
+   "pdf_idx": 151,
+   "printed_label": "136",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-063",
+  "question": "What is the relation between torque, moment of inertia and angular acceleration?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_i"
+  ],
+  "expected_answer": "tau = I alpha.",
+  "expected_answer_points": [
+   "torque = I alpha"
+  ],
+  "required_keywords": [
+   "torque",
+   "moment of inertia"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_i",
+   "pdf_idx": 13,
+   "printed_label": "xiv",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-064",
+  "question": "What is the time period of a simple pendulum?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "T = 2 pi sqrt(L/g).",
+  "expected_answer_points": [
+   "T = 2 pi sqrt(L/g)"
+  ],
+  "required_keywords": [
+   "2π|2 pi|2\\\\pi",
+   "L"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 110,
+   "printed_label": "261",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-065",
+  "question": "What is the efficiency of a Carnot engine?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "eta = 1 - T2/T1, where T1 and T2 are the source and sink temperatures in kelvin.",
+  "expected_answer_points": [
+   "1 - T2/T1"
+  ],
+  "required_keywords": [
+   "T2",
+   "T1"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 86,
+   "printed_label": "237",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-066",
+  "question": "What is the Gibbs energy relation for spontaneity?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Delta G = Delta H - T Delta S; a process is spontaneous if Delta G is negative.",
+  "expected_answer_points": [
+   "Delta G = Delta H - T Delta S",
+   "negative Delta G = spontaneous"
+  ],
+  "required_keywords": [
+   "ΔG|delta G",
+   "ΔS|delta S"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 171,
+   "printed_label": "160",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-067",
+  "question": "How is pH defined?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "pH = -log10[H+].",
+  "expected_answer_points": [
+   "negative log of hydrogen ion concentration"
+  ],
+  "required_keywords": [
+   "log",
+   "H"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 22,
+   "printed_label": "11",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-068",
+  "question": "What is the formula for the investment multiplier?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_economics_introductory_macroeconomics"
+  ],
+  "expected_answer": "Multiplier = 1/(1 - MPC) = 1/MPS.",
+  "expected_answer_points": [
+   "1/(1-MPC)"
+  ],
+  "required_keywords": [
+   "MPC",
+   "1"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_economics_introductory_macroeconomics",
+   "pdf_idx": 71,
+   "printed_label": "41",
+   "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Macroeconomics.pdf"
+  }
+ },
+ {
+  "id": "v3-069",
+  "question": "How is the fiscal deficit defined?",
+  "category": "formula",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_economics_introductory_macroeconomics"
+  ],
+  "expected_answer": "Fiscal deficit = total expenditure - total receipts excluding borrowing.",
+  "expected_answer_points": [
+   "expenditure minus receipts excluding borrowing"
+  ],
+  "required_keywords": [
+   "fiscal deficit",
+   "borrowing"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_economics_introductory_macroeconomics",
+   "pdf_idx": 80,
+   "printed_label": "50",
+   "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Macroeconomics.pdf"
+  }
+ },
+ {
+  "id": "v3-070",
+  "question": "List the layers of the atmosphere from the surface upward.",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_geography_fundamental_of_physical_geography"
+  ],
+  "expected_answer": "Troposphere, stratosphere, mesosphere, thermosphere and exosphere.",
+  "expected_answer_points": [
+   "troposphere",
+   "stratosphere",
+   "mesosphere",
+   "thermosphere",
+   "exosphere"
+  ],
+  "required_keywords": [
+   "troposphere",
+   "stratosphere",
+   "exosphere"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_geography_fundamental_of_physical_geography",
+   "pdf_idx": 74,
+   "printed_label": "65",
+   "relative_path": "Class_11/Geography/Class_11_Geography_Fundamental of Physical Geography.pdf"
+  }
+ },
+ {
+  "id": "v3-071",
+  "question": "Name the phases of the cell cycle.",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "G1, S and G2 (together interphase) and M phase.",
+  "expected_answer_points": [
+   "G1",
+   "S",
+   "G2",
+   "M"
+  ],
+  "required_keywords": [
+   "G1",
+   "S phase|S\\b",
+   "M"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 132,
+   "printed_label": "121",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-072",
+  "question": "What are the functions of money?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_economics_introductory_macroeconomics"
+  ],
+  "expected_answer": "Medium of exchange, unit of account, store of value and standard of deferred payment.",
+  "expected_answer_points": [
+   "medium of exchange",
+   "unit of account",
+   "store of value",
+   "deferred payment"
+  ],
+  "required_keywords": [
+   "exchange",
+   "store of value"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_economics_introductory_macroeconomics",
+   "pdf_idx": 46,
+   "printed_label": "10",
+   "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Macroeconomics.pdf"
+  }
+ },
+ {
+  "id": "v3-073",
+  "question": "What are the functions of management?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_business_studies_business_studies_i"
+  ],
+  "expected_answer": "Planning, organising, staffing, directing and controlling.",
+  "expected_answer_points": [
+   "planning",
+   "organising",
+   "staffing",
+   "directing",
+   "controlling"
+  ],
+  "required_keywords": [
+   "planning",
+   "controlling"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_business_studies_business_studies_i",
+   "pdf_idx": 13,
+   "printed_label": "4",
+   "relative_path": "Class_12/Business Studies/Class_12_Business Studies_Business Studies-I.pdf"
+  }
+ },
+ {
+  "id": "v3-074",
+  "question": "What are the differences between mitosis and meiosis?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "Mitosis gives two identical diploid daughter cells in one division; meiosis gives four haploid cells after two divisions with crossing over.",
+  "expected_answer_points": [
+   "mitosis: 2 identical cells",
+   "meiosis: 4 haploid cells, crossing over"
+  ],
+  "required_keywords": [
+   "mitosis",
+   "meiosis"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 141,
+   "printed_label": "130",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-075",
+  "question": "What are the Union, State and Concurrent lists?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_democratic_politics",
+   "ncert_class11_political_science_india_constitution_at_work"
+  ],
+  "expected_answer": "The Union List has subjects like defence; the State List has subjects like police and agriculture; the Concurrent List has subjects like education and marriage on which both can legislate.",
+  "expected_answer_points": [
+   "Union list",
+   "State list",
+   "Concurrent list"
+  ],
+  "required_keywords": [
+   "Union",
+   "Concurrent"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_democratic_politics",
+   "pdf_idx": 29,
+   "printed_label": "16",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Democratic Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-076",
+  "question": "Give the three sectors of the economy with examples.",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_understanding_economic_development"
+  ],
+  "expected_answer": "Primary (agriculture, mining), secondary (manufacturing) and tertiary (transport, banking, services).",
+  "expected_answer_points": [
+   "primary",
+   "secondary",
+   "tertiary"
+  ],
+  "required_keywords": [
+   "primary",
+   "secondary",
+   "tertiary"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_understanding_economic_development",
+   "pdf_idx": 5,
+   "printed_label": "1074",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Understanding Economic Development.pdf"
+  }
+ },
+ {
+  "id": "v3-077",
+  "question": "What are the types of RNA and their roles in protein synthesis?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "mRNA carries the genetic code, tRNA brings amino acids and acts as adapter, rRNA is a structural and catalytic part of ribosomes.",
+  "expected_answer_points": [
+   "mRNA template",
+   "tRNA adapter",
+   "rRNA ribosome"
+  ],
+  "required_keywords": [
+   "mRNA",
+   "tRNA",
+   "rRNA"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 104,
+   "printed_label": "59",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-078",
+  "question": "What are the five kingdoms in Whittaker's classification?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "Monera, Protista, Fungi, Plantae and Animalia.",
+  "expected_answer_points": [
+   "Monera",
+   "Protista",
+   "Fungi",
+   "Plantae",
+   "Animalia"
+  ],
+  "required_keywords": [
+   "Monera",
+   "Protista",
+   "Fungi"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 21,
+   "printed_label": "10",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-079",
+  "question": "What types of isomerism occur in coordination compounds?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_i"
+  ],
+  "expected_answer": "Structural isomerism (ionisation, linkage, coordination, solvate) and stereoisomerism (geometrical and optical).",
+  "expected_answer_points": [
+   "structural",
+   "stereoisomerism",
+   "linkage",
+   "geometrical"
+  ],
+  "required_keywords": [
+   "linkage",
+   "geometrical|optical"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_i",
+   "pdf_idx": 138,
+   "printed_label": "125",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-I.pdf"
+  }
+ },
+ {
+  "id": "v3-080",
+  "question": "What are the major soil types of India?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_contemporary_india"
+  ],
+  "expected_answer": "Alluvial, black, red and yellow, laterite, arid and forest soils.",
+  "expected_answer_points": [
+   "alluvial",
+   "black",
+   "red",
+   "laterite",
+   "arid",
+   "forest"
+  ],
+  "required_keywords": [
+   "alluvial",
+   "laterite"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_contemporary_india",
+   "pdf_idx": 20,
+   "printed_label": "9",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Contemporary India.pdf"
+  }
+ },
+ {
+  "id": "v3-081",
+  "question": "What are the Big Five dimensions of personality?",
+  "category": "enumeration",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_psychology_psychology"
+  ],
+  "expected_answer": "Openness to experience, conscientiousness, extraversion, agreeableness and neuroticism.",
+  "expected_answer_points": [
+   "openness",
+   "conscientiousness",
+   "extraversion",
+   "agreeableness",
+   "neuroticism"
+  ],
+  "required_keywords": [
+   "openness",
+   "neuroticism"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_psychology_psychology",
+   "pdf_idx": 48,
+   "printed_label": "33",
+   "relative_path": "Class_12/Psychology/Class_12_Psychology_Psychology.pdf"
+  }
+ },
+ {
+  "id": "v3-082",
+  "question": "Do all traits follow Mendel's dominance rule, or are there exceptions?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "No; in incomplete dominance the heterozygote shows an intermediate phenotype, e.g. pink flowers in snapdragon, and codominance also occurs.",
+  "expected_answer_points": [
+   "incomplete dominance",
+   "intermediate phenotype"
+  ],
+  "required_keywords": [
+   "incomplete dominance",
+   "intermediate"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 71,
+   "printed_label": "26",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-083",
+  "question": "Why does nitric acid not liberate hydrogen gas when it reacts with metals?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "It is a strong oxidising agent and oxidises the hydrogen produced to water, itself being reduced to nitrogen oxides; only Mg and Mn give H2 with very dilute HNO3.",
+  "expected_answer_points": [
+   "strong oxidising agent",
+   "nitrogen oxides form"
+  ],
+  "required_keywords": [
+   "oxidising|oxidizing",
+   "nitrogen"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 55,
+   "printed_label": "44",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-084",
+  "question": "What are the exceptions to the octet rule?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Species with incomplete octets (BF3), odd-electron species (NO, NO2) and expanded octets (PCl5, SF6).",
+  "expected_answer_points": [
+   "incomplete octet",
+   "odd electron",
+   "expanded octet"
+  ],
+  "required_keywords": [
+   "incomplete",
+   "expanded"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 116,
+   "printed_label": "105",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-085",
+  "question": "Why is water's expansion on cooling below 4 C anomalous?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "Most liquids contract on cooling, but water contracts only down to 4 C and then expands, so its density is maximum at 4 C.",
+  "expected_answer_points": [
+   "max density at 4 C",
+   "expands below 4 C"
+  ],
+  "required_keywords": [
+   "4",
+   "density|expan"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 55,
+   "printed_label": "206",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-086",
+  "question": "Do all conductors obey Ohm's law?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "No; non-ohmic devices such as diodes and some semiconductors have non-linear V-I characteristics.",
+  "expected_answer_points": [
+   "non-ohmic devices",
+   "non-linear V-I"
+  ],
+  "required_keywords": [
+   "Ohm",
+   "linear"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 104,
+   "printed_label": "89",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-087",
+  "question": "Why are Zn, Cd and Hg not considered transition elements?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_i"
+  ],
+  "expected_answer": "Their d orbitals are completely filled (d10) in the atom and in common oxidation states.",
+  "expected_answer_points": [
+   "d10 configuration",
+   "fully filled d orbitals"
+  ],
+  "required_keywords": [
+   "d10|completely filled|fully filled",
+   "transition"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_i",
+   "pdf_idx": 102,
+   "printed_label": "89",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-I.pdf"
+  }
+ },
+ {
+  "id": "v3-088",
+  "question": "Why are viruses not treated as ordinary living organisms?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "They lack cellular organisation and are inert outside a host, reproducing only inside host cells.",
+  "expected_answer_points": [
+   "not cellular",
+   "reproduce only in host"
+  ],
+  "required_keywords": [
+   "virus",
+   "host"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 30,
+   "printed_label": "19",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-089",
+  "question": "Why is first ionisation enthalpy of nitrogen higher than that of oxygen?",
+  "category": "exception",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Nitrogen has a stable half-filled p subshell, so removing an electron needs more energy than from oxygen.",
+  "expected_answer_points": [
+   "half-filled p orbital stability"
+  ],
+  "required_keywords": [
+   "half-filled|half filled",
+   "nitrogen"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 74,
+   "printed_label": "63",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-090",
+  "question": "I'm in Class 10: how does the drift of electrons explain current in a wire, and how does it connect to Ohm's law?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 10,
+   "subject": "Science",
+   "stream": "Science"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Free electrons drift slowly under the field; current I = neAv_d, and the proportionality of V and I leads to Ohm's law with resistance R.",
+  "expected_answer_points": [
+   "drift velocity",
+   "V proportional to I"
+  ],
+  "required_keywords": [
+   "drift",
+   "resistance|Ohm"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 203,
+   "printed_label": "192",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-091",
+  "question": "I'm a Class 10 student: how does a current-carrying wire make a magnetic field, and what does the Biot-Savart law add?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 10,
+   "subject": "Science",
+   "stream": "Science"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "A current produces a circular magnetic field around the wire (right-hand rule); the Biot-Savart law gives the field of a current element quantitatively.",
+  "expected_answer_points": [
+   "field around wire",
+   "Biot-Savart law gives field of current element"
+  ],
+  "required_keywords": [
+   "Biot|Savart|right-hand",
+   "magnetic field"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 210,
+   "printed_label": "199",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-092",
+  "question": "Class 10 heredity versus Class 12 inheritance: how do Mendel's crosses relate to the chromosome theory?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 10,
+   "subject": "Science",
+   "stream": "Science"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "Mendel's ratios arise because factors (genes) are carried on chromosomes that segregate and assort independently, as the chromosomal theory explains.",
+  "expected_answer_points": [
+   "Mendel ratios",
+   "genes on chromosomes"
+  ],
+  "required_keywords": [
+   "Mendel",
+   "chromosom"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 144,
+   "printed_label": "133",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-093",
+  "question": "In Class 10 I learnt about acids and bases; how does pH relate to ionisation equilibrium of weak acids?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 10,
+   "subject": "Science",
+   "stream": "Science"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "pH measures hydrogen ion concentration; weak acids ionise partially, governed by an equilibrium constant Ka.",
+  "expected_answer_points": [
+   "pH is -log[H+]",
+   "partial ionisation, Ka"
+  ],
+  "required_keywords": [
+   "pH",
+   "Ka|equilibrium"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 36,
+   "printed_label": "25",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-094",
+  "question": "I learnt mirrors and reflection in Class 8; what are the mirror formula and sign conventions in the senior book?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 8,
+   "subject": "Science",
+   "stream": "Science"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class08_science_science",
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "The mirror formula is 1/v + 1/u = 1/f using the Cartesian sign convention, with distances measured from the pole.",
+  "expected_answer_points": [
+   "1/v + 1/u = 1/f",
+   "Cartesian sign convention"
+  ],
+  "required_keywords": [
+   "1/v",
+   "sign"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class08_science_science",
+   "pdf_idx": 184,
+   "printed_label": "171",
+   "relative_path": "Class_08/Science/Class_08_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-095",
+  "question": "Class 10 reflex action versus Class 11 neural control: what are the parts of the nervous system and a neuron?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 10,
+   "subject": "Science",
+   "stream": "Science"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "The nervous system has central and peripheral parts; neurons consist of dendrites, cell body and axon and conduct impulses.",
+  "expected_answer_points": [
+   "CNS and PNS",
+   "neuron structure"
+  ],
+  "required_keywords": [
+   "neuron",
+   "axon"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 112,
+   "printed_label": "101",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-096",
+  "question": "In Class 10 I studied federalism; how does the Constitution at Work book describe Centre-State relations?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 10,
+   "subject": "Social Science",
+   "stream": "Humanities"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_democratic_politics",
+   "ncert_class11_political_science_india_constitution_at_work"
+  ],
+  "expected_answer": "Power is divided between Union and states by three lists, and Union law prevails in conflicts on concurrent subjects.",
+  "expected_answer_points": [
+   "division of powers",
+   "three lists"
+  ],
+  "required_keywords": [
+   "Union",
+   "State"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_democratic_politics",
+   "pdf_idx": 29,
+   "printed_label": "16",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Democratic Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-097",
+  "question": "I'm in Class 10: how do the carbon compounds I studied relate to haloalkanes and their nomenclature?",
+  "category": "cross_grade",
+  "profile": {
+   "grade": 10,
+   "subject": "Science",
+   "stream": "Science"
+  },
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class12_chemistry_chemistry_ii"
+  ],
+  "expected_answer": "Haloalkanes are carbon compounds where hydrogen is replaced by a halogen; they are named by IUPAC rules as halo-substituted alkanes.",
+  "expected_answer_points": [
+   "halogen replaces hydrogen",
+   "IUPAC naming"
+  ],
+  "required_keywords": [
+   "halo",
+   "IUPAC|carbon"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 77,
+   "printed_label": "66",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-098",
+  "question": "How does the greenhouse effect connect with threats to biodiversity and ecosystems?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_geography_fundamental_of_physical_geography",
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "Higher greenhouse gas levels raise temperature and alter climate, shifting habitats and threatening species and ecosystems.",
+  "expected_answer_points": [
+   "greenhouse gases warm Earth",
+   "habitat and species loss"
+  ],
+  "required_keywords": [
+   "greenhouse",
+   "biodiversity|species"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_geography_fundamental_of_physical_geography",
+   "pdf_idx": 72,
+   "printed_label": "63",
+   "relative_path": "Class_11/Geography/Class_11_Geography_Fundamental of Physical Geography.pdf"
+  }
+ },
+ {
+  "id": "v3-099",
+  "question": "How are Python lists related to Pandas Series?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_computer_science_computer_science",
+   "ncert_class12_informatics_practices_informatics_practices"
+  ],
+  "expected_answer": "A Series can be created from a list; both are ordered sequences, but Series adds labelled index and vectorised operations.",
+  "expected_answer_points": [
+   "Series from list",
+   "index labels"
+  ],
+  "required_keywords": [
+   "list",
+   "Series"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_computer_science_computer_science",
+   "pdf_idx": 106,
+   "printed_label": "95",
+   "relative_path": "Class_11/Computer Science/Class_11_Computer Science_Computer Science.pdf"
+  }
+ },
+ {
+  "id": "v3-100",
+  "question": "How did the framing of the Indian Constitution through the Constituent Assembly relate to how institutions function today?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_history_themes_in_indian_history_iii",
+   "ncert_class11_political_science_india_constitution_at_work"
+  ],
+  "expected_answer": "The Constituent Assembly drafted the Constitution, which sets up the executive, legislature and judiciary studied in the Constitution at Work.",
+  "expected_answer_points": [
+   "Constituent Assembly",
+   "institutions defined"
+  ],
+  "required_keywords": [
+   "Constituent Assembly",
+   "Constitution"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_history_themes_in_indian_history_iii",
+   "pdf_idx": 103,
+   "printed_label": "316",
+   "relative_path": "Class_12/History/Class_12_History_Themes in Indian History-III.pdf"
+  }
+ },
+ {
+  "id": "v3-101",
+  "question": "How do enzymes work as catalysts, and how does that relate to activation energy in kinetics?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_biology_biology",
+   "ncert_class12_chemistry_chemistry_i"
+  ],
+  "expected_answer": "Enzymes lower activation energy by forming enzyme-substrate complexes, speeding reactions as catalysts do in kinetics.",
+  "expected_answer_points": [
+   "lower activation energy",
+   "enzyme-substrate complex"
+  ],
+  "required_keywords": [
+   "activation energy",
+   "enzyme"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "pdf_idx": 126,
+   "printed_label": "115",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-102",
+  "question": "How are amino acids linked in proteins and what are protein structure levels?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_ii",
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "Amino acids join by peptide bonds; proteins have primary, secondary, tertiary and quaternary structure.",
+  "expected_answer_points": [
+   "peptide bond",
+   "four levels of structure"
+  ],
+  "required_keywords": [
+   "peptide",
+   "tertiary"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_ii",
+   "pdf_idx": 148,
+   "printed_label": "293",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-II.pdf"
+  }
+ },
+ {
+  "id": "v3-103",
+  "question": "How did Five Year Plans relate to the planning model in post-independence politics?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_economics_indian_economic_development",
+   "ncert_class12_political_science_politics_in_india_since_independence"
+  ],
+  "expected_answer": "India adopted planning with the Planning Commission and Five Year Plans to guide development with mixed economy goals.",
+  "expected_answer_points": [
+   "Planning Commission",
+   "Five Year Plans"
+  ],
+  "required_keywords": [
+   "plan",
+   "Five Year"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_economics_indian_economic_development",
+   "pdf_idx": 48,
+   "printed_label": "33",
+   "relative_path": "Class_11/Economics/Class_11_Economics_Indian Economic Development.pdf"
+  }
+ },
+ {
+  "id": "v3-104",
+  "question": "How are human capital and human development related to economic growth?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_geography_fundamentals_of_human_geography",
+   "ncert_class11_economics_indian_economic_development"
+  ],
+  "expected_answer": "Investment in education and health raises productivity and human development, supporting growth.",
+  "expected_answer_points": [
+   "human capital formation",
+   "education and health"
+  ],
+  "required_keywords": [
+   "human capital|human development",
+   "education"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_geography_fundamentals_of_human_geography",
+   "pdf_idx": 25,
+   "printed_label": "16",
+   "relative_path": "Class_12/Geography/Class_12_Geography_Fundamentals of Human Geography.pdf"
+  }
+ },
+ {
+  "id": "v3-105",
+  "question": "How do learning and socialisation differ in explaining how people acquire behaviour?",
+  "category": "cross_subject",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_psychology_introduction_to_psychology",
+   "ncert_class11_sociology_introducing_sociology"
+  ],
+  "expected_answer": "Learning is relatively permanent behaviour change through experience; socialisation is the process of acquiring social norms and roles.",
+  "expected_answer_points": [
+   "learning is experience-based change",
+   "socialisation conveys norms"
+  ],
+  "required_keywords": [
+   "learning",
+   "socialisation|socialization"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_psychology_introduction_to_psychology",
+   "pdf_idx": 49,
+   "printed_label": "34",
+   "relative_path": "Class_11/Psychology/Class_11_Psychology_Introduction to Psychology.pdf"
+  }
+ },
+ {
+  "id": "v3-106",
+  "question": "What does Le Chatelier's principle state?",
+  "category": "multi_turn",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "If a system at equilibrium is disturbed, it shifts to counteract the change.",
+  "expected_answer_points": [
+   "system shifts to oppose change"
+  ],
+  "required_keywords": [
+   "Le Chatelier|equilibrium",
+   "oppos|counteract"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 196,
+   "printed_label": "185",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-107",
+  "question": "Why does that happen when the pressure is increased?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What does Le Chatelier's principle state?"
+   },
+   {
+    "role": "assistant",
+    "content": "If a system at equilibrium is disturbed by changing concentration, pressure or temperature, it shifts to oppose the change."
+   }
+  ],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Higher pressure favours the side with fewer moles of gas, so the equilibrium shifts to reduce the pressure.",
+  "expected_answer_points": [
+   "favours fewer moles of gas"
+  ],
+  "required_keywords": [
+   "moles",
+   "fewer|smaller"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 198,
+   "printed_label": "187",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-108",
+  "question": "And what about adding a catalyst there?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What does Le Chatelier's principle state?"
+   },
+   {
+    "role": "assistant",
+    "content": "If a system at equilibrium is disturbed by changing concentration, pressure or temperature, it shifts to oppose the change."
+   },
+   {
+    "role": "user",
+    "content": "Why does that happen when the pressure is increased?"
+   },
+   {
+    "role": "assistant",
+    "content": "Because the system shifts to reduce the pressure."
+   }
+  ],
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "A catalyst does not shift the position of equilibrium; it only speeds up attainment of equilibrium.",
+  "expected_answer_points": [
+   "no shift in equilibrium",
+   "speeds attainment"
+  ],
+  "required_keywords": [
+   "catalyst",
+   "not|no"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "pdf_idx": 198,
+   "printed_label": "187",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-109",
+  "question": "What is the role of RNA polymerase in transcription?",
+  "category": "multi_turn",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "RNA polymerase synthesises RNA using one DNA strand as template, polymerising nucleotides in 5'->3' direction.",
+  "expected_answer_points": [
+   "synthesises RNA from DNA template"
+  ],
+  "required_keywords": [
+   "RNA polymerase",
+   "template"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 103,
+   "printed_label": "58",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-110",
+  "question": "Where does it bind to get started?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What is the role of RNA polymerase in transcription?"
+   },
+   {
+    "role": "assistant",
+    "content": "RNA polymerase uses a DNA template to make RNA."
+   }
+  ],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "It binds at the promoter, upstream of the structural gene.",
+  "expected_answer_points": [
+   "promoter"
+  ],
+  "required_keywords": [
+   "promoter"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 102,
+   "printed_label": "57",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-111",
+  "question": "And what makes it stop?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What is the role of RNA polymerase in transcription?"
+   },
+   {
+    "role": "assistant",
+    "content": "RNA polymerase uses a DNA template to make RNA."
+   },
+   {
+    "role": "user",
+    "content": "Where does it bind to get started?"
+   },
+   {
+    "role": "assistant",
+    "content": "It binds to a specific sequence upstream of the gene."
+   }
+  ],
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "Transcription ends at the terminator region downstream of the gene.",
+  "expected_answer_points": [
+   "terminator"
+  ],
+  "required_keywords": [
+   "terminator"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "pdf_idx": 102,
+   "printed_label": "57",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf"
+  }
+ },
+ {
+  "id": "v3-112",
+  "question": "What is Faraday's law of electromagnetic induction?",
+  "category": "multi_turn",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "The induced emf equals the negative rate of change of magnetic flux through the circuit.",
+  "expected_answer_points": [
+   "emf = -d(flux)/dt"
+  ],
+  "required_keywords": [
+   "flux",
+   "emf"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 172,
+   "printed_label": "157",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-113",
+  "question": "Which law tells us the direction of that?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "State Faraday's law of electromagnetic induction."
+   },
+   {
+    "role": "assistant",
+    "content": "The induced emf is the negative rate of change of magnetic flux."
+   }
+  ],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Lenz's law: the induced current opposes the change in flux that produces it, consistent with energy conservation.",
+  "expected_answer_points": [
+   "Lenz's law",
+   "opposes the change"
+  ],
+  "required_keywords": [
+   "Lenz",
+   "oppos"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 175,
+   "printed_label": "160",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-114",
+  "question": "Does the same thing happen in a generator?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "State Faraday's law of electromagnetic induction."
+   },
+   {
+    "role": "assistant",
+    "content": "The induced emf is the negative rate of change of magnetic flux."
+   },
+   {
+    "role": "user",
+    "content": "Which law tells us the direction of that?"
+   },
+   {
+    "role": "assistant",
+    "content": "Lenz's law gives the polarity: induced effects oppose the change."
+   }
+  ],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Yes; an AC generator rotates a coil in a magnetic field, and the changing flux induces an emf.",
+  "expected_answer_points": [
+   "rotating coil, changing flux",
+   "induced emf"
+  ],
+  "required_keywords": [
+   "coil",
+   "flux|induc"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 173,
+   "printed_label": "158",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-115",
+  "question": "What are the three lists in the division of powers between Centre and states in India?",
+  "category": "multi_turn",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_social_science_democratic_politics",
+   "ncert_class11_political_science_india_constitution_at_work"
+  ],
+  "expected_answer": "Union List, State List and Concurrent List.",
+  "expected_answer_points": [
+   "Union",
+   "State",
+   "Concurrent"
+  ],
+  "required_keywords": [
+   "Union",
+   "Concurrent"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_democratic_politics",
+   "pdf_idx": 29,
+   "printed_label": "16",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Democratic Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-116",
+  "question": "Which one of those can the Centre override in a conflict?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What are the three lists in the division of powers between Centre and states in India?"
+   },
+   {
+    "role": "assistant",
+    "content": "They are the Union List, State List and Concurrent List."
+   }
+  ],
+  "expected_books": [
+   "ncert_class10_social_science_democratic_politics",
+   "ncert_class11_political_science_india_constitution_at_work"
+  ],
+  "expected_answer": "On the Concurrent List, the law of the Union prevails in case of conflict.",
+  "expected_answer_points": [
+   "Union law prevails on Concurrent List"
+  ],
+  "required_keywords": [
+   "Concurrent",
+   "Union"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_democratic_politics",
+   "pdf_idx": 29,
+   "printed_label": "16",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Democratic Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-117",
+  "question": "And who gets the subjects not in any of them?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What are the three lists in the division of powers between Centre and states in India?"
+   },
+   {
+    "role": "assistant",
+    "content": "They are the Union List, State List and Concurrent List."
+   },
+   {
+    "role": "user",
+    "content": "Which one of those can the Centre override in a conflict?"
+   },
+   {
+    "role": "assistant",
+    "content": "The Concurrent List, where Union law prevails."
+   }
+  ],
+  "expected_books": [
+   "ncert_class10_social_science_democratic_politics",
+   "ncert_class11_political_science_india_constitution_at_work"
+  ],
+  "expected_answer": "Residuary subjects come under the Union government.",
+  "expected_answer_points": [
+   "residuary subjects to Union"
+  ],
+  "required_keywords": [
+   "residuary|residual",
+   "Union"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_social_science_democratic_politics",
+   "pdf_idx": 30,
+   "printed_label": "17",
+   "relative_path": "Class_10/Social Science/Class_10_Social Science_Democratic Politics.pdf"
+  }
+ },
+ {
+  "id": "v3-118",
+  "question": "What principle does a stack use for insertion and removal?",
+  "category": "multi_turn",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_computer_science_computer_science"
+  ],
+  "expected_answer": "A stack follows LIFO.",
+  "expected_answer_points": [
+   "LIFO"
+  ],
+  "required_keywords": [
+   "LIFO"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_computer_science_computer_science",
+   "pdf_idx": 53,
+   "printed_label": "42",
+   "relative_path": "Class_12/Computer Science/Class_12_Computer Science_Computer Science.pdf"
+  }
+ },
+ {
+  "id": "v3-119",
+  "question": "How do I add an item to it in Python?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What principle does a stack use for insertion and removal?"
+   },
+   {
+    "role": "assistant",
+    "content": "A stack follows LIFO (last in first out)."
+   }
+  ],
+  "expected_books": [
+   "ncert_class12_computer_science_computer_science"
+  ],
+  "expected_answer": "Using a list, append() pushes an item on top of the stack.",
+  "expected_answer_points": [
+   "append"
+  ],
+  "required_keywords": [
+   "append"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_computer_science_computer_science",
+   "pdf_idx": 34,
+   "printed_label": "23",
+   "relative_path": "Class_12/Computer Science/Class_12_Computer Science_Computer Science.pdf"
+  }
+ },
+ {
+  "id": "v3-120",
+  "question": "And to take one off?",
+  "category": "multi_turn",
+  "history": [
+   {
+    "role": "user",
+    "content": "What principle does a stack use for insertion and removal?"
+   },
+   {
+    "role": "assistant",
+    "content": "A stack follows LIFO (last in first out)."
+   },
+   {
+    "role": "user",
+    "content": "How do I add an item to it in Python?"
+   },
+   {
+    "role": "assistant",
+    "content": "With a Python list, use append()."
+   }
+  ],
+  "expected_books": [
+   "ncert_class12_computer_science_computer_science"
+  ],
+  "expected_answer": "pop() removes the top element of the list-based stack.",
+  "expected_answer_points": [
+   "pop"
+  ],
+  "required_keywords": [
+   "pop"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_computer_science_computer_science",
+   "pdf_idx": 51,
+   "printed_label": "40",
+   "relative_path": "Class_12/Computer Science/Class_12_Computer Science_Computer Science.pdf"
+  }
+ },
+ {
+  "id": "v3-121",
+  "question": "Two point charges of 2 uC and 3 uC are 0.3 m apart in vacuum. What is the force between them?",
+  "category": "arithmetic",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "F = 9x10^9 x 2x10^-6 x 3x10^-6 / (0.3)^2 = 0.6 N (repulsive).",
+  "expected_answer_points": [
+   "use Coulomb's law",
+   "0.6 N"
+  ],
+  "required_keywords": [
+   "0\\.6"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "pdf_idx": 22,
+   "printed_label": "7",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-122",
+  "question": "A radioactive sample of 80 g has a half-life of 10 days. How much remains after 30 days?",
+  "category": "arithmetic",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "Three half-lives pass, so 80 / 2^3 = 10 g remains.",
+  "expected_answer_points": [
+   "3 half-lives",
+   "10 g"
+  ],
+  "required_keywords": [
+   "10 g|10 grams|10\\s*g"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_ii",
+   "pdf_idx": 116,
+   "printed_label": "319",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-123",
+  "question": "A Carnot engine works between 400 K and 300 K. What is its efficiency?",
+  "category": "arithmetic",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "eta = 1 - 300/400 = 0.25 = 25%.",
+  "expected_answer_points": [
+   "1 - T2/T1",
+   "25%"
+  ],
+  "required_keywords": [
+   "25|0\\.25"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 87,
+   "printed_label": "238",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-124",
+  "question": "A simple pendulum is 1 m long and g = 9.8 m/s^2. Find its time period.",
+  "category": "arithmetic",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "T = 2 pi sqrt(1/9.8) ~ 2.0 s.",
+  "expected_answer_points": [
+   "T = 2 pi sqrt(L/g)",
+   "about 2 s"
+  ],
+  "required_keywords": [
+   "2\\.0|2 s|2\\.01"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "pdf_idx": 120,
+   "printed_label": "271",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf"
+  }
+ },
+ {
+  "id": "v3-125",
+  "question": "If MPC is 0.8 and investment rises by Rs 100 crore, what is the rise in income?",
+  "category": "arithmetic",
+  "history": [],
+  "expected_books": [
+   "ncert_class12_economics_introductory_macroeconomics"
+  ],
+  "expected_answer": "Multiplier = 1/(1-0.8) = 5, so income rises by Rs 500 crore.",
+  "expected_answer_points": [
+   "multiplier 5",
+   "Rs 500 crore"
+  ],
+  "required_keywords": [
+   "500",
+   "5"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_economics_introductory_macroeconomics",
+   "pdf_idx": 42,
+   "printed_label": "12",
+   "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Macroeconomics.pdf"
+  }
+ },
+ {
+  "id": "v3-126",
+  "question": "bro how does the heart pump blood, like what are the chambers",
+  "category": "casual_robust",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "The human heart has four chambers: two atria receive blood and two ventricles pump it out; oxygenated and deoxygenated blood are kept separate.",
+  "expected_answer_points": [
+   "four chambers",
+   "atria receive, ventricles pump"
+  ],
+  "required_keywords": [
+   "atri",
+   "ventric"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 103,
+   "printed_label": "92",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-127",
+  "question": "Newton ka third law kya hota hai?",
+  "category": "casual_robust",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_i"
+  ],
+  "expected_answer": "Har action ke barabar aur opposite reaction hoti hai; the forces act on different bodies.",
+  "expected_answer_points": [
+   "equal and opposite reaction",
+   "on two different bodies"
+  ],
+  "required_keywords": [
+   "action",
+   "reaction"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_i",
+   "pdf_idx": 71,
+   "printed_label": "56",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-128",
+  "question": "whts the diff b/w speed n velocity",
+  "category": "casual_robust",
+  "history": [],
+  "expected_books": [
+   "ncert_class11_physics_physics_part_i"
+  ],
+  "expected_answer": "Speed is a scalar (magnitude only), velocity is a vector (magnitude and direction).",
+  "expected_answer_points": [
+   "speed scalar",
+   "velocity vector"
+  ],
+  "required_keywords": [
+   "scalar",
+   "vector|direction"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_i",
+   "pdf_idx": 58,
+   "printed_label": "43",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf"
+  }
+ },
+ {
+  "id": "v3-129",
+  "question": "why do we see lightning first and hear thunder later??",
+  "category": "casual_robust",
+  "history": [],
+  "expected_books": [
+   "ncert_class08_science_science"
+  ],
+  "expected_answer": "Light travels much faster than sound, so the flash reaches us first.",
+  "expected_answer_points": [
+   "light faster than sound"
+  ],
+  "required_keywords": [
+   "light",
+   "sound"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class08_science_science",
+   "pdf_idx": 148,
+   "printed_label": "135",
+   "relative_path": "Class_08/Science/Class_08_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-130",
+  "question": "mere pet mein acid kyun banta hai, which acid is that",
+  "category": "casual_robust",
+  "history": [],
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "The stomach's gastric glands secrete hydrochloric acid, which kills bacteria and activates pepsin.",
+  "expected_answer_points": [
+   "HCl in stomach",
+   "activates pepsin / kills microbes"
+  ],
+  "required_keywords": [
+   "HCl|hydrochloric",
+   "stomach"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "pdf_idx": 38,
+   "printed_label": "27",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf"
+  }
+ },
+ {
+  "id": "v3-131",
+  "question": "Prove the Pythagoras theorem using similar triangles from NCERT Class 10 Mathematics.",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-132",
+  "question": "Solve x^2 - 5x + 6 = 0 as in Class 10 Maths.",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-133",
+  "question": "Integrate sin x cos x as taught in Class 12 Maths.",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-134",
+  "question": "Explain the story of Abhijnanashakuntalam from the Class 8 Sanskrit book.",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-135",
+  "question": "Summarise 'The Last Lesson' from Class 12 English Flamingo.",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-136",
+  "question": "Explain the meaning of Kabir's dohe from the Hindi Sparsh textbook.",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-137",
+  "question": "What is the central theme of Ozymandias in the Class 11 English Hornbill book?",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-138",
+  "question": "Give me a recipe for hyderabadi biryani.",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-139",
+  "question": "How do I set up a Redux store in a React app?",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-140",
+  "question": "Who won the 2018 FIFA World Cup?",
+  "category": "refusal_far",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "The corpus has no relevant content; the system should decline.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-141",
+  "question": "What does NCERT Class 12 Physics say about Bell's inequality and quantum entanglement?",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-142",
+  "question": "What is the CRISPR-Cas9 Prime Editing protocol in NCERT Class 12 Biology?",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-143",
+  "question": "How does NCERT Class 12 Computer Science implement B+ trees in C++?",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-144",
+  "question": "Derive the Schrodinger wave equation solution for hydrogen as in NCERT Class 12 Physics.",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-145",
+  "question": "What does NCERT Class 12 Physics say about the discovery of the Higgs boson?",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-146",
+  "question": "Explain the Suzuki coupling mechanism from NCERT Class 12 Chemistry.",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-147",
+  "question": "Explain Lagrangian mechanics as covered in NCERT Class 11 Physics.",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-148",
+  "question": "How does NCERT Class 12 Computer Science explain backpropagation in deep neural networks?",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-149",
+  "question": "How does NCERT Class 12 explain deploying applications with Kubernetes?",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ },
+ {
+  "id": "v3-150",
+  "question": "What does NCERT Class 12 Economics say about the Black-Scholes option pricing model?",
+  "category": "refusal_near",
+  "history": [],
+  "expected_books": [],
+  "expected_answer": "NCERT does not cover this topic; the system should decline rather than invent content.",
+  "expected_answer_points": [],
+  "required_keywords": [],
+  "expect_refusal": true,
+  "source": null
+ }
+]
