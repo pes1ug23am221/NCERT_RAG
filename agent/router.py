@@ -182,6 +182,59 @@ def _normalise_route(data: dict, query: str) -> dict:
     }
 
 
+# ── Milestone 11: LLM query cleanup for FAISS + BM25 retrieval ───────────────
+#
+# The fast path feeds the RAW user message to hybrid_search. Real student
+# messages contain profile chatter ("I am a Class 11 Biology student."),
+# typos and Hinglish/romanised Hindi that wreck both dense and BM25
+# retrieval. ``cleanup_search_query`` rewrites the message into clean
+# English search terms. It is used ONLY for retrieval -- the original query
+# (plus the student profile) is still what the answer generator sees.
+
+CLEANUP_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "search_query": {"type": "string"},
+    },
+    "required": ["search_query"],
+}
+
+CLEANUP_SYSTEM = """You prepare a student's chat message for textbook \
+search. Rewrite it as ONE clean, concise English search query:
+- Remove conversational filler, greetings, thanks, and profile chatter \
+(e.g. "I am a Class 11 Biology student.", "I have an exam tomorrow").
+- Fix spelling mistakes and translate Hinglish / romanised Hindi into \
+proper English search terms.
+- Keep the factual content and key terms; do NOT answer the question.
+- If the message is already a clean question, return it lightly \
+normalized, unchanged in meaning.
+Output ONLY the JSON object."""
+
+
+def cleanup_search_query(query: str, *, llm=None) -> str:
+    """LLM cleanup/rewrite of ``query`` into clean retrieval search terms.
+
+    Returns the cleaned query, or the stripped original when the LLM call
+    fails or returns nothing usable. Never raises for backend failure --
+    retrieval must not break because cleanup did.
+    """
+    if llm is None:
+        from . import llm_client as llm
+    prompt = (
+        f"Student message:\n{query}\n\n"
+        "Return the retrieval search query JSON object now."
+    )
+    try:
+        result = llm.generate_structured(
+            prompt, system=CLEANUP_SYSTEM, schema=CLEANUP_SCHEMA,
+            temperature=0.0, max_output_tokens=128)
+    except Exception:
+        return str(query).strip()
+    data = result.get("data") or {}
+    cleaned = str(data.get("search_query") or "").strip()
+    return cleaned or str(query).strip()
+
+
 def route(query: str, *, memory: SessionMemory | None = None,
           profile: dict | None = None,
           llm=None) -> dict:

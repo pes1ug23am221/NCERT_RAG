@@ -9,14 +9,14 @@ No network, no Gemini keys, no LM Studio, no FAISS/BM25 indices, no d:/abc.
 Proves:
   1. Cross-subject override: router ``subjects`` beat the profile subject;
      grade_scope drives the class filter (same / include_lower / any).
-  2. Retry cap = 1: insufficient context triggers AT MOST one retry
-     (grade_scope widening first, query rewrite only at scope "any") and
-     then a strict refusal.
+  2. Milestone 11: NO TinyBERT veto and NO retry loop -- weak reranker
+     scores still reach the disclose-and-answer generator; only a
+     both-channels-near-zero evidence check skips the answer LLM.
   3. Follow-up pronoun resolution: SessionMemory summary + recent turns are
      fed to the router prompt and the router's standalone_queries are what
      retrieval actually searches.
-  4. Refusal: when context stays insufficient after the single retry the
-     pipeline returns the strict refusal WITHOUT calling the answer LLM.
+  4. Disclosure: empty retrieval returns the NCERT non-coverage
+     disclosure WITHOUT calling the answer LLM.
   5. Router output normalisation + SessionMemory round-trip.
 
 Run:  .venv/Scripts/python.exe -m unittest tests.test_agent_m4b -v
@@ -58,10 +58,11 @@ class FakeLLM:
     """Scripted LLM: routes by call order / schema, records prompts."""
 
     def __init__(self, routes=None, rewrite_queries=None, answer="Answer.",
-                 sufficiency_results=None):
+                 sufficiency_results=None, cleanup_query=None):
         self.routes = list(routes or [])
         self.rewrite_queries = rewrite_queries
         self.sufficiency_results = list(sufficiency_results or [])
+        self.cleanup_query = cleanup_query
         self.answer = answer
         self.structured_calls = []   # (prompt, system, schema)
         self.stream_calls = []       # (prompt, system)
@@ -75,6 +76,11 @@ class FakeLLM:
         meta = {"backend_used": "gemini", "model": "fake-model",
                 "tokens": {"input_tokens": 10, "output_tokens": 5,
                            "total_tokens": 15}}
+        if "search_query" in props:
+            # Milestone-11 query-cleanup call.
+            return {"text": "{}",
+                    "data": {"search_query": self.cleanup_query or ""},
+                    **meta}
         if "sufficient" in props:
             # Milestone-8 borderline sufficiency check.
             if self._suff_idx < len(self.sufficiency_results):
@@ -147,6 +153,20 @@ def _pipeline(llm, search, **kw):
     return AgentPipeline(llm=llm, search_fn=search, **kw)
 
 
+def _calls_with_prop(llm, prop):
+    """structured_calls whose schema declares ``prop`` (e.g. 'grade_scope'
+    for router calls, 'search_query' for M11 cleanup calls)."""
+    return [c for c in llm.structured_calls
+            if prop in ((c.get("schema") or {}).get("properties") or {})]
+
+
+def _route_call(llm):
+    """Returns the (single) router structured call; cleanup calls are M11."""
+    calls = _calls_with_prop(llm, "grade_scope")
+    assert calls, "no router call recorded"
+    return calls[0]
+
+
 # ── 1. Cross-subject override + grade_scope filters ──────────────────────────
 
 class TestCrossSubjectOverride(unittest.TestCase):
@@ -217,95 +237,65 @@ class TestCrossSubjectOverride(unittest.TestCase):
         self.assertEqual(f_any["subject"], ["Maths"])
 
 
-# ── 2. Retry cap = 1 ─────────────────────────────────────────────────────────
+# ── 2. No TinyBERT veto, no retry loop (Milestone 11) ────────────────────────
 
-class TestRetryCap(unittest.TestCase):
+class TestNoVetoNoRetry(unittest.TestCase):
 
-    def test_at_most_one_retry_then_refusal(self):
-        """Scores always below threshold: initial retrieval + exactly ONE
-        retry (grade_scope widened same->include_lower), then refusal."""
-        # Milestone 8: scores must sit BELOW reject_threshold
-        # (threshold - FAST_REFUSAL_MARGIN = -0.5) to trigger the retry;
-        # 0.01 now lands in the borderline band instead.
-        low = [[_result(-1.0, chunk_id="a")]]
+    def test_weak_rerank_scores_still_answered(self):
+        """M11: low/negative reranker scores NEVER veto. Weak evidence goes
+        straight to the disclose-and-answer generator -- no retry, no
+        canned refusal, no sufficiency check."""
+        low = [[_result(-3.0, chunk_id="a")]]
         llm = FakeLLM(routes=[_default_route(grade_scope="same")])
-        search = FakeSearch(low * 10)   # every attempt returns weak hits
-        pipe = _pipeline(llm, search, threshold=0.5)
+        search = FakeSearch(low * 10)
+        pipe = _pipeline(llm, search)   # threshold kwargs ignored in M11
         out = pipe.ask("obscure question",
                        profile={"grade": 10, "subject": "Science"})
 
-        self.assertTrue(out["refused"])
-        self.assertEqual(out["answer"], REFUSAL_ANSWER)
-        self.assertEqual(len(search.calls), 2)          # 1 initial + 1 retry
-        self.assertEqual(len(out["trace"]["retries"]), 1)
-        retry = out["trace"]["retries"][0]
-        self.assertEqual(retry["type"], "widen_grade_scope")
-        self.assertEqual(retry["from"], "same")
-        self.assertEqual(retry["to"], "include_lower")
-        # The retry used the widened class filter.
-        self.assertEqual(search.calls[1]["filters"].get("class"),
-                         [6, 7, 8, 9, 10])
-        # Refusal path must not call the answer stream.
-        self.assertEqual(len(llm.stream_calls), 0)
-
-    def test_retry_at_scope_any_rewrites_queries(self):
-        """When grade_scope is already 'any', the single retry rewrites the
-        standalone queries via the LLM instead of widening scope."""
-        # Below reject_threshold (-0.5) so the retry path is exercised.
-        low = [[_result(-1.0, chunk_id="a")]]
-        llm = FakeLLM(
-            routes=[_default_route(grade_scope="any")],
-            rewrite_queries=["better rewritten query"])
-        search = FakeSearch(low * 10)
-        pipe = _pipeline(llm, search, threshold=0.5)
-        out = pipe.ask("q", profile={"grade": 10})
-
-        self.assertTrue(out["refused"])
-        self.assertEqual(len(search.calls), 2)
-        retry = out["trace"]["retries"][0]
-        self.assertEqual(retry["type"], "rewrite_queries")
-        self.assertEqual(search.calls[1]["query"],
-                         "better rewritten query")
-
-    def test_sufficient_context_no_retry(self):
-        llm = FakeLLM(routes=[_default_route()])
-        search = FakeSearch([[_result(0.9)]])
-        pipe = _pipeline(llm, search, threshold=0.15)
-        out = pipe.ask("what is photosynthesis",
-                       profile={"grade": 11, "subject": "Biology"})
         self.assertFalse(out["refused"])
         self.assertEqual(out["answer"], "Answer.")
-        self.assertEqual(len(search.calls), 1)
+        self.assertEqual(len(search.calls), 1)          # NO retry in M11
         self.assertEqual(out["trace"]["retries"], [])
         self.assertEqual(len(llm.stream_calls), 1)
-        # Trace carries required keys.
-        for key in ("router_output", "filters", "reranker_scores",
-                    "retries", "backend_used", "tokens"):
-            self.assertIn(key, out["trace"])
-        self.assertIn("gemini", out["trace"]["backend_used"])
+        # No sufficiency-schema call was ever made.
+        self.assertEqual(_calls_with_prop(llm, "sufficient"), [])
 
-    def test_pooled_gate_rescues_weak_subquery(self):
-        """Milestone 8 pooled gating: two standalone queries where one is
-        weak -- the pooled MAX across sub-queries clears the accept
-        threshold, so the query is answered with NO retry (the old
-        per-sub-query all() gate would have refused)."""
+    def test_threshold_kwargs_accepted_but_ignored(self):
+        """Backward compat: threshold=/accept_threshold= kwargs must not
+        crash and must not gate anything."""
+        llm = FakeLLM(routes=[_default_route()])
+        search = FakeSearch([[_result(-9.0, chunk_id="a")]])
+        pipe = _pipeline(llm, search, threshold=0.5,
+                         accept_threshold=0.5, reject_threshold=-0.5,
+                         max_retries=1)
+        self.assertIsNone(pipe.accept_threshold)
+        self.assertIsNone(pipe.reject_threshold)
+        out = pipe.ask("q", profile={"grade": 10})
+        self.assertFalse(out["refused"])
+        self.assertEqual(out["answer"], "Answer.")
+
+    def test_multi_subquery_answered_with_balanced_context(self):
+        """M11: multi-part queries retrieve once per standalone query and
+        the answer context gives every sub-query balanced slots."""
         llm = FakeLLM(routes=[_default_route(
             standalone_queries=["q one", "q two"], grade_scope="same")])
         search = FakeSearch([
-            [_result(0.9, chunk_id="x")],
-            [_result(0.01, chunk_id="y")],
+            [_result(0.9, chunk_id="x"), _result(0.8, chunk_id="x2")],
+            [_result(0.01, chunk_id="y"), _result(0.02, chunk_id="y2")],
         ])
-        pipe = _pipeline(llm, search, threshold=0.15)
+        pipe = _pipeline(llm, search, context_k=3)
         out = pipe.ask("two part question",
                        profile={"grade": 10, "subject": "Science"})
         self.assertFalse(out["refused"])
         self.assertEqual(out["answer"], "Answer.")
-        self.assertEqual(len(search.calls), 2)  # no retry needed
+        self.assertEqual(len(search.calls), 2)  # one per sub-query, no retry
         self.assertEqual(out["trace"]["retries"], [])
-        self.assertEqual(out["trace"]["sufficiency"]["band"], "accept")
-        self.assertEqual(
-            out["trace"]["sufficiency"]["pooled"]["max"], 0.9)
         self.assertEqual(len(llm.stream_calls), 1)
+        # Balanced merge: context has slots from BOTH sub-queries even
+        # though sub-query two scored lower.
+        src_ids = [s.get("chunk_id") for s in out["sources"]]
+        self.assertIn("x", src_ids)
+        self.assertIn("y", src_ids)
 
 
 # ── 3. Follow-up pronoun resolution ──────────────────────────────────────────
@@ -330,7 +320,7 @@ class TestFollowUpResolution(unittest.TestCase):
 
         # The router prompt must contain the rolling summary and the prior
         # turns so pronouns like "its" can be resolved.
-        router_call = llm.structured_calls[0]
+        router_call = _route_call(llm)
         self.assertIn("Ohm's law", router_call["prompt"])
         self.assertIn("Class 11 Physics", router_call["prompt"])
         self.assertIn("What is Ohm's law?", router_call["prompt"])
@@ -360,22 +350,29 @@ class TestRefusalAndNoRetrieval(unittest.TestCase):
         self.assertEqual(search.calls, [])
         self.assertEqual(out["sources"], [])
 
-    def test_empty_retrieval_results_refuses(self):
+    def test_empty_retrieval_results_discloses(self):
+        """M11: zero retrieval -> near-zero skip -> canned NCERT disclosure,
+        NO answer-stream call, NO retry."""
         llm = FakeLLM(routes=[_default_route()])
         search = FakeSearch([[]])  # zero results
-        pipe = _pipeline(llm, search, threshold=0.15)
+        pipe = _pipeline(llm, search)
         out = pipe.ask("unanswerable", profile={"grade": 10})
         self.assertTrue(out["refused"])
-        self.assertEqual(len(search.calls), 2)  # retried once, still empty
+        self.assertEqual(out["answer"], REFUSAL_ANSWER)
+        self.assertEqual(len(search.calls), 1)  # NO retry in M11
+        self.assertEqual(out["trace"]["retries"], [])
+        self.assertEqual(len(llm.stream_calls), 0)
+        self.assertEqual(out["trace"]["evidence"]["reason"], "no_results")
 
-    def test_empty_results_insufficient_even_below_threshold(self):
-        """Regression: empty retrieval must be insufficient even when the
-        score floor is negative (0.0 would otherwise pass)."""
+    def test_empty_results_skip_even_with_negative_floor(self):
+        """Regression kept from M4b: empty retrieval must skip the answer
+        LLM regardless of any legacy threshold kwarg."""
         llm = FakeLLM(routes=[_default_route()])
         search = FakeSearch([[]])
         pipe = _pipeline(llm, search, threshold=-1.65)
         out = pipe.ask("unanswerable", profile={"grade": 10})
         self.assertTrue(out["refused"])
+        self.assertEqual(len(llm.stream_calls), 0)
 
 
 # ── 5. Router normalisation + memory round-trip ──────────────────────────────

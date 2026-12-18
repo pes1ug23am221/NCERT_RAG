@@ -1,39 +1,43 @@
 # agent/pipeline.py
-"""Milestone 4b agentic RAG pipeline.
+"""Milestone 11 agentic RAG pipeline.
 
 Loop implemented by ``AgentPipeline.ask``:
 
   1. ROUTE      - agent.router.route() (Gemini structured JSON) resolves
                   follow-up pronouns via rolling memory and returns
                   {needs_retrieval, standalone_queries, grade_scope,
-                  subjects}.
-  2. RETRIEVE   - filtered hybrid_search + Milestone-3 reranker/raw-page
-                  expansion, run once per standalone_query.
-  3. SUFFICIENCY- POOLED evidence gate (Milestone 8): the max reranker
-                  score across ALL retrieved chunks from ALL sub-queries
-                  is compared against ACCEPT_THRESHOLD / REJECT_THRESHOLD
-                  (calibrated on eval_tune_v2.json via ROC). Scores below
-                  REJECT_THRESHOLD allow AT MOST ONE retry (widen
-                  grade_scope or rewrite queries); the borderline band
-                  [REJECT, ACCEPT) triggers a single Gemini sufficiency
-                  check. Below REJECT after the retry, or a negative
-                  sufficiency check -> strict refusal.
-  4. ANSWER     - partial-answer grounded generation: every question part
-                  supported by the excerpts is answered with [Book, p. N]
-                  citations; unsupported parts (or ideas the books do not
-                  explicitly connect) are stated plainly. Figure references
-                  ("Fig. X.Y") are surfaced when present.
-  5. REFUSAL    - strict canned refusal ONLY when pooled evidence is below
-                  REJECT_THRESHOLD after the single retry, or when the
-                  borderline Gemini check confirms zero relevant evidence.
+                  subjects}. Cheap triggers (follow-up with non-empty
+                  SessionMemory + elliptical query, multi-part/comparison,
+                  explicit cross-class intent) decide whether the router
+                  runs at all; otherwise the M3 fast path answers directly.
+  2. CLEANUP    - agent.router.cleanup_search_query() rewrites the raw
+                  user message into clean English FAISS+BM25 search terms
+                  (strips profile chatter, fixes typos/Hinglish). The
+                  ORIGINAL query + student profile still go to the answer
+                  generator.
+  3. RETRIEVE   - hybrid_search (RRF + TinyBERT reranker + verbatim page
+                  expansion), run once per standalone_query. NO TinyBERT
+                  ACCEPT/REJECT veto: reranker scores never refuse a query.
+                  The only pre-LLM skip fires when BOTH dense cosine
+                  similarity and BM25 score are near zero.
+  4. ANSWER     - disclose-and-answer grounded generation over a
+                  balanced, verbatim page-level context (ANSWER_CONTEXT_K=12
+                  slots shared across sub-queries): every supported part is
+                  answered with [Book, p. N] citations; textbook formulas
+                  are applied to user-supplied numbers with working shown;
+                  cross-grade/cross-subject answers add a labeled
+                  [Synthesis / Connecting Note]; uncovered questions get an
+                  explicit "not covered in the NCERT textbooks" disclosure
+                  followed by a labeled [General Knowledge - Not from NCERT
+                  Textbooks] fallback.
 
 Soft profile filtering: the student profile (grade/subject/stream) supplies
 default filters; router ``subjects`` and ``grade_scope`` override it for
 cross-subject / look-ahead queries.
 
 Every call returns a structured ``trace``:
-    {router_output, filters, reranker_scores, retries, backend_used,
-     tokens, llm_calls}
+    {path, router_triggers, query_cleanup, router_output, filters,
+     reranker_scores, retries, evidence, backend_used, tokens, llm_calls}
 
 All print() output is ASCII-only (Windows cp1252 safety).
 """
@@ -47,44 +51,89 @@ import config
 
 from . import router as router_mod
 
-# Tuned on eval_tune.json ONLY (see GATE_REPORT.md / scripts/verify_m4b.py
-# and eval_tune_m4b_thresholds.json). Cross-encoder scores are unbounded
-# logits, so the floor is negative. Milestone 8 supersedes this single
-# floor with the pooled ACCEPT/REJECT pair below (kept for backward
-# compatibility with the ``threshold`` constructor kwarg).
-DEFAULT_SUFFICIENCY_THRESHOLD = -1.65
-
-# Milestone 8 pooled-gating thresholds. Calibrated on eval_tune_v2.json
-# via ROC (see scripts/tune_m8.py -> tuning_roc_m8.md). Scores are pooled
-# max reranker logits across all sub-queries:
-#   >= ACCEPT            -> sufficient, answer
-#   [REJECT, ACCEPT)     -> borderline, one Gemini sufficiency check
-#   <  REJECT            -> insufficient (one retry, then refuse)
-# Defaults mirror config.AGENT_ACCEPT_THRESHOLD / AGENT_REJECT_THRESHOLD
-# (calibrated on eval_tune_v2.json via ROC, see tuning_roc_m8.md).
-DEFAULT_ACCEPT_THRESHOLD = -1.6397
-DEFAULT_REJECT_THRESHOLD = -6.3698
-MAX_RETRIES = 1
-
-# Milestone 7 fast path: M3 retrieval (hybrid_search + TinyBERT reranker +
-# verbatim page expansion) on the RAW query + a single streamed generation
-# is the default. The Gemini router is invoked only when one of the cheap
-# triggers below fires, or when fast-path retrieval confidence is low.
+# Milestone 11: the Milestone-8 TinyBERT ACCEPT/REJECT pooled-evidence veto
+# (DEFAULT_ACCEPT_THRESHOLD / DEFAULT_REJECT_THRESHOLD and the canned
+# refusal gate) was REMOVED. Reranker logits are unbounded cross-encoder
+# scores; using them as a hard veto refused legitimate typos, Hinglish and
+# everyday phrasing. The ONLY remaining pre-LLM skip is _near_zero_evidence
+# below, which requires BOTH dense cosine AND BM25 scores near zero.
 #
-# Cheap score gate: when the best reranker score is below REJECT_THRESHOLD
-# the query is refused without any LLM call; when it is in the borderline
-# band [REJECT, ACCEPT) the router gets a chance to widen scope / rewrite
-# queries (and the router path then runs the Gemini sufficiency check).
-FAST_REFUSAL_MARGIN = 1.0
+# Backward-compat aliases kept for older callers/tests:
 REFUSAL_ANSWER = (
-    "The NCERT textbooks in this collection do not cover this question, "
-    "so I cannot answer it from the provided context."
+    "This topic is not covered in the NCERT textbooks in this collection."
 )
-
-_SCOPE_ORDER = {"same": 0, "include_lower": 1, "any": 2}
-_SCOPE_NEXT = {"same": "include_lower", "include_lower": "any", "any": "any"}
+# Canonical name for the M11 disclosure line.
+DISCLOSURE_ANSWER = REFUSAL_ANSWER
 
 GRADE_MIN, GRADE_MAX = 6, 12
+
+# Explicit class mentions inside a (standalone/cleaned) retrieval query,
+# e.g. "photosynthesis Class 10 Science" or "grade 11 bio". When present
+# they OVERRIDE the soft grade_scope class filter for that sub-query --
+# cross-grade questions name the exact books they want.
+_CLASS_MENTION_RE = re.compile(
+    r"\b(?:class|grade|std\.?)\s*(\d{1,2})\b", re.IGNORECASE)
+
+
+def _explicit_classes(query: str) -> list[int]:
+    """Sorted unique grades 6-12 explicitly named in ``query``."""
+    out: list[int] = []
+    for m in _CLASS_MENTION_RE.finditer(query or ""):
+        try:
+            n = int(m.group(1))
+        except ValueError:
+            continue
+        if GRADE_MIN <= n <= GRADE_MAX and n not in out:
+            out.append(n)
+    return sorted(out)
+
+
+def _filters_for_query(base_filters: dict, query: str) -> dict:
+    """base_filters plus an explicit-class override when ``query`` names
+    one or more NCERT classes."""
+    filters = dict(base_filters)
+    classes = _explicit_classes(query)
+    if classes:
+        filters["class"] = classes
+    return filters
+
+
+# NCERT subject/book names that may follow an explicit "Class N" mention in
+# a retrieval sub-query ("photosynthesis Class 11 Biology"). These are
+# metadata, not content: leaving them in the search string dilutes the
+# embedding/BM25 match (verified on eval v2-03 -- "photosynthesis" alone
+# surfaces the Calvin-cycle pages that "photosynthesis Class 11 Biology"
+# pushed below the context cutoff).
+_SCOPE_SUBJECTS = (
+    "social science|computer science|physical education|fine arts|"
+    "home science|business studies|engineering graphics|"
+    "informatics practices|political science|legal studies|"
+    "computer applications|mass media|web applications|multimedia|"
+    "biotechnology|accountancy|psychology|sociology|geography|history|"
+    "civics|economics|biology|physics|chemistry|science|mathematics|"
+    "maths|math|english|painting|sculpture|music|dance|theatre|"
+    "agriculture|physical science|life science"
+)
+_SCOPE_STRIP_RE = re.compile(
+    rf"\b(?:(?:in|for|of|from)\s+)?(?:class|grade|std\.?)\s*\d{{1,2}}\b"
+    rf"(?:\s+(?:of\s+)?(?:{_SCOPE_SUBJECTS})\b)?",
+    re.IGNORECASE)
+_TRAILING_FILLER_RE = re.compile(
+    r"(?:\s+\b(?:and|or|in|of|for|with|on|at|the|a|an|to|vs|versus)\b)"
+    r"[\s.,;:]*$", re.IGNORECASE)
+
+
+def _scope_stripped_query(query: str) -> str:
+    """Remove explicit class/grade (+ trailing subject) mentions from a
+    retrieval query. The class information is already encoded in the
+    filters; keeping the words in the search text only adds noise."""
+    text = _SCOPE_STRIP_RE.sub(" ", query or "")
+    text = re.sub(r"\s+", " ", text).strip(" ,.;:")
+    prev = None
+    while prev != text:
+        prev = text
+        text = _TRAILING_FILLER_RE.sub("", text).strip(" ,.;:")
+    return text or str(query or "").strip()
 
 # Leaf NCERT subjects whose books may be tagged with a broader umbrella
 # subject in the corpus (e.g. Class <=10 "Science" covers Physics/chemistry/
@@ -194,40 +243,12 @@ def _result_score(res: dict) -> float:
     return 0.0
 
 
-def _is_sufficient(per_query_results: list[list[dict]],
-                   threshold: float) -> tuple[bool, dict]:
-    """LEGACY per-sub-query coverage check (pre-Milestone-8).
-
-    Kept for backward compatibility; ``AgentPipeline.ask`` now uses
-    ``_pooled_evidence`` + ``_evidence_band`` instead."""
-    scores = []
-    covered = True
-    for results in per_query_results:
-        if not results:
-            scores.append(0.0)
-            covered = False
-            continue
-        best = max((_result_score(r) for r in results), default=0.0)
-        scores.append(round(best, 4))
-        if best < threshold:
-            covered = False
-    return covered, {"subquery_best_scores": scores,
-                     "threshold": threshold}
-
-
-# ── Milestone 8: pooled evidence gating ──────────────────────────────────────
+# ── Milestone 8 helpers kept for backward compatibility ──────────────────────
 #
-# The M4b gate required EVERY sub-query to clear a single score floor,
-# which over-refused multi-part / cross-grade questions (one weak
-# sub-query sank the whole query). M8 pools the reranker scores of ALL
-# retrieved chunks across ALL sub-queries and thresholds the pooled max:
-#
-#   pooled_max >= ACCEPT_THRESHOLD          -> accept, answer
-#   REJECT_THRESHOLD <= pooled_max < ACCEPT -> borderline: ONE Gemini
-#                                              sufficiency check decides
-#   pooled_max <  REJECT_THRESHOLD          -> reject (one retry, then
-#                                              canned refusal)
-
+# _pooled_evidence / _evidence_band were the M8 pooled TinyBERT gating
+# primitives. M11 removed the veto that consumed them, but the pure helpers
+# are kept so older callers and scripts (tune_m8.py, verify_m8.py) keep
+# working. They are NOT used by AgentPipeline.ask anymore.
 
 def _pooled_evidence(per_query_results: list[list[dict]],
                      top_k: int = 5) -> dict:
@@ -280,6 +301,98 @@ def _merge_results(per_query_results: list[list[dict]],
     return merged[:top_n]
 
 
+def _result_key(res: dict) -> str:
+    return (res.get("chunk_id") or res.get("source_filename")
+            or res.get("chunk_text", "")[:64])
+
+
+def _merge_balanced(per_query_results: list[list[dict]],
+                    top_n: int) -> list[dict]:
+    """Round-robin merge giving EVERY sub-query balanced slots in the
+    answer context.
+
+    Each sub-query's results are already ranked; taking the i-th result of
+    every sub-query before the (i+1)-th prevents one strong sub-query from
+    starving the others (Milestone 11 generous-context requirement).
+    Duplicates across sub-queries keep their first (highest-ranked)
+    occurrence.
+    """
+    seen: set[str] = set()
+    queues: list[list[dict]] = []
+    for results in per_query_results:
+        q: list[dict] = []
+        for res in results:
+            key = _result_key(res)
+            if key in seen:
+                continue
+            seen.add(key)
+            q.append(res)
+        queues.append(q)
+    out: list[dict] = []
+    i = 0
+    while len(out) < top_n:
+        progressed = False
+        for q in queues:
+            if i < len(q):
+                out.append(q[i])
+                progressed = True
+                if len(out) >= top_n:
+                    break
+        if not progressed:
+            break
+        i += 1
+    return out
+
+
+# ── Milestone 11: near-zero evidence pre-LLM skip ────────────────────────────
+#
+# The ONLY remaining cheap gate. Fires solely when retrieval produced no
+# usable evidence on EITHER channel: the best dense cosine similarity AND
+# the best BM25 keyword score are both at/below the configured near-zero
+# epsilons. Typos, Hinglish and everyday phrasing still produce moderate
+# dense/BM25 scores, so they always reach the answer LLM (which can then
+# disclose non-coverage and give a labeled general-knowledge fallback).
+
+def _score_values(results: list[dict], key: str) -> list[float]:
+    return [float(r[key]) for r in results
+            if isinstance(r.get(key), (int, float))
+            and not isinstance(r.get(key), bool)]
+
+
+def _near_zero_evidence(results: list[dict],
+                        dense_eps: float | None = None,
+                        bm25_eps: float | None = None) -> tuple[bool, dict]:
+    """Return ``(skip, info)``: skip=True only when BOTH channels ~0.
+
+    ``results`` empty -> skip (nothing to answer from). When NO result
+    carries either score field (e.g. injected test doubles), the evidence
+    is undecidable -> do NOT skip; let the answer LLM handle it.
+    """
+    dense_eps = (config.NEAR_ZERO_DENSE_SCORE if dense_eps is None
+                 else float(dense_eps))
+    bm25_eps = (config.NEAR_ZERO_BM25_SCORE if bm25_eps is None
+                else float(bm25_eps))
+    info = {
+        "dense_eps": dense_eps, "bm25_eps": bm25_eps,
+        "best_dense": None, "best_bm25": None, "n_results": len(results),
+    }
+    if not results:
+        info["reason"] = "no_results"
+        return True, info
+    dense = _score_values(results, "semantic_score")
+    bm25 = _score_values(results, "keyword_score")
+    info["best_dense"] = round(max(dense), 4) if dense else None
+    info["best_bm25"] = round(max(bm25), 4) if bm25 else None
+    if not dense and not bm25:
+        info["reason"] = "no_score_fields"
+        return False, info
+    dense_zero = (not dense) or max(dense) <= dense_eps
+    bm25_zero = (not bm25) or max(bm25) <= bm25_eps
+    info["reason"] = "both_near_zero" if (dense_zero and bm25_zero) \
+        else "evidence_present"
+    return bool(dense_zero and bm25_zero), info
+
+
 # ── Milestone 7: cheap router-trigger detection ──────────────────────────────
 #
 # The Gemini router costs one extra LLM call, so it runs ONLY when a cheap
@@ -289,10 +402,10 @@ def _merge_results(per_query_results: list[list[dict]],
 #   (b) multi_part   - multiple '?', comparison/difference markers, or an
 #                      'and'-joined question;
 #   (c) cross_grade  - explicit other-class intent (earlier class,
-#                      prerequisite, 'Class N', ...);
-#   (d) low_confidence - added later, AFTER fast-path retrieval, when the
-#                      best reranker score is below the sufficiency
-#                      threshold (but not far enough below to refuse).
+#                      prerequisite, 'Class N', ...).
+# Milestone 11 removed trigger (d) low_confidence: with the TinyBERT veto
+# gone there is no score band to escalate on; weak evidence is handled by
+# the disclose-and-answer generator instead.
 
 _CONVERSATIONAL_RE = re.compile(
     r"^\s*(hi+|hello+|hey+|yo|thanks?|thank\s+you|bye+|good\s+"
@@ -343,8 +456,8 @@ def _is_elliptical_followup(query: str) -> bool:
 
 def _router_triggers(query: str,
                      memory: "router_mod.SessionMemory | None") -> list[str]:
-    """Cheap pre-retrieval router triggers (conditions a-c). Condition (d),
-    low fast-path retrieval confidence, is decided after retrieval."""
+    """Cheap pre-retrieval router triggers (follow-up / multi-part /
+    cross-grade). Low-confidence escalation was removed in M11."""
     triggers: list[str] = []
     memory_active = bool(memory is not None and
                          (memory.turns or memory.summary))
@@ -355,13 +468,6 @@ def _router_triggers(query: str,
     if _is_cross_grade(query):
         triggers.append("cross_grade")
     return triggers
-
-
-def _best_score(results: list[dict]) -> float:
-    """Best reranker/score across results; -inf for an empty list."""
-    if not results:
-        return float("-inf")
-    return max((_result_score(r) for r in results), default=0.0)
 
 
 def _filters_match(a: dict, b: dict) -> bool:
@@ -380,54 +486,47 @@ def _filters_match(a: dict, b: dict) -> bool:
 
 # ── prompts ──────────────────────────────────────────────────────────────────
 
-_ANSWER_SYSTEM = """You are a careful study assistant answering ONLY from \
-provided NCERT textbook excerpts. Answer EVERY part of the student's \
-question that is supported by the excerpts; if the question has several \
-parts and the excerpts support only some of them, answer the supported \
-parts and clearly state which parts are not covered. If the excerpts \
-discuss two ideas but do not explicitly connect them, say so plainly and \
-present what each excerpt says separately instead of inventing a link. \
-Cite every factual claim with a bracketed source of the form \
+_ANSWER_SYSTEM = """You are a careful study assistant answering from \
+provided NCERT textbook excerpts.
+
+Rules:
+- Answer EVERY part of the student's question that is supported by the \
+excerpts; if the question has several parts and the excerpts support only \
+some of them, answer the supported parts and clearly state which parts \
+are not covered.
+- Cite every factual claim with a bracketed source of the form \
 [Book Title, p. N] using the page label given for each excerpt. If an \
 excerpt mentions a figure (e.g. "Fig. 3.2"), refer to it as \
-(see Fig. X.Y, [Book Title, p. N]). If the excerpts contain no relevant \
-information at all, reply exactly: "The NCERT textbooks in this \
-collection do not cover this question." Be concise and student-friendly."""
+(see Fig. X.Y, [Book Title, p. N]).
+- FORMULAS AND NUMBERS: when the excerpts contain a formula, rule or \
+worked relation and the student supplies numerical values, APPLY the \
+textbook formula to those values. Show the substitution and working \
+step by step, then state the result, and cite the formula's source as \
+[Book Title, p. N].
+- CROSS-GRADE / CROSS-SUBJECT: when the excerpts come from different \
+books, classes or subjects, present the cited facts from each source \
+separately first. Then add a short section labelled \
+[Synthesis / Connecting Note] explaining how the ideas relate. If the \
+excerpts do not explicitly connect the ideas, say so plainly in the note \
+instead of inventing a link. When the sources explain the topic at \
+different levels of detail, NAME the specific processes, cycles, laws \
+or terminology each source actually uses (for example, if one book \
+covers the Calvin cycle and another only the overall process, say \
+"Calvin cycle" explicitly) instead of only writing "more detail".
+- SPECIFIC TERMINOLOGY: when an excerpt names a specific process, cycle, \
+law, theorem or technical term, use that exact term in your answer \
+rather than a generic paraphrase (e.g. if the text describes the \
+Calvin cycle, say "Calvin cycle").
+- OUT-OF-CORPUS FALLBACK: if the excerpts do not cover the question (or \
+cover only unrelated material), FIRST state exactly: "This topic is not \
+covered in the NCERT textbooks in this collection." THEN provide a \
+helpful answer under a heading labelled \
+[General Knowledge - Not from NCERT Textbooks]. Never present \
+non-textbook information as if it came from the books.
+- Be concise and student-friendly."""
 
 _NO_RETRIEVAL_SYSTEM = """You are a friendly study assistant. The user's \
 message does not need textbook retrieval. Reply briefly and helpfully."""
-
-_REWRITE_SYSTEM = """Rewrite the user's question into standalone textbook \
-search queries. Resolve pronouns using the conversation context given. \
-Output ONLY JSON: {"standalone_queries": ["...", ...]}."""
-
-_REWRITE_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "standalone_queries": {"type": "array",
-                               "items": {"type": "string"}},
-    },
-    "required": ["standalone_queries"],
-}
-
-# Milestone 8: single borderline-band sufficiency check (one Gemini
-# structured call, no retry loop).
-_SUFFICIENCY_SYSTEM = """You are the sufficiency gate of an NCERT textbook \
-RAG system. Given a student question and the retrieved textbook excerpts, \
-decide whether the excerpts contain enough relevant information to answer \
-AT LEAST PART of the question. Partial coverage counts as sufficient -- \
-the answer stage will handle unsupported parts separately. Reply with \
-sufficient=false ONLY when the excerpts are clearly irrelevant or \
-contain zero usable information for the question."""
-
-_SUFFICIENCY_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "sufficient": {"type": "boolean"},
-        "reason": {"type": "string"},
-    },
-    "required": ["sufficient", "reason"],
-}
 
 
 def _citation_label(res: dict) -> str:
@@ -454,12 +553,28 @@ def _format_context(results: list[dict]) -> str:
     return "\n\n".join(blocks)
 
 
+def _profile_line(profile: dict | None) -> str:
+    profile = profile or {}
+    bits = []
+    if profile.get("grade") is not None:
+        bits.append(f"class={profile.get('grade')}")
+    if profile.get("subject"):
+        bits.append(f"subject={profile.get('subject')}")
+    if profile.get("stream"):
+        bits.append(f"stream={profile.get('stream')}")
+    if not bits:
+        return ""
+    return "Student profile: " + ", ".join(str(b) for b in bits) + "\n\n"
+
+
 def _build_answer_prompt(query: str, context_results: list[dict],
-                         history_note: str = "") -> str:
+                         history_note: str = "",
+                         profile: dict | None = None) -> str:
     ctx = _format_context(context_results)
     hist = f"Conversation context:\n{history_note}\n\n" if history_note else ""
+    prof = _profile_line(profile)
     return (
-        f"{hist}Textbook excerpts:\n{ctx}\n\n"
+        f"{prof}{hist}Textbook excerpts:\n{ctx}\n\n"
         f"Student question: {query}\n\n"
         "Answer using ONLY the excerpts above, with [Book, p. N] citations."
     )
@@ -468,17 +583,22 @@ def _build_answer_prompt(query: str, context_results: list[dict],
 # ── pipeline ─────────────────────────────────────────────────────────────────
 
 class AgentPipeline:
-    """Route -> retrieve -> sufficiency-check (<=1 retry) -> grounded answer.
+    """Route -> LLM query cleanup -> retrieve -> disclose-and-answer.
 
     ``llm`` defaults to ``agent.llm_client``; ``search_fn`` defaults to
     ``rag_pipeline.hybrid_search``. Both are injectable for tests.
+
+    Milestone 11: the ``threshold`` / ``accept_threshold`` /
+    ``reject_threshold`` / ``max_retries`` kwargs are still ACCEPTED for
+    backward compatibility but are IGNORED -- reranker scores no longer
+    gate or refuse anything.
     """
 
     def __init__(self, llm=None, search_fn=None,
                  threshold: float | None = None,
                  accept_threshold: float | None = None,
                  reject_threshold: float | None = None,
-                 max_retries: int = MAX_RETRIES,
+                 max_retries: int | None = None,
                  retrieval_k: int | None = None,
                  context_k: int | None = None,
                  enable_fast_path: bool = True):
@@ -487,34 +607,15 @@ class AgentPipeline:
         self.llm = llm
         self.search_fn = search_fn
         self.enable_fast_path = bool(enable_fast_path)
-        # Milestone 8: pooled gating needs an ACCEPT/REJECT pair.
-        # ``threshold`` is the legacy single-floor kwarg: it maps onto
-        # accept_threshold, and reject defaults to threshold -
-        # FAST_REFUSAL_MARGIN so pre-M8 callers keep a 1.0-wide borderline
-        # band identical to the old fast-path grey zone.
-        cfg_accept = getattr(config, "AGENT_ACCEPT_THRESHOLD",
-                             DEFAULT_ACCEPT_THRESHOLD)
-        cfg_reject = getattr(config, "AGENT_REJECT_THRESHOLD",
-                             DEFAULT_REJECT_THRESHOLD)
-        if accept_threshold is not None:
-            self.accept_threshold = float(accept_threshold)
-        elif threshold is not None:
-            self.accept_threshold = float(threshold)
-        else:
-            self.accept_threshold = float(cfg_accept)
-        if reject_threshold is not None:
-            self.reject_threshold = float(reject_threshold)
-        elif threshold is not None:
-            self.reject_threshold = self.accept_threshold - FAST_REFUSAL_MARGIN
-        else:
-            self.reject_threshold = float(cfg_reject)
-        # Backward-compatible alias used by older traces/callers.
-        self.threshold = self.accept_threshold
-        self.max_retries = int(max_retries)
+        # Deprecated M8 kwargs: accepted, ignored (TinyBERT veto removed).
+        self.threshold = None
+        self.accept_threshold = None
+        self.reject_threshold = None
+        self.max_retries = 0
         self.retrieval_k = int(retrieval_k or getattr(
             config, "AGENT_RETRIEVAL_K", max(config.TOP_K * 2, 10)))
         self.context_k = int(context_k or getattr(
-            config, "AGENT_CONTEXT_K", config.TOP_K))
+            config, "ANSWER_CONTEXT_K", config.TOP_K))
 
     # -- internals ---------------------------------------------------------
 
@@ -526,28 +627,67 @@ class AgentPipeline:
         return list(rag_pipeline.hybrid_search(
             query, k=self.retrieval_k, filters=filters) or [])
 
+    def _cleanup_query(self, query: str, trace: dict) -> str:
+        """One LLM cleanup pass turning the raw message into clean
+        FAISS+BM25 search terms (router_mod.CLEANUP_SYSTEM/SCHEMA).
+        Falls back to the raw query on any failure; the original query is
+        still used for the answer. The call is recorded in the trace."""
+        cleaned = str(query).strip()
+        try:
+            result = self.llm.generate_structured(
+                f"Student message:\n{query}\n\n"
+                "Return the retrieval search query JSON object now.",
+                system=router_mod.CLEANUP_SYSTEM,
+                schema=router_mod.CLEANUP_SCHEMA,
+                temperature=0.0, max_output_tokens=128)
+            data = result.get("data") or {}
+            cand = str(data.get("search_query") or "").strip()
+            if cand:
+                cleaned = cand
+            self._llm_call_meta(trace, result, "cleanup",
+                                extra={"search_query": cleaned[:200]})
+        except Exception as exc:  # noqa: BLE001 - never break retrieval
+            _warn(f"query cleanup failed: {exc}")
+            trace["llm_calls"].append({
+                "tag": "cleanup", "backend_used": None, "model": None,
+                "tokens": {}, "error": str(exc)[:200]})
+        trace["query_cleanup"] = {
+            "original": query,
+            "search_query": cleaned,
+            "changed": cleaned != str(query).strip(),
+        }
+        return cleaned
+
     def _retrieve(self, standalone_queries: list[str],
                   filters: dict) -> list[list[dict]]:
-        return [self._search(q, filters) for q in standalone_queries]
+        # M11: each standalone query may name explicit classes ("Class 10
+        # Science"); honour them per sub-query on top of the router filters,
+        # and strip those scope words from the search text itself.
+        return [self._search(_scope_stripped_query(q),
+                             _filters_for_query(filters, q))
+                for q in standalone_queries]
 
     def _route_and_retrieve(self, query: str, profile: dict,
                             memory, trace: dict,
                             spec_results: list[dict] | None = None,
                             spec_filters: dict | None = None,
-                            speculate: bool = True
+                            speculate: bool = True,
+                            spec_query: str | None = None
                             ) -> tuple[dict, list[str], dict, list[list[dict]] | None]:
         """Run the Gemini router and produce per-query retrieval results.
 
-        Speculative parallel retrieval (Milestone 7): a raw-query M3 search
-        with the fast-path (profile-default) filters is launched in a thread
-        CONCURRENTLY with the router call. Its result is reused only when the
-        router resolves to exactly ``[raw_query]`` AND the router-derived
-        filters match the fast-path filters; otherwise it is discarded and
-        retrieval runs normally for the standalone queries.
+        Speculative parallel retrieval (Milestone 7): a cleaned-query M3
+        search with the fast-path (profile-default) filters is launched in
+        a thread CONCURRENTLY with the router call. Its result is reused
+        only when the router resolves to exactly ``[raw_query]`` AND the
+        router-derived filters match the fast-path filters; otherwise it
+        is discarded and retrieval runs normally for the standalone
+        queries. ``spec_query`` is the LLM-cleaned retrieval form of the
+        raw query (falls back to ``query``).
 
         ``spec_results``/``spec_filters`` let the caller pass an
         already-computed raw-query retrieval (the fast path ran it before
-        deciding confidence was low) so no duplicate search is issued.
+        deciding to escalate) so no duplicate search is issued.
         ``speculate=False`` disables the parallel raw-query search
         entirely (legacy always-route behaviour).
 
@@ -556,11 +696,14 @@ class AgentPipeline:
         """
         fast_filters = spec_filters if spec_filters is not None else \
             build_filters({}, profile, grade_scope="same")
+        spec_query = spec_query or query
 
         executor = ThreadPoolExecutor(max_workers=2)
         future = None
         if spec_results is None and speculate:
-            future = executor.submit(self._search, query, fast_filters)
+            future = executor.submit(
+                self._search, _scope_stripped_query(spec_query),
+                _filters_for_query(fast_filters, spec_query))
         try:
             route_output = router_mod.route(
                 query, memory=memory, profile=profile, llm=self.llm)
@@ -629,9 +772,14 @@ class AgentPipeline:
         done: dict = {}
         stream_t0 = _time.time()
         first_delta_t = None
-        for event in self.llm.stream(prompt, system=system,
-                                     temperature=0.2,
-                                     max_output_tokens=768):
+        # M11: the 12-page verbatim context needs a larger prompt budget
+        # than the default 8192 tokens.
+        budget = int(getattr(config, "ANSWER_TOKEN_BUDGET", 40000)) \
+            if tag == "answer" else None
+        stream_kwargs = {"temperature": 0.0, "max_output_tokens": 2048}
+        if budget:
+            stream_kwargs["token_budget"] = budget
+        for event in self.llm.stream(prompt, system=system, **stream_kwargs):
             etype = event.get("type")
             if etype == "delta":
                 if first_delta_t is None:
@@ -653,69 +801,6 @@ class AgentPipeline:
         self._llm_call_meta(trace, done, tag, extra=extra)
         return text, done
 
-    def _rewrite_queries(self, query: str, route_output: dict,
-                         memory, trace: dict) -> list[str] | None:
-        """One-shot LLM rewrite of standalone queries for the retry."""
-        hist = memory.render_history() if memory else ""
-        prompt = (
-            f"Original question: {query}\n"
-            f"Current standalone queries: "
-            f"{route_output.get('standalone_queries')}\n"
-            f"Conversation context:\n{hist}\n\n"
-            "Produce improved standalone search queries."
-        )
-        try:
-            result = self.llm.generate_structured(
-                prompt, system=_REWRITE_SYSTEM, schema=_REWRITE_SCHEMA,
-                temperature=0.2, max_output_tokens=256)
-        except Exception as exc:  # noqa: BLE001
-            _warn(f"query rewrite failed: {exc}")
-            return None
-        self._llm_call_meta(trace, result, "rewrite")
-        data = result.get("data") or {}
-        qs = data.get("standalone_queries")
-        if not isinstance(qs, list):
-            return None
-        cleaned = [str(q).strip() for q in qs if str(q).strip()]
-        return cleaned or None
-
-    def _gemini_sufficiency_check(self, query: str,
-                                  context_results: list[dict],
-                                  trace: dict) -> bool:
-        """Single borderline-band check: does Gemini judge the retrieved
-        excerpts sufficient to answer at least part of ``query``?
-
-        Exactly ONE structured LLM call (tag "sufficiency"). Returns True
-        only on an explicit ``sufficient=true``; parse/transport failures
-        are treated as insufficient (conservative: avoids hallucinated
-        answers on weak evidence) and recorded in the trace.
-        """
-        ctx = _format_context(context_results[:self.context_k])
-        prompt = (
-            f"Student question: {query}\n\n"
-            f"Textbook excerpts:\n{ctx}\n\n"
-            "Do these excerpts contain enough relevant information to "
-            "answer at least part of the question?")
-        try:
-            result = self.llm.generate_structured(
-                prompt, system=_SUFFICIENCY_SYSTEM, schema=_SUFFICIENCY_SCHEMA,
-                temperature=0.1, max_output_tokens=256)
-        except Exception as exc:  # noqa: BLE001
-            _warn(f"sufficiency check failed: {exc}")
-            trace["llm_calls"].append({
-                "tag": "sufficiency", "backend_used": None,
-                "model": None, "tokens": {},
-                "error": str(exc)[:200]})
-            return False
-        self._llm_call_meta(trace, result, "sufficiency")
-        data = result.get("data") or {}
-        sufficient = bool(data.get("sufficient"))
-        trace["sufficiency_llm"] = {
-            "sufficient": sufficient,
-            "reason": str(data.get("reason", ""))[:200],
-        }
-        return sufficient
-
     # -- public API ----------------------------------------------------------
 
     def ask(self, query: str, *, profile: dict | None = None,
@@ -723,9 +808,9 @@ class AgentPipeline:
             on_delta=None) -> dict:
         """Run the full agent loop. Returns {answer, sources, refused,
         retrieved, trace}; ``on_delta(text)`` is called for each streamed
-        token when provided. ``retrieved`` is the full merged reranked
-        result list (``sources`` is only the context slice fed to the
-        answer model)."""
+        token when provided. ``retrieved`` is the merged reranked result
+        list used for hit metrics; ``sources`` is the balanced context
+        slice actually fed to the answer model."""
         profile = dict(profile or {})
         memory = memory if memory is not None else router_mod.SessionMemory()
 
@@ -733,87 +818,86 @@ class AgentPipeline:
             "path": None,             # "fast" | "router"
             "router_triggers": [],
             "speculative_reused": False,
+            "query_cleanup": None,
             "router_output": None,
             "filters": [],
             "reranker_scores": [],
-            "retries": [],
+            "retries": [],           # always empty in M11 (no retry loop)
+            "evidence": None,
             "backend_used": [],
             "tokens": {"input_tokens": 0, "output_tokens": 0,
                        "total_tokens": 0},
             "llm_calls": [],
         }
 
-        # ── Milestone 7: M3 fast path is the DEFAULT ──────────────────────
+        # ── Milestone 7/11: M3 fast path is the DEFAULT ───────────────────
         # Cheap conversational bypass: greetings never touch retrieval.
         triggers = _router_triggers(query, memory) \
             if self.enable_fast_path else []
         trace["router_triggers"] = list(triggers)
 
-        spec_results = spec_filters = None
-        if self.enable_fast_path and not triggers:
-            if _is_conversational(query):
-                trace["path"] = "fast"
-                answer, _done = self._collect_stream(
-                    query, _NO_RETRIEVAL_SYSTEM, trace, "answer", on_delta)
-                memory.add_turn(query, answer)
-                return {"answer": answer, "sources": [], "refused": False,
-                        "retrieved": [], "trace": trace}
+        if self.enable_fast_path and not triggers and _is_conversational(query):
+            trace["path"] = "fast"
+            answer, _done = self._collect_stream(
+                query, _NO_RETRIEVAL_SYSTEM, trace, "answer", on_delta)
+            memory.add_turn(query, answer)
+            return {"answer": answer, "sources": [], "refused": False,
+                    "retrieved": [], "trace": trace}
 
-            # M3 fast path: raw query -> hybrid_search (RRF + TinyBERT
+        # ── Milestone 11: LLM query cleanup for FAISS + BM25 retrieval ────
+        # One lightweight structured call turns the raw message (profile
+        # chatter, typos, Hinglish) into clean search terms. Used for the
+        # fast-path search, the speculative router-path search, and as the
+        # fallback standalone query. The ORIGINAL query still goes to the
+        # answer generator.
+        clean_query = self._cleanup_query(query, trace)
+
+        if self.enable_fast_path and not triggers:
+            # M3 fast path: cleaned query -> hybrid_search (RRF + TinyBERT
             # reranker + verbatim page expansion) with profile-default
             # filters (own class/subject, scope "same").
             fast_filters = build_filters({}, profile, grade_scope="same")
-            trace["filters"].append(fast_filters)
-            results = self._search(query, fast_filters)
-            best = _best_score(results)
+            # M11: an explicit "Class N" in the cleaned query overrides the
+            # profile-default class filter for this retrieval.
+            eff_filters = _filters_for_query(fast_filters, clean_query)
+            trace["filters"].append(eff_filters)
+            results = self._search(_scope_stripped_query(clean_query),
+                                   eff_filters)
             trace["path"] = "fast"
             trace["reranker_scores"] = [
                 round(_result_score(r), 4) for r in results[:10]
             ]
-            trace["sufficiency"] = {
-                "fast_path_best_score": (round(best, 4)
-                                         if best != float("-inf") else None),
-                "accept_threshold": self.accept_threshold,
-                "reject_threshold": self.reject_threshold,
-                "threshold": self.threshold,   # legacy alias
-                "refusal_floor": self.reject_threshold,
-            }
 
-            # Cheap pooled-score gate (Milestone 8): below REJECT -> refuse
-            # with ZERO LLM calls; in the borderline band -> escalate to
-            # the router (which runs the Gemini sufficiency check).
-            if best < self.reject_threshold:
-                memory.add_turn(query, REFUSAL_ANSWER)
-                return {"answer": REFUSAL_ANSWER, "sources": results,
+            # M11 near-zero skip: the ONLY pre-answer-LLM gate. Fires only
+            # when BOTH dense cosine and BM25 are ~0 (or nothing retrieved).
+            skip, ev = _near_zero_evidence(results)
+            trace["evidence"] = ev
+            if skip:
+                memory.add_turn(query, DISCLOSURE_ANSWER)
+                return {"answer": DISCLOSURE_ANSWER, "sources": results,
                         "refused": True, "retrieved": results,
                         "trace": trace}
 
-            # Confident retrieval -> ONE streamed grounded generation.
-            if best >= self.accept_threshold:
-                context = results[:self.context_k]
-                hist_note = memory.render_history(max_turns=4) \
-                    if memory.turns else ""
-                prompt = _build_answer_prompt(query, context, hist_note)
-                answer, _done = self._collect_stream(
-                    prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
-                memory.add_turn(query, answer)
-                return {"answer": answer, "sources": context,
-                        "refused": False, "retrieved": results,
-                        "trace": trace}
-
-            # (d) Low fast-path retrieval confidence -> escalate to the
-            # router, REUSING the retrieval we just ran as the speculative
-            # result (same raw query + same filters).
-            triggers.append("low_confidence")
-            trace["router_triggers"] = list(triggers)
-            spec_results, spec_filters = results, fast_filters
+            # Confident or not -- ALWAYS answer via the disclose-and-answer
+            # generator. No TinyBERT veto, no sufficiency check, no retry.
+            context = results[:self.context_k]
+            hist_note = memory.render_history(max_turns=4) \
+                if memory.turns else ""
+            prompt = _build_answer_prompt(query, context, hist_note,
+                                          profile=profile)
+            answer, _done = self._collect_stream(
+                prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
+            memory.add_turn(query, answer)
+            return {"answer": answer, "sources": context,
+                    "refused": False, "retrieved": results,
+                    "trace": trace}
 
         # ── Router path (triggered or fast_path disabled) ────────────────
         trace["path"] = "router"
         (route_output, standalone, filters, per_query) = \
             self._route_and_retrieve(
                 query, profile, memory, trace,
-                spec_results=spec_results, spec_filters=spec_filters,
+                spec_query=clean_query,
                 speculate=self.enable_fast_path)
 
         # 2. NO-RETRIEVAL conversational answer ---------------------------
@@ -824,79 +908,29 @@ class AgentPipeline:
             return {"answer": answer, "sources": [], "refused": False,
                     "retrieved": [], "trace": trace}
 
-        # 3. RETRIEVE + POOLED SUFFICIENCY GATE (<=1 retry) ---------------
-        scope = route_output.get("grade_scope") or "same"
-
-        def _gate(pq):
-            ev = _pooled_evidence(pq)
-            b = _evidence_band(ev["max"], self.accept_threshold,
-                               self.reject_threshold)
-            return b, {"pooled": ev, "band": b,
-                       "accept_threshold": self.accept_threshold,
-                       "reject_threshold": self.reject_threshold}
-
-        band, suff = _gate(per_query)
-
-        # AT MOST ONE retry, and only when pooled evidence is clearly
-        # insufficient (below REJECT). Borderline evidence skips the retry
-        # and goes straight to the single Gemini sufficiency check.
-        if band == "reject" and len(trace["retries"]) < self.max_retries:
-            retry = {"attempt": 1}
-            if _SCOPE_ORDER.get(scope, 0) < _SCOPE_ORDER["any"]:
-                new_scope = _SCOPE_NEXT[scope]
-                retry["type"] = "widen_grade_scope"
-                retry["from"] = scope
-                retry["to"] = new_scope
-                scope = new_scope
-                filters = build_filters(route_output, profile,
-                                        grade_scope=scope)
-                trace["filters"].append(filters)
-            else:
-                new_queries = self._rewrite_queries(
-                    query, route_output, memory, trace)
-                if new_queries:
-                    retry["type"] = "rewrite_queries"
-                    retry["from"] = standalone
-                    retry["to"] = new_queries
-                    standalone = new_queries
-                else:
-                    retry["type"] = "none"
-                    retry["reason"] = "rewrite unavailable"
-            trace["retries"].append(retry)
-            if retry["type"] != "none":
-                per_query = self._retrieve(standalone, filters)
-                band, suff = _gate(per_query)
-
-        # Borderline band -> ONE Gemini sufficiency check on the merged
-        # top context. Accept -> partial-answer synthesis; reject -> the
-        # canned refusal below.
-        sufficient = band == "accept"
-        if band == "borderline":
-            prelim = _merge_results(per_query, self.context_k * 3)
-            sufficient = self._gemini_sufficiency_check(
-                query, prelim[:self.context_k], trace)
-            suff["llm_sufficient"] = sufficient
-            suff["band"] = "borderline->" + ("accept" if sufficient
-                                             else "reject")
-        trace["sufficiency"] = suff
-
+        # 3. RETRIEVE (once; no retry, no TinyBERT gate) -------------------
         merged = _merge_results(per_query, self.context_k * 3)
         trace["reranker_scores"] = [
             round(_result_score(r), 4) for r in merged[:10]
         ]
 
-        # 5. REFUSAL ---------------------------------------------------------
-        if not sufficient:
-            memory.add_turn(query, REFUSAL_ANSWER)
-            return {"answer": REFUSAL_ANSWER, "sources": merged,
+        # M11 near-zero skip across the pooled retrieval.
+        skip, ev = _near_zero_evidence(merged)
+        trace["evidence"] = ev
+        if skip:
+            memory.add_turn(query, DISCLOSURE_ANSWER)
+            return {"answer": DISCLOSURE_ANSWER, "sources": merged,
                     "refused": True, "retrieved": merged, "trace": trace}
 
-        context = merged[:self.context_k]
+        # Balanced context: every sub-query gets slots (M11 generous
+        # context), deduped, up to ANSWER_CONTEXT_K verbatim pages.
+        context = _merge_balanced(per_query, self.context_k)
 
-        # 4. STREAMED GROUNDED ANSWER ----------------------------------------
+        # 4. STREAMED DISCLOSE-AND-ANSWER GENERATION ------------------------
         hist_note = memory.render_history(max_turns=4) \
             if memory.turns else ""
-        prompt = _build_answer_prompt(query, context, hist_note)
+        prompt = _build_answer_prompt(query, context, hist_note,
+                                      profile=profile)
         answer, _done = self._collect_stream(
             prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
         memory.add_turn(query, answer)

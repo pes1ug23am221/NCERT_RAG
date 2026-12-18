@@ -1,0 +1,592 @@
+{
+  "eval_file": "eval_test_v2.json",
+  "k": 12,
+  "arms": {
+    "rrf_top12_no_reranker": {
+      "tag": "rrf_top12_no_reranker",
+      "book_hit12": 0.8723404255319149,
+      "page_hit12": 0.7560975609756098,
+      "n_page": 41,
+      "ret_p50": 0.147186279296875,
+      "ret_p95": 0.22810721397399902,
+      "per_query": [
+        {
+          "id": "v2-01",
+          "hit12": true,
+          "page12": true,
+          "cat": "higher_from_lower_profile"
+        },
+        {
+          "id": "v2-02",
+          "hit12": true,
+          "page12": true,
+          "cat": "higher_from_lower_profile"
+        },
+        {
+          "id": "v2-03",
+          "hit12": true,
+          "page12": false,
+          "cat": "cross_grade"
+        },
+        {
+          "id": "v2-04",
+          "hit12": true,
+          "page12": false,
+          "cat": "cross_grade"
+        },
+        {
+          "id": "v2-05",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_grade"
+        },
+        {
+          "id": "v2-06",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_part"
+        },
+        {
+          "id": "v2-07",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_part"
+        },
+        {
+          "id": "v2-08",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_part"
+        },
+        {
+          "id": "v2-09",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-10",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-11",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-12",
+          "hit12": true,
+          "page12": false,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-13",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-14",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-15",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-16",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-17",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-18",
+          "hit12": true,
+          "page12": false,
+          "cat": "formula"
+        },
+        {
+          "id": "v2-19",
+          "hit12": true,
+          "page12": true,
+          "cat": "formula"
+        },
+        {
+          "id": "v2-20",
+          "hit12": false,
+          "page12": null,
+          "cat": "formula"
+        },
+        {
+          "id": "v2-21",
+          "hit12": true,
+          "page12": true,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-22",
+          "hit12": true,
+          "page12": true,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-23",
+          "hit12": true,
+          "page12": true,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-24",
+          "hit12": true,
+          "page12": false,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-25",
+          "hit12": true,
+          "page12": true,
+          "cat": "exception"
+        },
+        {
+          "id": "v2-26",
+          "hit12": true,
+          "page12": true,
+          "cat": "exception"
+        },
+        {
+          "id": "v2-27",
+          "hit12": true,
+          "page12": true,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-28",
+          "hit12": true,
+          "page12": true,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-29",
+          "hit12": true,
+          "page12": true,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-30",
+          "hit12": true,
+          "page12": false,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-31",
+          "hit12": true,
+          "page12": true,
+          "cat": "figure_dependent"
+        },
+        {
+          "id": "v2-32",
+          "hit12": true,
+          "page12": true,
+          "cat": "figure_dependent"
+        },
+        {
+          "id": "v2-33",
+          "hit12": true,
+          "page12": false,
+          "cat": "arithmetic"
+        },
+        {
+          "id": "v2-34",
+          "hit12": true,
+          "page12": true,
+          "cat": "arithmetic"
+        },
+        {
+          "id": "v2-35",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-36",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-37",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-38",
+          "hit12": true,
+          "page12": false,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-39",
+          "hit12": true,
+          "page12": false,
+          "cat": "robust"
+        },
+        {
+          "id": "v2-40",
+          "hit12": true,
+          "page12": false,
+          "cat": "robust"
+        },
+        {
+          "id": "v2-41",
+          "hit12": true,
+          "page12": true,
+          "cat": "single_book"
+        },
+        {
+          "id": "v2-42",
+          "hit12": true,
+          "page12": true,
+          "cat": "single_book"
+        },
+        {
+          "id": "v2-43",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-44",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-45",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-46",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-47",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        }
+      ]
+    },
+    "tinybert_top12_reranked": {
+      "tag": "tinybert_top12_reranked",
+      "book_hit12": 0.8723404255319149,
+      "page_hit12": 0.8048780487804879,
+      "n_page": 41,
+      "ret_p50": 0.7560341358184814,
+      "ret_p95": 0.9170491695404053,
+      "per_query": [
+        {
+          "id": "v2-01",
+          "hit12": true,
+          "page12": false,
+          "cat": "higher_from_lower_profile"
+        },
+        {
+          "id": "v2-02",
+          "hit12": true,
+          "page12": true,
+          "cat": "higher_from_lower_profile"
+        },
+        {
+          "id": "v2-03",
+          "hit12": true,
+          "page12": false,
+          "cat": "cross_grade"
+        },
+        {
+          "id": "v2-04",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_grade"
+        },
+        {
+          "id": "v2-05",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_grade"
+        },
+        {
+          "id": "v2-06",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_part"
+        },
+        {
+          "id": "v2-07",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_part"
+        },
+        {
+          "id": "v2-08",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_part"
+        },
+        {
+          "id": "v2-09",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-10",
+          "hit12": true,
+          "page12": false,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-11",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-12",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-13",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-14",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-15",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-16",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-17",
+          "hit12": true,
+          "page12": true,
+          "cat": "multi_turn"
+        },
+        {
+          "id": "v2-18",
+          "hit12": true,
+          "page12": false,
+          "cat": "formula"
+        },
+        {
+          "id": "v2-19",
+          "hit12": true,
+          "page12": true,
+          "cat": "formula"
+        },
+        {
+          "id": "v2-20",
+          "hit12": false,
+          "page12": null,
+          "cat": "formula"
+        },
+        {
+          "id": "v2-21",
+          "hit12": true,
+          "page12": true,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-22",
+          "hit12": true,
+          "page12": true,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-23",
+          "hit12": true,
+          "page12": true,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-24",
+          "hit12": true,
+          "page12": true,
+          "cat": "enumeration"
+        },
+        {
+          "id": "v2-25",
+          "hit12": true,
+          "page12": true,
+          "cat": "exception"
+        },
+        {
+          "id": "v2-26",
+          "hit12": true,
+          "page12": true,
+          "cat": "exception"
+        },
+        {
+          "id": "v2-27",
+          "hit12": true,
+          "page12": true,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-28",
+          "hit12": true,
+          "page12": false,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-29",
+          "hit12": true,
+          "page12": true,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-30",
+          "hit12": true,
+          "page12": false,
+          "cat": "casual"
+        },
+        {
+          "id": "v2-31",
+          "hit12": true,
+          "page12": true,
+          "cat": "figure_dependent"
+        },
+        {
+          "id": "v2-32",
+          "hit12": true,
+          "page12": true,
+          "cat": "figure_dependent"
+        },
+        {
+          "id": "v2-33",
+          "hit12": true,
+          "page12": true,
+          "cat": "arithmetic"
+        },
+        {
+          "id": "v2-34",
+          "hit12": true,
+          "page12": true,
+          "cat": "arithmetic"
+        },
+        {
+          "id": "v2-35",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-36",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-37",
+          "hit12": true,
+          "page12": true,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-38",
+          "hit12": true,
+          "page12": false,
+          "cat": "cross_subject"
+        },
+        {
+          "id": "v2-39",
+          "hit12": true,
+          "page12": true,
+          "cat": "robust"
+        },
+        {
+          "id": "v2-40",
+          "hit12": true,
+          "page12": true,
+          "cat": "robust"
+        },
+        {
+          "id": "v2-41",
+          "hit12": true,
+          "page12": false,
+          "cat": "single_book"
+        },
+        {
+          "id": "v2-42",
+          "hit12": true,
+          "page12": true,
+          "cat": "single_book"
+        },
+        {
+          "id": "v2-43",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-44",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-45",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-46",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        },
+        {
+          "id": "v2-47",
+          "hit12": false,
+          "page12": null,
+          "cat": "refusal"
+        }
+      ]
+    }
+  },
+  "winner": "tinybert_top12_reranked",
+  "rerank_enabled_default": true
+}

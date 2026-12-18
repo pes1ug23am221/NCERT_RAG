@@ -57,7 +57,7 @@ DEFAULT_GENERATOR = "gemini-3.5-flash-lite"
 # Fixed separate judge model (healthy & distinct from DEFAULT_GENERATOR).
 DEFAULT_JUDGE = "gemini-3.1-flash-lite"
 EVAL_RETRIEVAL_K = 10   # deepest rank we score (Hit@10)
-ANSWER_CONTEXT_K = 5    # chunks fed to the generator (matches config.TOP_K)
+ANSWER_CONTEXT_K = getattr(config, "ANSWER_CONTEXT_K", 12)  # M11: 12 pages
 
 
 def _ascii(s):

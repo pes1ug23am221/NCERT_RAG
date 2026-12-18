@@ -6,15 +6,16 @@ No network, no Gemini keys, no LM Studio, no FAISS/BM25 indices, no d:/abc.
 tests; the pipeline tests inject FakeLLM/FakeSearch exactly like M4b.
 
 Proves:
-  1. Fast-path bypass: a simple single-book query uses M3 retrieval + ONE
-     streamed generation and NEVER calls the router (0 structured calls).
-  2. All four router triggers fire: follow-up (memory + elliptical),
-     multi-part markers, cross-grade intent, and low retrieval confidence.
+  1. Fast-path bypass: a simple single-book query uses M3 retrieval +
+     query cleanup + ONE streamed generation and NEVER calls the router.
+  2. All three router triggers fire: follow-up (memory + elliptical),
+     multi-part markers, and cross-grade intent.
   3. Speculative reuse: when the router IS invoked, the parallel raw-query
      M3 retrieval is reused iff standalone_queries == [raw_query] and the
      filters match; otherwise it is discarded and retrieval re-runs.
-  4. Cheap refusal gate: a top score FAR below threshold refuses with ZERO
-     LLM calls.
+  4. M11 near-zero skip: a pre-answer-LLM skip fires ONLY when both dense
+     cosine and BM25 scores are ~0 (or retrieval is empty); any single
+     channel with a real hit always reaches the answer LLM.
   5. Failover cap: 503/timeout retries never sleep more than
      FAILOVER_WAIT_BUDGET_S (10s) per call and fail over to the next model.
 
@@ -34,11 +35,11 @@ sys.path.insert(0, BASE_DIR)
 from agent import pipeline as pipe_mod          # noqa: E402
 from agent import router as router_mod          # noqa: E402
 from agent.pipeline import (AgentPipeline, REFUSAL_ANSWER,  # noqa: E402
-                            FAST_REFUSAL_MARGIN)
+                            _near_zero_evidence, _merge_balanced)
 
 # Reuse the M4b/M4a fakes so behaviour stays consistent across milestones.
 from tests.test_agent_m4b import (FakeLLM, FakeSearch, _result,  # noqa: E402
-                                  _default_route)
+                                  _default_route, _calls_with_prop)
 from tests.test_agent_m4a import (FakeHarness, FakeLimiter, FakePool,  # noqa: E402
                                   _http_error)
 import agent.llm_client as llm_client           # noqa: E402
@@ -59,10 +60,12 @@ class TestFastPathBypass(unittest.TestCase):
         self.assertEqual(out["trace"]["router_triggers"], [])
         self.assertFalse(out["refused"])
         self.assertEqual(out["answer"], "Photosynthesis is ...")
-        # Exactly ONE LLM call total: the streamed answer. No router call.
-        self.assertEqual(len(llm.structured_calls), 0)
+        # Milestone 11: TWO LLM calls -- the query-cleanup structured call
+        # plus the streamed answer. No router call.
+        self.assertEqual(len(_calls_with_prop(llm, "grade_scope")), 0)
+        self.assertEqual(len(_calls_with_prop(llm, "search_query")), 1)
         self.assertEqual(len(llm.stream_calls), 1)
-        self.assertEqual(len(out["trace"]["llm_calls"]), 1)
+        self.assertEqual(len(out["trace"]["llm_calls"]), 2)
         # Retrieval ran once on the raw query with profile-default filters.
         self.assertEqual(len(search.calls), 1)
         self.assertEqual(search.calls[0]["query"], "What is photosynthesis?")
@@ -86,7 +89,9 @@ class TestFastPathBypass(unittest.TestCase):
             "Explain the process of photosynthesis in green plants in detail",
             profile={"grade": 10})
         self.assertEqual(out["trace"]["path"], "fast")
-        self.assertEqual(len(llm.structured_calls), 0)
+        # M11: only the query-cleanup structured call; NO router call.
+        self.assertEqual(len(_calls_with_prop(llm, "grade_scope")), 0)
+        self.assertEqual(len(_calls_with_prop(llm, "search_query")), 1)
 
 
 # ── 2. Router trigger conditions ─────────────────────────────────────────────
@@ -109,7 +114,8 @@ class TestRouterTriggers(unittest.TestCase):
 
         self.assertEqual(out["trace"]["path"], "router")
         self.assertIn("follow_up", out["trace"]["router_triggers"])
-        self.assertEqual(len(llm.structured_calls), 1)  # router ran
+        # Router ran once (plus the M11 cleanup call).
+        self.assertEqual(len(_calls_with_prop(llm, "grade_scope")), 1)
         # Speculative raw-query search discarded: router rewrote the query.
         self.assertFalse(out["trace"]["speculative_reused"])
         self.assertEqual(len(search.calls), 2)
@@ -129,7 +135,8 @@ class TestRouterTriggers(unittest.TestCase):
             self.assertEqual(out["trace"]["path"], "router", query)
             self.assertIn("multi_part", out["trace"]["router_triggers"],
                           query)
-            self.assertEqual(len(llm.structured_calls), 1, query)
+            self.assertEqual(len(_calls_with_prop(llm, "grade_scope")), 1,
+                             query)
 
     def test_trigger_c_cross_grade_intent(self):
         llm = self._router_llm()
@@ -140,26 +147,23 @@ class TestRouterTriggers(unittest.TestCase):
         self.assertEqual(out["trace"]["path"], "router")
         self.assertIn("cross_grade", out["trace"]["router_triggers"])
 
-    def test_trigger_d_low_fast_path_confidence(self):
-        """Score below threshold but above the refusal floor -> router."""
-        llm = FakeLLM(routes=[_default_route(
-            standalone_queries=["explain metallurgy non ferrous metals"])])
-        low = _result(0.05)
-        high = _result(0.9, chunk_id="c2")
-        search = FakeSearch([[low], [high]])
+    def test_no_low_confidence_trigger_weak_scores_stay_fast(self):
+        """M11: the TinyBERT score band no longer escalates to the router.
+        A weak reranker score on an untriggered query stays on the fast
+        path and is answered by the disclose-and-answer generator."""
+        llm = FakeLLM()
+        low = _result(-4.0)
+        search = FakeSearch([[low]])
         pipe = AgentPipeline(llm=llm, search_fn=search, threshold=0.15)
         out = pipe.ask("explain metallurgy of copper and aluminium",
                        profile={"grade": 10})
 
-        self.assertEqual(out["trace"]["path"], "router")
-        self.assertIn("low_confidence",
-                      out["trace"]["router_triggers"])
-        # The fast-path retrieval was reused as the speculative result...
-        # router rewrote the query here, so it is discarded instead.
-        self.assertFalse(out["trace"]["speculative_reused"])
-        # fast-path search + one router-path retrieve for the rewrite.
-        self.assertEqual(len(search.calls), 2)
+        self.assertEqual(out["trace"]["path"], "fast")
+        self.assertNotIn("low_confidence", out["trace"]["router_triggers"])
+        self.assertEqual(_calls_with_prop(llm, "grade_scope"), [])
         self.assertFalse(out["refused"])
+        self.assertEqual(len(llm.stream_calls), 1)
+        self.assertEqual(len(search.calls), 1)
 
 
 # ── 3. Speculative parallel retrieval + reuse ────────────────────────────────
@@ -184,23 +188,20 @@ class TestSpeculativeReuse(unittest.TestCase):
         self.assertFalse(out["refused"])
         self.assertEqual(len(llm.stream_calls), 1)
 
-    def test_low_confidence_reuses_fast_path_retrieval(self):
-        """Escalation from the fast path hands its retrieval to the router
-        path; an identity route reuses it without a second raw search."""
+    def test_untriggered_query_never_routes(self):
+        """M11: with no cheap trigger and no score band, an ordinary query
+        is answered on the fast path -- the router is never invoked even
+        when reranker scores are mediocre."""
         query = "explain extractive metallurgy of iron"
         llm = FakeLLM(routes=[_default_route(
             standalone_queries=[query], subjects=[], grade_scope="same")])
-        low = _result(0.05)
-        high = _result(0.9, chunk_id="c9")
-        search = FakeSearch([[low], [high]])
+        low = _result(-2.0)
+        search = FakeSearch([[low]])
         pipe = AgentPipeline(llm=llm, search_fn=search, threshold=0.15)
         out = pipe.ask(query, profile={"grade": 10})
 
-        self.assertIn("low_confidence", out["trace"]["router_triggers"])
-        self.assertTrue(out["trace"]["speculative_reused"])
-        # Milestone 8: the reused single-query retrieval scores 0.05, which
-        # lands in the borderline band -> ONE Gemini sufficiency check
-        # (fake returns sufficient=true) instead of the old retry path.
+        self.assertEqual(out["trace"]["path"], "fast")
+        self.assertEqual(_calls_with_prop(llm, "grade_scope"), [])
         self.assertEqual(len(search.calls), 1)
         self.assertEqual(search.calls[0]["query"], query)
         self.assertFalse(out["refused"])
@@ -220,47 +221,91 @@ class TestSpeculativeReuse(unittest.TestCase):
                          "rewritten standalone query")
 
 
-# ── 4. Cheap score-based refusal gate ────────────────────────────────────────
+# ── 4. M11 near-zero evidence skip (the ONLY pre-answer-LLM gate) ────────────
 
-class TestCheapRefusalGate(unittest.TestCase):
+class TestNearZeroSkip(unittest.TestCase):
 
-    def test_far_below_threshold_refuses_with_zero_llm_calls(self):
+    def _scored(self, dense, bm25, **kw):
+        r = _result(0.9, chunk_id="c1")
+        r["semantic_score"] = dense
+        r["keyword_score"] = bm25
+        r.update(kw)
+        return r
+
+    def test_both_channels_near_zero_skips_answer_llm(self):
         llm = FakeLLM()
-        search = FakeSearch([[_result(-5.0)]])
-        pipe = AgentPipeline(llm=llm, search_fn=search, threshold=0.15)
+        search = FakeSearch([[self._scored(0.0, 0.0)]])
+        pipe = AgentPipeline(llm=llm, search_fn=search)
         out = pipe.ask("what is the airspeed velocity of an unladen swallow",
                        profile={"grade": 10})
 
         self.assertEqual(out["trace"]["path"], "fast")
         self.assertTrue(out["refused"])
         self.assertEqual(out["answer"], REFUSAL_ANSWER)
-        # Router AND answer model both skipped: ZERO llm calls.
-        self.assertEqual(len(llm.structured_calls), 0)
+        # Cleanup ran, but the ANSWER stream was skipped: no stream calls.
         self.assertEqual(len(llm.stream_calls), 0)
-        self.assertEqual(out["trace"]["llm_calls"], [])
+        self.assertEqual(len(_calls_with_prop(llm, "search_query")), 1)
+        self.assertEqual(out["trace"]["evidence"]["reason"],
+                         "both_near_zero")
 
-    def test_empty_results_refuse_without_llm(self):
+    def test_empty_results_skip_without_answer_llm(self):
         llm = FakeLLM()
         search = FakeSearch([[]])
-        pipe = AgentPipeline(llm=llm, search_fn=search, threshold=0.15)
+        pipe = AgentPipeline(llm=llm, search_fn=search)
         out = pipe.ask("obscure unrelated query", profile={"grade": 10})
         self.assertTrue(out["refused"])
+        self.assertEqual(out["answer"], REFUSAL_ANSWER)
         self.assertEqual(len(llm.stream_calls), 0)
-        self.assertEqual(len(llm.structured_calls), 0)
+        self.assertEqual(out["trace"]["evidence"]["reason"], "no_results")
 
-    def test_refusal_floor_is_threshold_minus_margin(self):
-        """Score between floor and threshold escalates (tested above);
-        verify the margin constant wiring in the trace."""
-        llm = FakeLLM(routes=[_default_route(
-            standalone_queries=["mid confidence query rewrite"])])
-        search = FakeSearch([[_result(0.05)], [_result(0.9)]])
-        pipe = AgentPipeline(llm=llm, search_fn=search, threshold=0.15)
-        mid = 0.15 - FAST_REFUSAL_MARGIN / 2  # inside the grey zone
-        search.results_sequence[0] = [_result(mid)]
-        out = pipe.ask("mid confidence query about metals",
-                       profile={"grade": 10})
-        self.assertEqual(out["trace"]["path"], "router")
-        self.assertIn("low_confidence", out["trace"]["router_triggers"])
+    def test_dense_hit_alone_never_skips(self):
+        """BM25 empty but dense cosine healthy -> answer, do not skip."""
+        llm = FakeLLM(answer="ok")
+        search = FakeSearch([[self._scored(0.42, None)]])
+        pipe = AgentPipeline(llm=llm, search_fn=search)
+        out = pipe.ask("photosynthesis question", profile={"grade": 10})
+        self.assertFalse(out["refused"])
+        self.assertEqual(len(llm.stream_calls), 1)
+
+    def test_bm25_hit_alone_never_skips(self):
+        """Dense ~0 but BM25 matched -> answer, do not skip."""
+        llm = FakeLLM(answer="ok")
+        search = FakeSearch([[self._scored(0.0, 4.5)]])
+        pipe = AgentPipeline(llm=llm, search_fn=search)
+        out = pipe.ask("le chatelier question", profile={"grade": 10})
+        self.assertFalse(out["refused"])
+        self.assertEqual(len(llm.stream_calls), 1)
+
+    def test_missing_score_fields_never_skip(self):
+        """Results without dense/BM25 score fields are undecidable ->
+        answer anyway (never veto on absent data)."""
+        llm = FakeLLM(answer="ok")
+        search = FakeSearch([[_result(-9.0)]])
+        pipe = AgentPipeline(llm=llm, search_fn=search)
+        out = pipe.ask("some query", profile={"grade": 10})
+        self.assertFalse(out["refused"])
+        self.assertEqual(len(llm.stream_calls), 1)
+        self.assertEqual(out["trace"]["evidence"]["reason"],
+                         "no_score_fields")
+
+    def test_near_zero_helper_unit(self):
+        skip, info = _near_zero_evidence(
+            [self._scored(0.01, 0.2)], dense_eps=0.05, bm25_eps=0.5)
+        self.assertTrue(skip)
+        skip, _ = _near_zero_evidence(
+            [self._scored(0.4, 0.2)], dense_eps=0.05, bm25_eps=0.5)
+        self.assertFalse(skip)
+        skip, info = _near_zero_evidence([], dense_eps=0.05, bm25_eps=0.5)
+        self.assertTrue(skip)
+        self.assertEqual(info["reason"], "no_results")
+
+    def test_merge_balanced_round_robin(self):
+        q1 = [_result(0.9, chunk_id="a1"), _result(0.8, chunk_id="a2"),
+              _result(0.7, chunk_id="a3")]
+        q2 = [_result(0.6, chunk_id="b1"), _result(0.5, chunk_id="b2")]
+        out = _merge_balanced([q1, q2], 4)
+        self.assertEqual([r["chunk_id"] for r in out],
+                         ["a1", "b1", "a2", "b2"])
 
 
 # ── 5. <=10s failover cap in agent/llm_client.py ─────────────────────────────

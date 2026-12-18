@@ -1,0 +1,193 @@
+{
+  "targets": [
+    "v2-01",
+    "v2-03",
+    "v2-28",
+    "v2-33",
+    "v2-39",
+    "v2-40"
+  ],
+  "n_pass": 6,
+  "n_total": 6,
+  "all_passed": true,
+  "per_query": [
+    {
+      "id": "v2-01",
+      "question": "I am a Class 11 Biology student. Explain what role a salt bridge plays in a galvanic (voltaic) cell and why it is necessary.",
+      "passed": true,
+      "checks": {
+        "nonempty_answer": true,
+        "keywords_ok": true,
+        "not_bare_disclosure": true,
+        "all_gemini": true
+      },
+      "refused": false,
+      "latency_s": 69.4,
+      "path": "router",
+      "router_triggers": [
+        "cross_grade"
+      ],
+      "query_cleanup": {
+        "original": "I am a Class 11 Biology student. Explain what role a salt bridge plays in a galvanic (voltaic) cell and why it is necessary.",
+        "search_query": "role and necessity of salt bridge in a galvanic voltaic cell",
+        "changed": true
+      },
+      "llm_calls": 3,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "n_sources": 12,
+      "missing_keywords": [],
+      "answer": "Based on the provided NCERT textbook excerpts, here is the explanation of the role and necessity of a salt bridge in a galvanic (voltaic) cell:\n\n### Role and Necessity of a Salt Bridge\n* **Provides Electrical Contact and Completes the Circuit:** A salt bridge (typically a U-tube containing a solution of potassium chloride or ammonium nitrate solidified with agar-agar) connects the electrolytes of the two half-cells"
+    },
+    {
+      "id": "v2-03",
+      "question": "Compare how photosynthesis is explained in Class 10 Science and in Class 11 Biology.",
+      "passed": true,
+      "checks": {
+        "nonempty_answer": true,
+        "keywords_ok": true,
+        "not_bare_disclosure": true,
+        "all_gemini": true
+      },
+      "refused": false,
+      "latency_s": 11.45,
+      "path": "router",
+      "router_triggers": [
+        "multi_part",
+        "cross_grade"
+      ],
+      "query_cleanup": {
+        "original": "Compare how photosynthesis is explained in Class 10 Science and in Class 11 Biology.",
+        "search_query": "Compare photosynthesis explanation in Class 10 Science and Class 11 Biology",
+        "changed": true
+      },
+      "llm_calls": 3,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "n_sources": 12,
+      "missing_keywords": [],
+      "answer": "Based on the provided NCERT excerpts, here is a comparison of how photosynthesis is explained in Class 10 Science and Class 11 Biology.\n\n### Cited Facts from Each Source\n\n**Class 10 Science:**\n* Photosynthesis is described through three main events: (i) absorption of light energy by chlorophyll, (ii) conversion of light energy to chemical energy and splitting of water molecules into hydrogen and oxygen, and (iii) reduction of carbon dioxide to carbohydrates [Class 10 Science, p. 82].\n* It notes that these steps do not necessarily happen one after another immediately (for example, desert plants take up carbon dioxide at night to prepare an intermediate) [Class 10 Science, p. 82].\n* Green dots called chloroplasts contain chlorophyll and are the sites where photosynthesis occurs [Class 10 Science, p. 82].\n* Carbon dioxide is taken in by leaves through tiny pores called stomata for gaseous exchange [Class 10 Science, p. 83, 87].\n\n**Class 11 Biology:**\n* Photosynthesis is defined as a physico-chemical process by which green plants use light energy to drive the synthesis of organic compounds [Class 11 Biology, p. 133]. \n* Julius von Sachs provided evidence for glucose production (stored as starch) in green parts containing chlorophyll located in chloroplasts [Class 11 Biology, p. 135].\n* T.W Engelmann used a prism to split light, illuminating the green alga *Cladophora* in an aerobic bacteria suspension to describe a first action spectrum of photosynthesis [Class 11 Biology, p. 135].\n* Cornelius van Niel demonstrated that photosynthesis is a light-dependent reaction where hydrogen from a suitable oxidisable compound reduces carbon dioxide, using the equation:\n  $$\\text{2 H}_2\\text{A} + \\text{CO}_2 \\xrightarrow{\\text{Light}} \\text{2 A} + \\text{CH}_2\\text{O} + \\text{H}_2\\text{O}$$\n  In green plants, $\\text{H}_2\\text{O}$ is the hydrogen donor yielding $\\text{O}_2$, which was proved using radioisotopic techniques [Class 11 Biology, p. 135].\n* The overall process is represented by the equation:\n  $$6\\text{CO}_2 + 12\\text{H}_2\\text{O} \\xrightarrow{\\text{Light}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{H}_2\\text{O} + 6\\text{O}_2$$\n  [Class 11 Biology, p. 135].\n* Leaf pigments can be separated by paper chromatography into four types: chlorophyll a (bright or blue green), chlorophyll b (yellow green), xanthophylls (yellow), and carotenoids (yellow to yellow-orange) [Class 11 Biology, p. 137]. Chlorophyll a is identified as the chief pigment [Class 11 Biology, p. 137].\n* The process is divided into two main stages: the light reaction (occurring on thylakoid membranes) and the carbon fixing reactions / chemosynthetic pathway (occurring in the stroma) [Class 11 Biology, p. 151].\n* The **light reaction** involves two photosystems, **PS I** ($P_{700}$ reaction centre) and **PS II** ($P_{680}$ reaction centre), operating through the **Z scheme** of electron transport to produce $\\text{ATP}$ and $\\text{NADH}$ / $\\text{NADPH} + \\text{H}^+$ [Class 11 Biology, p. 139, "
+    },
+    {
+      "id": "v2-28",
+      "question": "Why do we see the sun a little earlier at sunrise and a little later at sunset?",
+      "passed": true,
+      "checks": {
+        "nonempty_answer": true,
+        "keywords_ok": true,
+        "not_bare_disclosure": true,
+        "all_gemini": true
+      },
+      "refused": false,
+      "latency_s": 7.5,
+      "path": "router",
+      "router_triggers": [
+        "multi_part"
+      ],
+      "query_cleanup": {
+        "original": "Why do we see the sun a little earlier at sunrise and a little later at sunset?",
+        "search_query": "Why do we see the sun earlier at sunrise and later at sunset due to atmospheric refraction",
+        "changed": true
+      },
+      "llm_calls": 3,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "n_sources": 11,
+      "missing_keywords": [],
+      "answer": "This topic is not covered in the NCERT textbooks in this collection.\n\n[General Knowledge - Not from NCERT Textbooks]\nWe see the Sun a little earlier than actual sunrise and a little later than actual sunset due to atmospheric refraction. As sunlight passes through the Earth's atmosphere from rarer to denser layers, it bends towards the normal. This bending of light rays makes the Sun appear slightly above its actual horizon position to an observer on Earth."
+    },
+    {
+      "id": "v2-33",
+      "question": "Using the mirror formula 1/v + 1/u = 1/f, find the image distance v for a concave mirror with object distance u = -20 cm and focal length f = -10 cm.",
+      "passed": true,
+      "checks": {
+        "nonempty_answer": true,
+        "keywords_ok": true,
+        "not_bare_disclosure": true,
+        "all_gemini": true
+      },
+      "refused": false,
+      "latency_s": 3.99,
+      "path": "fast",
+      "router_triggers": [],
+      "query_cleanup": {
+        "original": "Using the mirror formula 1/v + 1/u = 1/f, find the image distance v for a concave mirror with object distance u = -20 cm and focal length f = -10 cm.",
+        "search_query": "mirror formula concave mirror image distance v object distance u -20 cm focal length f -10 cm",
+        "changed": true
+      },
+      "llm_calls": 2,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "n_sources": 12,
+      "missing_keywords": [],
+      "answer": "To find the image distance $v$ for a concave mirror, we use the mirror formula:\n$$\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$$\n[Class 10 Science, p. 143]\n\n**Given values:**\n* Object distance, $u = -20\\text{ cm}$\n* Focal length, $f = -10\\text{ cm}$\n\n**Step-by-step substitution and working:**\n1. Substitute the given values into the mirror formula:\n   $$\\frac{1}{v} + \\frac{1}{-20} = \\frac{1}{-10}$$\n2. Rearrange the formula to solve for $\\frac{1}{v}$:\n   $$\\frac{1}{v} = \\frac{1}{-10} - \\left(\\frac{1}{-20}\\right)$$\n   "
+    },
+    {
+      "id": "v2-39",
+      "question": "wat is le chatelier princple?",
+      "passed": true,
+      "checks": {
+        "nonempty_answer": true,
+        "keywords_ok": true,
+        "not_bare_disclosure": true,
+        "all_gemini": true
+      },
+      "refused": false,
+      "latency_s": 6.86,
+      "path": "fast",
+      "router_triggers": [],
+      "query_cleanup": {
+        "original": "wat is le chatelier princple?",
+        "search_query": "Le Chatelier's principle",
+        "changed": true
+      },
+      "llm_calls": 2,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "n_sources": 12,
+      "missing_keywords": [],
+      "answer": "Based on the provided textbook excerpts, **Le Chatelier's principle** states that:\n\n* \"A change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counteract the effect of the change\" [Class 11 Chemistry Part-I, p. 185].\n* When the concentration of any of the reactants or products in a reaction at equilibrium is changed, \"the composition of the equilibrium mixture changes so as to minimize the effect of concentration changes\" [Class 11 Chemistry Part-I, p. 185].\n* Specifically, for concentration changes:\n  * \"The concentration stress of an added reactant/product is relieved by net reaction in the direction that consumes the added substance\" [Class 11 Chemistry Part-I, p. 185].\n  * \"The concentration stress of a removed reactant/product is relieved by net reaction in the direction that replenishes the removed substance\" [Class 11 Chemistry Part-I, p. 185].\n* In general, whenever an equilibrium is disturbed by a change in concentration, pressure, or volume, the composition changes because the reaction quotient ($Q_c$) no longer equals the equilibrium constant ($K_c$) [Class 11 Chemistry Part-I, p. 187].\n* The principle is applicable to all physical and chemical equilibria [Class 11 Chemistry Part-I, p. 185], including processes like solubility, gas dissolution in liquids, and common ion effects [Class 11 Chemistry Part-I, p. 201; Class 12 Chemistry-I, p. 6, 8]."
+    },
+    {
+      "id": "v2-40",
+      "question": "Faraday ka law kya hai?",
+      "passed": true,
+      "checks": {
+        "nonempty_answer": true,
+        "keywords_ok": true,
+        "not_bare_disclosure": true,
+        "all_gemini": true
+      },
+      "refused": false,
+      "latency_s": 4.8,
+      "path": "fast",
+      "router_triggers": [],
+      "query_cleanup": {
+        "original": "Faraday ka law kya hai?",
+        "search_query": "Faradays law of electromagnetic induction",
+        "changed": true
+      },
+      "llm_calls": 2,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "n_sources": 12,
+      "missing_keywords": [],
+      "answer": "According to the textbook, Faraday’s law of electromagnetic induction states that:\n\n* **General statement:** The magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit [Class 12 Physics Part-I, p. 158].\n* **Mathematical expression:** \n  $$\\varepsilon = -\\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t}$$\n  where $\\varepsilon$ is the induced emf and $\\Phi_B$ is the magnetic flux [Class 12 Physics Part-I, p. 158].\n* **For a coil with multiple turns:** In the case of a closely wound coil of $N$ turns where the change of flux associated with each turn is the same, the total induced emf is given by:\n  $$\\varepsilon = -"
+    }
+  ]
+}

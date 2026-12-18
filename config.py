@@ -66,7 +66,7 @@ FAISS_INDEX_TYPE     = "IndexFlatIP"   # cosine via inner product on normalised 
 NORMALIZE_EMBEDDINGS = True
 
 # ---- Retrieval ----
-TOP_K               = 5
+TOP_K               = 12
 DEFAULT_SEARCH_MODE = "hybrid"   # "hybrid" | "semantic" | "keyword"
 HYBRID_ALPHA        = 0.5        # semantic weight (0 = pure keyword, 1 = pure semantic)
 RRF_K               = 60         # Reciprocal Rank Fusion constant
@@ -75,8 +75,8 @@ RRF_K               = 60         # Reciprocal Rank Fusion constant
 RERANK_ENABLED          = True
 RERANKER_MODEL          = "cross-encoder/ms-marco-TinyBERT-L-2-v2"
 RERANK_CANDIDATES       = 30     # top RRF candidates scored by cross-encoder
-RERANK_KEEP_CHUNKS      = 5      # chunks kept after stage-1 rerank
-RERANK_TOP_K            = 5      # minimum results returned after rerank
+RERANK_KEEP_CHUNKS      = 12     # chunks kept after stage-1 rerank (M11: no top-5 truncation)
+RERANK_TOP_K            = 12     # minimum results returned after rerank
 RERANKER_MAX_LENGTH     = 512    # cross-encoder token window
 RERANKER_BATCH_SIZE     = 32
 RERANKER_MAX_CHARS      = 6000   # char cap per candidate text
@@ -84,16 +84,15 @@ EXPANSION_ENABLED       = True
 EXPANSION_PAGE_WINDOW   = 1      # +/- pages around each hit's pdf_idx
 EXPANSION_MAX_RESULTS   = 40
 
-# ---- Milestone 4b/8: agentic pipeline ----
-AGENT_SUFFICIENCY_THRESHOLD = -1.65  # legacy single floor (pre-M8, kept for compat)
-# Milestone 8 pooled-gating thresholds, calibrated on eval_tune_v2.json via
-# ROC (see scripts/tune_m8.py -> tuning_roc_m8.md). pooled_max >= ACCEPT ->
-# answer; [REJECT, ACCEPT) -> one Gemini sufficiency check; < REJECT ->
-# retry once then refuse.
-AGENT_ACCEPT_THRESHOLD     = -1.6397
-AGENT_REJECT_THRESHOLD     = -6.3698
-AGENT_RETRIEVAL_K         = 10      # hybrid_search k per standalone query
-AGENT_CONTEXT_K           = 5       # page-level excerpts fed to the answer LLM
+# ---- Milestone 11: agentic pipeline ----
+# The Milestone-8 TinyBERT ACCEPT/REJECT veto was removed in M11: reranker
+# scores no longer gate or refuse queries. The ONLY pre-LLM skip fires when
+# BOTH dense cosine similarity and the BM25 score are near zero.
+NEAR_ZERO_DENSE_SCORE    = 0.05   # max semantic (cosine) score considered ~0
+NEAR_ZERO_BM25_SCORE     = 0.5    # max keyword (BM25) score considered ~0
+ANSWER_CONTEXT_K         = 12     # page-level excerpts fed to the answer LLM
+ANSWER_TOKEN_BUDGET      = 40000  # 12 verbatim pages need >8k prompt tokens
+AGENT_RETRIEVAL_K        = 24      # hybrid_search k per standalone query
 
 # ---- Keyword Search (BM25) ----
 BM25_K1 = 1.5

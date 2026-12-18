@@ -91,8 +91,9 @@ def print_trace(trace):
     print(f"  router_output:  {json.dumps(trace.get('router_output'), ensure_ascii=True)}")
     print(f"  filters:        {json.dumps(trace.get('filters'), ensure_ascii=True)}")
     print(f"  reranker_scores: {trace.get('reranker_scores')}")
+    print(f"  query_cleanup:  {json.dumps(trace.get('query_cleanup'), ensure_ascii=True)}")
     print(f"  retries:        {json.dumps(trace.get('retries'), ensure_ascii=True)}")
-    print(f"  sufficiency:    {json.dumps(trace.get('sufficiency'), ensure_ascii=True)}")
+    print(f"  evidence:       {json.dumps(trace.get('evidence'), ensure_ascii=True)}")
     backends = trace.get("backend_used") or []
     print(f"  backend_used:   {backends}  (all_gemini={all(b == 'gemini' for b in backends) if backends else 'n/a'})")
     calls = trace.get("llm_calls") or []

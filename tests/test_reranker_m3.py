@@ -116,7 +116,9 @@ class TestVerbatimExpansion(unittest.TestCase):
             "search_type": "hybrid",
         } for i in range(config.RERANK_CANDIDATES)]
         results = reranker.rerank_and_expand("alpha beta", fake, k=5)
-        self.assertEqual(len(results), 5)
+        # M11: output length is max(k, RERANK_TOP_K) capped by candidates.
+        expected = min(max(5, config.RERANK_TOP_K), len(fake))
+        self.assertEqual(len(results), expected)
         self.assertTrue(all(not r.get("expanded_page") for r in results))
         self.assertTrue(all("chunk_text" in r for r in results))
 

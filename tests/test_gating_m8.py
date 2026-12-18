@@ -1,23 +1,24 @@
 # test_gating_m8.py
-"""Milestone 8 unit tests (stdlib unittest, fully mocked).
+"""Milestone 8/11 unit tests (stdlib unittest, fully mocked).
 
 No network, no Gemini keys, no LM Studio, no FAISS/BM25 indices, no d:/abc.
 ``agent.llm_client`` is never imported: a FakeLLM implements
 ``generate_structured`` + ``stream`` and a fake ``search_fn`` replaces
 ``rag_pipeline.hybrid_search``.
 
-Proves:
-  1. Pooled gating: the gate pools reranker scores across ALL sub-queries
-     (max), so one strong sub-query rescues a weak sibling -- the old
-     per-sub-query all() cutoff would have refused. Evidence below
-     REJECT_THRESHOLD still retries once then refuses.
-  2. Borderline band: pooled max in [REJECT, ACCEPT) triggers EXACTLY ONE
-     Gemini sufficiency check (tag "sufficiency"); sufficient=true answers,
-     sufficient=false produces the canned refusal. No retrieval retry.
-  3. Partial-answer synthesis: the answer system prompt instructs the
-     model to answer every supported part, cite [Book, p. N], state
-     plainly when books do not connect two ideas, and reserve the canned
-     refusal for zero-evidence cases.
+Milestone 11 removed the TinyBERT ACCEPT/REJECT pooled-evidence veto, the
+retry loop and the borderline Gemini sufficiency check. This file now
+proves:
+
+  1. The pure M8 helpers (_pooled_evidence / _evidence_band) still work --
+     they are kept for backward compatibility only.
+  2. NO gating: weak or negative reranker scores across ALL sub-queries
+     still reach the disclose-and-answer generator; there is exactly ONE
+     retrieval per standalone query and zero retries.
+  3. The only skip is near-zero evidence (both dense cosine AND BM25 ~0,
+     or empty retrieval) -> canned NCERT disclosure, no answer stream.
+  4. The answer system prompt carries the M11 disclose-and-answer,
+     grounded-formula and cross-book synthesis instructions.
 
 Run:  .venv/Scripts/python.exe -m unittest tests.test_gating_m8 -v
 """
@@ -29,12 +30,12 @@ import unittest
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, BASE_DIR)
 
-from agent import pipeline as pipe_mod          # noqa: E402
-from agent.pipeline import (AgentPipeline, REFUSAL_ANSWER,  # noqa: E402
+from agent.pipeline import (AgentPipeline, REFUSAL_ANSWER, DISCLOSURE_ANSWER,  # noqa: E402
                             _pooled_evidence, _evidence_band,
-                            _ANSWER_SYSTEM)
+                            _near_zero_evidence, _ANSWER_SYSTEM,
+                            _build_answer_prompt)
 
-from tests.test_agent_m4b import _result, _default_route  # noqa: E402
+from tests.test_agent_m4b import _result, _default_route, _calls_with_prop  # noqa: E402
 
 
 # ── Fakes ────────────────────────────────────────────────────────────────────
@@ -54,14 +55,16 @@ class FakeSearch:
 
 
 class FakeLLM:
-    """Scripted LLM dispatching on the schema: router / rewrite /
-    borderline sufficiency check."""
+    """Scripted LLM dispatching on the schema: router / cleanup /
+    (legacy) sufficiency / rewrite."""
 
     def __init__(self, routes=None, rewrite_queries=None,
-                 sufficiency_results=None, answer="Partial answer."):
+                 sufficiency_results=None, cleanup_query=None,
+                 answer="Partial answer."):
         self.routes = list(routes or [])
         self.rewrite_queries = rewrite_queries
         self.sufficiency_results = list(sufficiency_results or [])
+        self.cleanup_query = cleanup_query
         self.answer = answer
         self.structured_calls = []
         self.stream_calls = []
@@ -75,14 +78,18 @@ class FakeLLM:
         meta = {"backend_used": "gemini", "model": "fake-model",
                 "tokens": {"input_tokens": 10, "output_tokens": 5,
                            "total_tokens": 15}}
-        if "grade_scope" in props:                    # router call
+        if "search_query" in props:                  # M11 cleanup call
+            return {"text": "{}",
+                    "data": {"search_query": self.cleanup_query or ""},
+                    **meta}
+        if "grade_scope" in props:                   # router call
             if self._route_idx < len(self.routes):
                 data = self.routes[self._route_idx]
             else:
                 data = self.routes[-1] if self.routes else _default_route()
             self._route_idx += 1
             return {"text": "{}", "data": dict(data), **meta}
-        if "sufficient" in props:                     # M8 sufficiency check
+        if "sufficient" in props:                    # legacy M8 check
             if self._suff_idx < len(self.sufficiency_results):
                 data = self.sufficiency_results[self._suff_idx]
             else:
@@ -112,7 +119,7 @@ def _pipeline(llm, search, **kw):
     return AgentPipeline(llm=llm, search_fn=search, **kw)
 
 
-# ── 1. Pooled evidence helpers ───────────────────────────────────────────────
+# ── 1. Pooled evidence helpers (kept for backward compatibility) ─────────────
 
 class TestPooledEvidence(unittest.TestCase):
 
@@ -142,161 +149,135 @@ class TestPooledEvidence(unittest.TestCase):
         self.assertEqual(_evidence_band(-9.0, 0.5, -0.5), "reject")
 
 
-# ── 2. Pooled gating in the router path ──────────────────────────────────────
+# ── 2. M11: no gating -- every retrieved query is answered ──────────────────
 
-class TestPooledGating(unittest.TestCase):
+class TestNoGating(unittest.TestCase):
 
-    def test_one_strong_subquery_rescues_weak_sibling(self):
-        """Old all() gate refused when ANY sub-query was weak; pooled max
-        accepts when the best chunk across sub-queries clears ACCEPT."""
+    def test_weak_subqueries_all_answered_no_retry(self):
+        """Old M8 gate refused when pooled max < REJECT; M11 answers."""
+        llm = FakeLLM(routes=[_default_route(
+            standalone_queries=["q one", "q two"], grade_scope="same")])
+        weak = [[_result(-3.0, chunk_id="a")], [_result(-4.0, chunk_id="b")]]
+        search = FakeSearch(weak * 2)
+        pipe = _pipeline(llm, search)   # legacy threshold kwargs ignored
+        out = pipe.ask("hopeless question",
+                       profile={"grade": 10, "subject": "Science"})
+
+        self.assertFalse(out["refused"])
+        self.assertEqual(out["answer"], "Partial answer.")
+        self.assertEqual(len(search.calls), 2)   # 1 per sub-query, NO retry
+        self.assertEqual(out["trace"]["retries"], [])
+        self.assertEqual(len(llm.stream_calls), 1)
+        # No sufficiency-schema call exists anywhere in M11.
+        self.assertEqual(_suff_call(llm), [])
+
+    def test_mixed_strength_subqueries_answered(self):
         llm = FakeLLM(routes=[_default_route(
             standalone_queries=["q one", "q two"], grade_scope="same")])
         search = FakeSearch([
             [_result(0.9, chunk_id="x")],
             [_result(-2.5, chunk_id="y")],
         ])
-        pipe = _pipeline(llm, search, accept_threshold=0.5,
-                         reject_threshold=-0.5)
+        pipe = _pipeline(llm, search)
         out = pipe.ask("two part question",
                        profile={"grade": 10, "subject": "Science"})
-
         self.assertFalse(out["refused"])
         self.assertEqual(out["answer"], "Partial answer.")
-        # No retry: pooled max 0.9 >= accept.
         self.assertEqual(len(search.calls), 2)
         self.assertEqual(out["trace"]["retries"], [])
-        self.assertEqual(out["trace"]["sufficiency"]["band"], "accept")
-        self.assertEqual(out["trace"]["sufficiency"]["pooled"]["max"], 0.9)
         self.assertEqual(len(llm.stream_calls), 1)
-        # Old semantics would have failed; assert the new pooled numbers.
-        self.assertEqual(
-            out["trace"]["sufficiency"]["pooled"]["subquery_best_scores"],
-            [0.9, -2.5])
 
-    def test_all_weak_subqueries_retry_once_then_refuse(self):
-        llm = FakeLLM(routes=[_default_route(
-            standalone_queries=["q one", "q two"], grade_scope="same")])
-        weak = [[_result(-3.0, chunk_id="a")], [_result(-4.0, chunk_id="b")]]
-        search = FakeSearch(weak * 2)   # initial + one widened retry
-        pipe = _pipeline(llm, search, accept_threshold=0.5,
-                         reject_threshold=-0.5)
-        out = pipe.ask("hopeless question",
-                       profile={"grade": 10, "subject": "Science"})
-
-        self.assertTrue(out["refused"])
-        self.assertEqual(out["answer"], REFUSAL_ANSWER)
-        self.assertEqual(len(search.calls), 4)   # 2 queries x 2 attempts
-        self.assertEqual(len(out["trace"]["retries"]), 1)
-        self.assertEqual(out["trace"]["retries"][0]["type"],
-                         "widen_grade_scope")
-        # No answer stream and no sufficiency LLM call on a clear reject.
-        self.assertEqual(len(llm.stream_calls), 0)
-        self.assertEqual(_suff_call(llm), [])
-
-    def test_legacy_threshold_kwarg_keeps_binary_band(self):
-        """threshold=0.5 -> accept 0.5, reject -0.5 (threshold - margin);
-        a pooled max of 0.6 answers without any sufficiency check."""
+    def test_near_zero_skip_is_the_only_gate(self):
+        """Both channels ~0 -> canned disclosure, no answer stream."""
         llm = FakeLLM(routes=[_default_route()])
-        search = FakeSearch([[_result(0.6)]])
-        pipe = _pipeline(llm, search, threshold=0.5)
-        self.assertEqual(pipe.accept_threshold, 0.5)
-        self.assertEqual(pipe.reject_threshold, -0.5)
-        out = pipe.ask("q", profile={"grade": 10})
-        self.assertFalse(out["refused"])
-        self.assertEqual(_suff_call(llm), [])
-
-
-# ── 3. Borderline band -> single Gemini sufficiency check ────────────────────
-
-class TestBorderlineSufficiencyCheck(unittest.TestCase):
-
-    def _run(self, score, sufficiency):
-        llm = FakeLLM(
-            routes=[_default_route()],
-            sufficiency_results=[sufficiency])
-        search = FakeSearch([[_result(score, chunk_id="b")]])
-        pipe = _pipeline(llm, search, accept_threshold=0.5,
-                         reject_threshold=-0.5)
-        return pipe.ask("borderline question",
-                        profile={"grade": 10}), llm
-
-    def test_borderline_sufficient_answers_with_one_llm_check(self):
-        out, llm = self._run(0.0, {"sufficient": True,
-                                   "reason": "covers the main idea"})
-        self.assertFalse(out["refused"])
-        self.assertEqual(out["answer"], "Partial answer.")
-        # EXACTLY ONE sufficiency check, no retrieval retry.
-        calls = _suff_call(llm)
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(len(out["trace"]["retries"]), 0)
-        self.assertEqual(len(out["trace"]["sufficiency"]["pooled"]
-                             ["subquery_best_scores"]), 1)
-        self.assertEqual(out["trace"]["sufficiency"]["band"],
-                         "borderline->accept")
-        self.assertTrue(out["trace"]["sufficiency"]["llm_sufficient"])
-        # sufficiency call is tagged in llm_calls
-        tags = [c.get("tag") for c in out["trace"]["llm_calls"]]
-        self.assertIn("sufficiency", tags)
-        self.assertEqual(tags.count("sufficiency"), 1)
-
-    def test_borderline_insufficient_refuses(self):
-        out, llm = self._run(0.0, {"sufficient": False,
-                                   "reason": "zero relevant evidence"})
+        r = _result(0.9, chunk_id="z")
+        r["semantic_score"] = 0.0
+        r["keyword_score"] = 0.0
+        search = FakeSearch([[r]])
+        pipe = _pipeline(llm, search)
+        out = pipe.ask("unanswerable", profile={"grade": 10})
         self.assertTrue(out["refused"])
-        self.assertEqual(out["answer"], REFUSAL_ANSWER)
-        self.assertEqual(len(_suff_call(llm)), 1)
+        self.assertEqual(out["answer"], DISCLOSURE_ANSWER)
         self.assertEqual(len(llm.stream_calls), 0)
-        self.assertEqual(out["trace"]["sufficiency"]["band"],
-                         "borderline->reject")
-
-    def test_borderline_check_failure_is_conservative(self):
-        """A raising sufficiency call counts as insufficient."""
-        class BoomLLM(FakeLLM):
-            def generate_structured(self, prompt, system=None,
-                                    schema=None, **kw):
-                props = (schema or {}).get("properties", {})
-                if "sufficient" in props:
-                    raise RuntimeError("gemini down")
-                return super().generate_structured(
-                    prompt, system=system, schema=schema, **kw)
-
-        llm = BoomLLM(routes=[_default_route()])
-        search = FakeSearch([[_result(0.0, chunk_id="b")]])
-        pipe = _pipeline(llm, search, accept_threshold=0.5,
-                         reject_threshold=-0.5)
-        out = pipe.ask("borderline question",
-                       profile={"grade": 10})
-        self.assertTrue(out["refused"])
-        self.assertEqual(out["answer"], REFUSAL_ANSWER)
+        self.assertEqual(out["trace"]["evidence"]["reason"],
+                         "both_near_zero")
 
 
-# ── 4. Partial-answer synthesis prompt ───────────────────────────────────────
+# ── 3. Near-zero helper unit coverage ────────────────────────────────────────
 
-class TestPartialAnswerPrompt(unittest.TestCase):
+class TestNearZeroHelper(unittest.TestCase):
 
-    def test_answer_system_prompt_is_partial_answer(self):
+    def _r(self, dense, bm25):
+        r = _result(0.9, chunk_id="n")
+        r["semantic_score"] = dense
+        r["keyword_score"] = bm25
+        return r
+
+    def test_requires_both_channels_zero(self):
+        skip, _ = _near_zero_evidence([self._r(0.0, 0.0)])
+        self.assertTrue(skip)
+        skip, _ = _near_zero_evidence([self._r(0.3, 0.0)])
+        self.assertFalse(skip)
+        skip, _ = _near_zero_evidence([self._r(0.0, 3.0)])
+        self.assertFalse(skip)
+        skip, info = _near_zero_evidence([])
+        self.assertTrue(skip)
+        self.assertEqual(info["reason"], "no_results")
+
+    def test_undecidable_scores_do_not_skip(self):
+        skip, info = _near_zero_evidence([_result(0.9)])
+        self.assertFalse(skip)
+        self.assertEqual(info["reason"], "no_score_fields")
+
+
+# ── 4. Disclose-and-answer + synthesis prompt ────────────────────────────────
+
+class TestDiscloseAndAnswerPrompt(unittest.TestCase):
+
+    def test_answer_system_prompt_m11_rules(self):
         p = _ANSWER_SYSTEM.lower()
         # every supported part must be answered
         self.assertIn("every part", p)
         # citations keep the [Book, p. N] contract
         self.assertIn("[book title, p. n]", p)
-        # unconnected ideas must be stated, not invented
-        self.assertIn("do not explicitly connect", p)
-        self.assertIn("present what each excerpt says separately", p)
-        # canned refusal survives only for zero-evidence cases
-        self.assertIn("no relevant information at all", p)
-        self.assertIn("do not cover this question", p)
+        # M11 out-of-corpus disclose-then-answer fallback
+        self.assertIn("this topic is not covered in the ncert textbooks "
+                      "in this collection", p)
+        self.assertIn("[general knowledge - not from ncert textbooks]", p)
+        # M11 grounded formula arithmetic
+        self.assertIn("formula", p)
+        self.assertIn("show the substitution and working", p)
+        # M11 cross-book synthesis note
+        self.assertIn("[synthesis / connecting note]", p)
 
-    def test_streamed_answer_uses_partial_prompt(self):
+    def test_streamed_answer_uses_m11_prompt(self):
         llm = FakeLLM(routes=[_default_route()])
         search = FakeSearch([[_result(0.9)]])
-        pipe = _pipeline(llm, search, accept_threshold=0.5,
-                         reject_threshold=-0.5)
+        pipe = _pipeline(llm, search)
         out = pipe.ask("multi part question", profile={"grade": 10})
         self.assertFalse(out["refused"])
         system = llm.stream_calls[0]["system"]
         self.assertIs(system, _ANSWER_SYSTEM)
         self.assertIn("every part", system.lower())
+
+    def test_answer_prompt_carries_original_query_and_profile(self):
+        """Cleanup changes the SEARCH query only; the answer prompt must
+        still contain the ORIGINAL user message and the profile line."""
+        original = "I am a Class 11 Biology student. wat is le chatelier?"
+        llm = FakeLLM(routes=[_default_route()],
+                      cleanup_query="Le Chatelier principle equilibrium")
+        search = FakeSearch([[_result(0.9)]])
+        pipe = _pipeline(llm, search)
+        out = pipe.ask(original, profile={"grade": 11,
+                                          "subject": "Biology"})
+        self.assertFalse(out["refused"])
+        # retrieval used the CLEANED query...
+        self.assertTrue(_calls_with_prop(llm, "search_query"))
+        prompt = llm.stream_calls[0]["prompt"]
+        # ...but the answer generator saw the ORIGINAL query + profile.
+        self.assertIn(original, prompt)
+        self.assertIn("class=11", prompt.lower())
+        self.assertIn("biology", prompt.lower())
 
 
 if __name__ == "__main__":
