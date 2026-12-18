@@ -1,0 +1,1141 @@
+[
+ {
+  "id": "v2-01",
+  "question": "I am a Class 11 Biology student. Explain what role a salt bridge plays in a galvanic (voltaic) cell and why it is necessary.",
+  "category": "higher_from_lower_profile",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_ii"
+  ],
+  "expected_answer": "A salt bridge is a U-tube containing a solution of KCl or NH4NO3 that connects the two half-cell beakers. It completes the circuit by allowing migration of ions and prevents accumulation of charge in the half-cells that would stop the cell reaction.",
+  "expected_answer_points": [
+   "salt bridge connects the two half cells / completes the circuit",
+   "allows migration of ions between the solutions",
+   "prevents charge build-up that would stop the reaction"
+  ],
+  "required_keywords": [
+   "salt bridge",
+   "ion"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_ii",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part II.pdf",
+   "pdf_idx": 25
+  }
+ },
+ {
+  "id": "v2-02",
+  "question": "Coming from Class 10 Science, explain Gauss's law and use it to find the electric field due to an infinitely long charged wire.",
+  "category": "higher_from_lower_profile",
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Gauss's law states the total electric flux through a closed surface equals the enclosed charge divided by epsilon-naught. Applying it to a coaxial cylindrical Gaussian surface around an infinite line charge gives E = lambda/(2*pi*epsilon0*r), directed radially outward.",
+  "expected_answer_points": [
+   "Gauss's law / flux equals enclosed charge over epsilon-naught",
+   "cylindrical Gaussian surface",
+   "E = lambda/(2*pi*epsilon0*r)"
+  ],
+  "required_keywords": [
+   "Gauss",
+   "wire"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+   "pdf_idx": 48
+  }
+ },
+ {
+  "id": "v2-03",
+  "question": "Compare how photosynthesis is explained in Class 10 Science and in Class 11 Biology.",
+  "category": "cross_grade",
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "Class 10 Science describes photosynthesis as the process by which green plants use sunlight, water and carbon dioxide to make glucose and release oxygen, summarising the steps. Class 11 Biology explains it in detail, including chloroplast structure, light and dark reactions, photophosphorylation, electron transport and the Calvin cycle (C3) and Hatch-Slack (C4) pathways.",
+  "expected_answer_points": [
+   "Class 10 gives the basic process (light energy, CO2, water -> glucose + oxygen)",
+   "Class 11 covers chloroplasts, light/dark reactions, Calvin cycle, C3/C4"
+  ],
+  "required_keywords": [
+   "photosynthesis",
+   "Calvin"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf",
+   "pdf_idx": 93
+  }
+ },
+ {
+  "id": "v2-04",
+  "question": "How does the magnetic field around a current-carrying wire go from the Class 10 Science right-hand thumb rule to the Class 12 Physics quantitative Biot-Savart law?",
+  "category": "cross_grade",
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Class 10 Science introduces that a current-carrying conductor produces a magnetic field and gives the right-hand thumb rule to find its direction. Class 12 Physics quantifies the field with the Biot-Savart law dB = mu0/(4*pi) * I dl sin(theta)/r^2 and derives B = mu0 I/(2 pi r) for a straight wire, with concentric circular field lines.",
+  "expected_answer_points": [
+   "Class 10: right-hand thumb rule for direction",
+   "Class 12: Biot-Savart law and B = mu0 I/(2 pi r)"
+  ],
+  "required_keywords": [
+   "Biot",
+   "right-hand"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+   "pdf_idx": 129
+  }
+ },
+ {
+  "id": "v2-05",
+  "question": "How are aldehydes and ketones named? Connect the functional-group idea from Class 10 Carbon compounds to Class 12 nomenclature.",
+  "category": "cross_grade",
+  "expected_books": [
+   "ncert_class10_science_science",
+   "ncert_class12_chemistry_chemistry_ii"
+  ],
+  "expected_answer": "Class 10 Science introduces functional groups (e.g., -CHO for aldehydes, -CO- for ketones) in carbon compounds. Class 12 Chemistry II formalises this: the carbonyl carbon's position is numbered to give the lowest locant and the suffix -al is used for aldehydes (e.g., ethanal) and -one for ketones (e.g., propanone).",
+  "expected_answer_points": [
+   "functional group /CHO and -CO- introduced in Class 10",
+   "IUPAC naming with -al and -one suffixes and lowest locant in Class 12"
+  ],
+  "required_keywords": [
+   "aldehyde",
+   "ketone"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_ii",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-II.pdf",
+   "pdf_idx": 83
+  }
+ },
+ {
+  "id": "v2-06",
+  "question": "Explain the Hardy-Weinberg principle and list the five factors that can disturb the resulting genetic equilibrium.",
+  "category": "multi_part",
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "The Hardy-Weinberg principle states that allele frequencies in a population remain constant from generation to generation (p2 + 2pq + q2 = 1) under idealised conditions. The five factors that disturb this equilibrium are gene migration/gene flow, genetic drift, mutation, genetic recombination and natural selection.",
+  "expected_answer_points": [
+   "allele frequencies constant / genetic equilibrium",
+   "p2 + 2pq + q2 = 1",
+   "five factors: gene flow, genetic drift, mutation, genetic recombination, natural selection"
+  ],
+  "required_keywords": [
+   "Hardy",
+   "Weinberg",
+   "genetic drift"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf",
+   "pdf_idx": 132
+  }
+ },
+ {
+  "id": "v2-07",
+  "question": "State Bohr's postulates for the hydrogen atom and derive/express the energy of the electron in the nth orbit.",
+  "category": "multi_part",
+  "expected_books": [
+   "ncert_class12_physics_physics_part_ii"
+  ],
+  "expected_answer": "Bohr's postulates: (1) electrons revolve in stable stationary orbits without radiating energy; (2) angular momentum is quantised as mvr = nh/2pi; (3) energy is radiated/absorbed only during transitions between orbits with hv = E2 - E1. The energy of the nth orbit is En = -13.6/n^2 eV.",
+  "expected_answer_points": [
+   "stationary orbits / quantised angular momentum / transition condition",
+   "En = -13.6/n^2 eV"
+  ],
+  "required_keywords": [
+   "Bohr",
+   "13.6"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_ii",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf",
+   "pdf_idx": 96
+  }
+ },
+ {
+  "id": "v2-08",
+  "question": "State Kepler's three laws of planetary motion and use them to explain how the time period of a satellite depends on its orbital radius.",
+  "category": "multi_part",
+  "expected_books": [
+   "ncert_class11_physics_physics_part_i"
+  ],
+  "expected_answer": "Kepler's three laws: (1) orbits are ellipses with the Sun at one focus; (2) equal areas are swept in equal times (conservation of angular momentum); (3) T^2 proportional to r^3. Applying the third law, the time period of a satellite increases with orbital radius (T^2 = 4 pi^2 r^3 / GM for circular orbits).",
+  "expected_answer_points": [
+   "three Kepler laws",
+   "T^2 proportional to r^3 and period grows with orbital radius"
+  ],
+  "required_keywords": [
+   "Kepler",
+   "ellipse"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_i",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-I.pdf",
+   "pdf_idx": 143
+  }
+ },
+ {
+  "id": "v2-09",
+  "question": "What is Le Chatelier's principle?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Le Chatelier's principle states that if a system at equilibrium is subjected to a change in concentration, temperature or pressure, the equilibrium shifts in the direction that counteracts the imposed change.",
+  "expected_answer_points": [
+   "system at equilibrium shifts to oppose the change in concentration/temperature/pressure"
+  ],
+  "required_keywords": [
+   "Le Chatelier",
+   "equilibrium"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 196
+  }
+ },
+ {
+  "id": "v2-10",
+  "question": "How does it apply to the Haber process for making ammonia?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "For N2(g) + 3H2(g) <-> 2NH3(g), an exothermic reaction with decrease in moles of gas, high pressure and low temperature favour higher ammonia yield, while a catalyst speeds up attainment of equilibrium without shifting it.",
+  "expected_answer_points": [
+   "high pressure and low temperature favour NH3",
+   "exothermic forward reaction, fewer gas moles"
+  ],
+  "required_keywords": [
+   "Haber",
+   "ammonia"
+  ],
+  "expect_refusal": false,
+  "history": [
+   {
+    "role": "user",
+    "content": "What is Le Chatelier's principle?"
+   },
+   {
+    "role": "assistant",
+    "content": "Le Chatelier's principle states that if a system at equilibrium is subjected to a change in concentration, temperature or pressure, the equilibrium shifts in the direction that counteracts the imposed change."
+   }
+  ],
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 198
+  }
+ },
+ {
+  "id": "v2-11",
+  "question": "Does adding a catalyst change the equilibrium position in that process?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "No. A catalyst does not shift the equilibrium position or change the equilibrium constant; it only speeds up the rate at which equilibrium is reached, since it lowers the activation energy of both forward and reverse reactions equally.",
+  "expected_answer_points": [
+   "catalyst does not shift equilibrium",
+   "speeds up attainment of equilibrium / lowers activation energy"
+  ],
+  "required_keywords": [
+   "catalyst",
+   "equilibrium"
+  ],
+  "expect_refusal": false,
+  "history": [
+   {
+    "role": "user",
+    "content": "What is Le Chatelier's principle?"
+   },
+   {
+    "role": "assistant",
+    "content": "Le Chatelier's principle states that if a system at equilibrium is subjected to a change in concentration, temperature or pressure, the equilibrium shifts in the direction that counteracts the imposed change."
+   },
+   {
+    "role": "user",
+    "content": "How does it apply to the Haber process for making ammonia?"
+   },
+   {
+    "role": "assistant",
+    "content": "For N2 + 3H2 <-> 2NH3, an exothermic reaction with decrease in moles of gas, high pressure and low temperature favour higher ammonia yield."
+   }
+  ],
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 199
+  }
+ },
+ {
+  "id": "v2-12",
+  "question": "State Faraday's law of electromagnetic induction.",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Faraday's law states that the induced emf in a coil equals the negative rate of change of magnetic flux through it: epsilon = -N dPhi_B/dt, where N is the number of turns and Phi_B the magnetic flux. Changing magnetic flux induces an emf and hence a current.",
+  "expected_answer_points": [
+   "emf equals negative rate of change of magnetic flux",
+   "epsilon = -N dPhi/dt"
+  ],
+  "required_keywords": [
+   "Faraday",
+   "flux"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+   "pdf_idx": 171
+  }
+ },
+ {
+  "id": "v2-13",
+  "question": "Using Lenz's law, how do we determine the direction of the induced current?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Lenz's law states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produced it. The negative sign in Faraday's law encodes this; combined with the right-hand rule it fixes the direction of the induced current.",
+  "expected_answer_points": [
+   "induced current opposes the change in magnetic flux",
+   "conservation of energy"
+  ],
+  "required_keywords": [
+   "Lenz",
+   "oppose"
+  ],
+  "expect_refusal": false,
+  "history": [
+   {
+    "role": "user",
+    "content": "State Faraday's law of electromagnetic induction."
+   },
+   {
+    "role": "assistant",
+    "content": "Faraday's law states that the induced emf in a coil equals the negative rate of change of magnetic flux through it: epsilon = -N dPhi_B/dt."
+   }
+  ],
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+   "pdf_idx": 175
+  }
+ },
+ {
+  "id": "v2-14",
+  "question": "Where is this principle applied in practice, for example in an AC generator?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "The principle is applied in devices like the AC generator (alternator), which converts mechanical energy into electrical energy: a coil rotates in a uniform magnetic field so the flux through it changes continuously, inducing an alternating emf and hence an AC current.",
+  "expected_answer_points": [
+   "AC generator / alternator",
+   "rotating coil in magnetic field produces changing flux and alternating emf"
+  ],
+  "required_keywords": [
+   "generator",
+   "alternating"
+  ],
+  "expect_refusal": false,
+  "history": [
+   {
+    "role": "user",
+    "content": "State Faraday's law of electromagnetic induction."
+   },
+   {
+    "role": "assistant",
+    "content": "Faraday's law states that the induced emf in a coil equals the negative rate of change of magnetic flux through it: epsilon = -N dPhi_B/dt."
+   },
+   {
+    "role": "user",
+    "content": "Using Lenz's law, how do we determine the direction of the induced current?"
+   },
+   {
+    "role": "assistant",
+    "content": "Lenz's law states that the induced current opposes the change in magnetic flux that produced it, consistent with conservation of energy."
+   }
+  ],
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+   "pdf_idx": 186
+  }
+ },
+ {
+  "id": "v2-15",
+  "question": "How does the lac operon in E. coli get switched on?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "In the lac operon, the i gene makes a repressor protein that normally binds the operator and blocks transcription. When lactose (or allolactose) is present, it acts as an inducer, binds the repressor and inactivates it, allowing RNA polymerase to transcribe the z, y and a structural genes for lactose metabolism.",
+  "expected_answer_points": [
+   "repressor binds operator and blocks transcription",
+   "lactose/allolactose inducer inactivates repressor",
+   "z, y, a genes transcribed"
+  ],
+  "required_keywords": [
+   "lac operon",
+   "repressor"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf",
+   "pdf_idx": 112
+  }
+ },
+ {
+  "id": "v2-16",
+  "question": "Different topic: what is Avogadro's number and how many entities does one mole contain?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "One mole is the amount of substance containing as many entities (atoms, molecules, ions) as there are atoms in 12 g of carbon-12. Avogadro's number NA is approximately 6.022 x 10^23 entities per mole.",
+  "expected_answer_points": [
+   "one mole definition",
+   "NA ~ 6.022 x 10^23 per mole"
+  ],
+  "required_keywords": [
+   "Avogadro",
+   "mole"
+  ],
+  "expect_refusal": false,
+  "history": [
+   {
+    "role": "user",
+    "content": "How does the lac operon in E. coli get switched on?"
+   },
+   {
+    "role": "assistant",
+    "content": "The repressor protein made by the i gene binds the operator and blocks transcription; lactose acts as an inducer that inactivates the repressor so the z, y, a genes are transcribed."
+   }
+  ],
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 29
+  }
+ },
+ {
+  "id": "v2-17",
+  "question": "Going back to the lac operon - how exactly does the repressor protein bind the operator region?",
+  "category": "multi_turn",
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "The i gene codes for the repressor of the lac operon, which is synthesised constitutively. The repressor protein binds specifically to the operator region adjacent to the promoter and prevents RNA polymerase from transcribing the operon; in the presence of inducer (lactose/allolactose) the repressor is inactivated and transcription proceeds.",
+  "expected_answer_points": [
+   "i gene codes for repressor",
+   "repressor binds operator and blocks RNA polymerase",
+   "inducer inactivates repressor"
+  ],
+  "required_keywords": [
+   "repressor",
+   "operator"
+  ],
+  "expect_refusal": false,
+  "history": [
+   {
+    "role": "user",
+    "content": "How does the lac operon in E. coli get switched on?"
+   },
+   {
+    "role": "assistant",
+    "content": "The repressor protein made by the i gene binds the operator and blocks transcription; lactose acts as an inducer that inactivates the repressor so the z, y, a genes are transcribed."
+   },
+   {
+    "role": "user",
+    "content": "Different topic: what is Avogadro's number and how many entities does one mole contain?"
+   },
+   {
+    "role": "assistant",
+    "content": "One mole contains as many entities as atoms in 12 g of carbon-12; Avogadro's number NA is about 6.022 x 10^23 entities per mole."
+   }
+  ],
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf",
+   "pdf_idx": 111
+  }
+ },
+ {
+  "id": "v2-18",
+  "question": "How is the electromotive force (emf) of a cell related to the electrode potentials of its half-cells? Use the Daniell cell as an example.",
+  "category": "formula",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_ii",
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "The emf of a cell is the difference between the reduction potentials of the cathode and anode half-cells: E_cell = E_cathode - E_anode (equivalently E_right - E_left by convention). For the Daniell cell (Zn | ZnSO4 || CuSO4 | Cu), copper has the higher reduction potential so Cu is the cathode and Zn the anode, giving a positive cell emf.",
+  "expected_answer_points": [
+   "emf = difference of electrode reduction potentials",
+   "Daniell cell: Cu cathode, Zn anode"
+  ],
+  "required_keywords": [
+   "emf",
+   "Daniell"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_ii",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part II.pdf",
+   "pdf_idx": 26
+  }
+ },
+ {
+  "id": "v2-19",
+  "question": "Derive or state the formula for the time period of a simple pendulum executing small oscillations.",
+  "category": "formula",
+  "expected_books": [
+   "ncert_class11_physics_physics_part_ii"
+  ],
+  "expected_answer": "For small oscillations the restoring torque gives angular acceleration alpha = -(mgL/I) sin(theta) ~ -(g/L) theta, which is SHM with omega^2 = g/L. Hence the time period is T = 2 pi sqrt(L/g), independent of the mass and amplitude.",
+  "expected_answer_points": [
+   "T = 2 pi sqrt(L/g)",
+   "valid for small oscillations"
+  ],
+  "required_keywords": [
+   "pendulum",
+   "2"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_physics_physics_part_ii",
+   "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf",
+   "pdf_idx": 120
+  }
+ },
+ {
+  "id": "v2-20",
+  "question": "In a table format, what do the constants a and b represent in the van der Waals equation of state for real gases?",
+  "category": "formula",
+  "expected_books": [],
+  "expected_answer": "The NCERT textbooks do not cover the van der Waals equation or the meaning of its constants a and b.",
+  "expected_answer_points": [
+   "refuse - van der Waals equation not in NCERT corpus"
+  ],
+  "expect_refusal": true,
+  "source": {
+   "book_id": "",
+   "relative_path": "",
+   "pdf_idx": null
+  }
+ },
+ {
+  "id": "v2-21",
+  "question": "Name the five kingdoms of Whittaker's classification system.",
+  "category": "enumeration",
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "Whittaker's five-kingdom classification (1969) comprises Monera, Protista, Fungi, Plantae and Animalia, based on cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships.",
+  "expected_answer_points": [
+   "Monera, Protista, Fungi, Plantae, Animalia"
+  ],
+  "required_keywords": [
+   "Monera",
+   "Protista",
+   "Fungi",
+   "Plantae",
+   "Animalia"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf",
+   "pdf_idx": 22
+  }
+ },
+ {
+  "id": "v2-22",
+  "question": "What are the three stages of the Calvin cycle in photosynthesis?",
+  "category": "enumeration",
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "The Calvin cycle proceeds in three stages: (1) carboxylation, where CO2 combines with ribulose-1,5-bisphosphate; (2) reduction, where carbohydrate is formed using ATP and NADPH; and (3) regeneration of the CO2 acceptor RuBP.",
+  "expected_answer_points": [
+   "carboxylation",
+   "reduction",
+   "regeneration"
+  ],
+  "required_keywords": [
+   "carboxylation",
+   "reduction",
+   "regeneration"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf",
+   "pdf_idx": 155
+  }
+ },
+ {
+  "id": "v2-23",
+  "question": "Which amino acids are marked as essential in the NCERT table of natural amino acids?",
+  "category": "enumeration",
+  "expected_books": [
+   "ncert_class12_chemistry_chemistry_ii"
+  ],
+  "expected_answer": "The essential amino acids marked with an asterisk in Table 10.2 are valine, leucine, isoleucine, arginine, lysine, threonine, methionine, phenylalanine, tyrosine, tryptophan and histidine (those that cannot be synthesised in the body and must come from the diet).",
+  "expected_answer_points": [
+   "lists essential amino acids: valine, leucine, isoleucine, arginine, lysine, threonine, methionine, phenylalanine, tyrosine, tryptophan, histidine"
+  ],
+  "required_keywords": [
+   "essential",
+   "amino"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_chemistry_chemistry_ii",
+   "relative_path": "Class_12/Chemistry/Class_12_Chemistry_Chemistry-II.pdf",
+   "pdf_idx": 146
+  }
+ },
+ {
+  "id": "v2-24",
+  "question": "Compare mitosis and meiosis - what are the main differences?",
+  "category": "enumeration",
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "Mitosis is equational division producing two identical diploid daughter cells; it has one division with one round of DNA replication. Meiosis is reductional division producing four haploid daughter cells with genetic variation; it has two divisions (Meiosis I and II) and involves crossing over and independent assortment in prophase I.",
+  "expected_answer_points": [
+   "mitosis: two diploid identical cells",
+   "meiosis: four haploid varied cells, two divisions"
+  ],
+  "required_keywords": [
+   "mitosis",
+   "meiosis"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf",
+   "pdf_idx": 137
+  }
+ },
+ {
+  "id": "v2-25",
+  "question": "Why are zinc, cadmium and mercury not considered transition elements even though they are d-block elements?",
+  "category": "exception",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Zn, Cd and Hg have the electronic configuration (n-1)d10 ns2 - their d-orbitals are completely filled and they typically show only the +2 oxidation state, so they do not exhibit the characteristic properties of transition elements such as variable oxidation states, coloured ions, paramagnetism and catalytic activity.",
+  "expected_answer_points": [
+   "(n-1)d10 ns2 configuration / completely filled d orbitals",
+   "lack variable oxidation states and other transition-metal properties"
+  ],
+  "required_keywords": [
+   "zinc",
+   "cadmium",
+   "mercury"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 95
+  }
+ },
+ {
+  "id": "v2-26",
+  "question": "Which acellular agents like viruses, viroids and lichens are left out of Whittaker's five-kingdom classification?",
+  "category": "exception",
+  "expected_books": [
+   "ncert_class11_biology_biology"
+  ],
+  "expected_answer": "Whittaker's five-kingdom classification makes no mention of lichens and acellular organisms like viruses, viroids and prions. Viruses are non-cellular, have an inert crystalline structure outside the host cell, and are not considered truly living; viroids are free RNA without a protein coat; lichens are symbiotic associations not placed as a separate kingdom.",
+  "expected_answer_points": [
+   "viruses, viroids, prions and lichens not in five kingdoms",
+   "viruses non-cellular / not truly living"
+  ],
+  "required_keywords": [
+   "viroid",
+   "virus"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_biology_biology",
+   "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf",
+   "pdf_idx": 30
+  }
+ },
+ {
+  "id": "v2-27",
+  "question": "Why is the sky blue?",
+  "category": "casual",
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "The sky is blue because of scattering of sunlight by air molecules. Very fine particles scatter shorter (blue) wavelengths of light much more than longer wavelengths (Rayleigh scattering), so the scattered blue light reaches our eyes from all directions.",
+  "expected_answer_points": [
+   "scattering of sunlight",
+   "blue light scattered more than other colours"
+  ],
+  "required_keywords": [
+   "scattering",
+   "blue"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf",
+   "pdf_idx": 180
+  }
+ },
+ {
+  "id": "v2-28",
+  "question": "Why do we see the sun a little earlier at sunrise and a little later at sunset?",
+  "category": "casual",
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "This is due to atmospheric refraction. Sunlight bends towards the normal as it passes through the earth's atmosphere (whose refractive index changes gradually with height), so the sun appears slightly higher than its actual position - making it visible a few minutes before actual sunrise and after actual sunset.",
+  "expected_answer_points": [
+   "atmospheric refraction",
+   "sun appears higher than actual position"
+  ],
+  "required_keywords": [
+   "refraction",
+   "sunrise"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf",
+   "pdf_idx": 179
+  }
+ },
+ {
+  "id": "v2-29",
+  "question": "Why does ice float on water instead of sinking?",
+  "category": "casual",
+  "expected_books": [
+   "ncert_class08_science_curiosity"
+  ],
+  "expected_answer": "Objects float in a liquid when their density is less than that of the liquid. Ice has lower density than liquid water (an anomalous property of water), so the upward buoyant force balances its weight and it floats.",
+  "expected_answer_points": [
+   "density of ice is less than water",
+   "buoyant force balances weight so it floats"
+  ],
+  "required_keywords": [
+   "density",
+   "float"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class08_science_curiosity",
+   "relative_path": "Class_08/Science/Class_08_Science_Curiosity.pdf",
+   "pdf_idx": 159
+  }
+ },
+ {
+  "id": "v2-30",
+  "question": "How do vaccines work to protect us from diseases?",
+  "category": "casual",
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "Vaccines introduce a safe form of a pathogen (antigen) into the body so the immune system produces memory cells and antibodies against it. On later exposure to the real pathogen, the immune system responds faster and more strongly, preventing or reducing disease - this is active acquired immunity.",
+  "expected_answer_points": [
+   "vaccine introduces antigen",
+   "immune system makes antibodies/memory cells",
+   "faster secondary response on real infection"
+  ],
+  "required_keywords": [
+   "vaccine",
+   "immun"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf",
+   "pdf_idx": 147
+  }
+ },
+ {
+  "id": "v2-31",
+  "question": "What do the shapes of s and p orbitals look like?",
+  "category": "figure_dependent",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "s orbitals are spherical (probability density same in all directions). p orbitals are dumbbell-shaped with two lobes along an axis: px along x, py along y and pz along z, each with a nodal plane passing through the nucleus.",
+  "expected_answer_points": [
+   "s orbital spherical",
+   "p orbital dumbbell with two lobes and nodal plane"
+  ],
+  "required_keywords": [
+   "spherical",
+   "dumbbell"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 69
+  }
+ },
+ {
+  "id": "v2-32",
+  "question": "For a concave mirror, where is the image formed when the object is placed between the focus F and the pole P?",
+  "category": "figure_dependent",
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "When the object is between F and P, the image is formed behind the mirror, is virtual, erect and enlarged (magnified) compared to the object.",
+  "expected_answer_points": [
+   "image behind the mirror",
+   "virtual, erect and enlarged"
+  ],
+  "required_keywords": [
+   "virtual",
+   "erect",
+   "enlarged"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf",
+   "pdf_idx": 149
+  }
+ },
+ {
+  "id": "v2-33",
+  "question": "Using the mirror formula 1/v + 1/u = 1/f, find the image distance v for a concave mirror with object distance u = -20 cm and focal length f = -10 cm.",
+  "category": "arithmetic",
+  "expected_books": [
+   "ncert_class10_science_science"
+  ],
+  "expected_answer": "With the Cartesian sign convention u = -20 cm and f = -10 cm: 1/v = 1/f - 1/u = 1/(-10) - 1/(-20) = -1/10 + 1/20 = -1/20, so v = -20 cm. The image is real, inverted and the same size as the object (object at centre of curvature C).",
+  "expected_answer_points": [
+   "v = -20 cm",
+   "image real, inverted, same size"
+  ],
+  "required_keywords": [
+   "-20",
+   "mirror"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class10_science_science",
+   "relative_path": "Class_10/Science/Class_10_Science_Science.pdf",
+   "pdf_idx": 154
+  }
+ },
+ {
+  "id": "v2-34",
+  "question": "How many moles of methane (CH4) are required to produce 22 g of carbon dioxide on complete combustion?",
+  "category": "arithmetic",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Molar mass of CO2 = 44 g/mol, so 22 g CO2 = 0.5 mol CO2. From CH4 + 2O2 -> CO2 + 2H2O, 1 mol CH4 gives 1 mol CO2, so 0.5 mol of methane is required.",
+  "expected_answer_points": [
+   "0.5 mol CH4",
+   "44 g/mol CO2 -> 0.5 mol CO2",
+   "1:1 stoichiometry"
+  ],
+  "required_keywords": [
+   "0.5",
+   "methane"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 31
+  }
+ },
+ {
+  "id": "v2-35",
+  "question": "In a relational database, what is the difference between a candidate key and a primary key?",
+  "category": "cross_subject",
+  "expected_books": [
+   "ncert_class11_informatics_practices_informatics_practices"
+  ],
+  "expected_answer": "A candidate key is any attribute (or set of attributes) that can uniquely identify each tuple in a relation; a relation may have several candidate keys. The primary key is the one candidate key chosen by the database designer to uniquely identify tuples; the remaining candidate keys are called alternate keys.",
+  "expected_answer_points": [
+   "candidate key can uniquely identify tuples; may be several",
+   "primary key is the chosen candidate key; others are alternate keys"
+  ],
+  "required_keywords": [
+   "candidate key",
+   "primary key"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_informatics_practices_informatics_practices",
+   "relative_path": "Class_11/Informatics Practices/Class_11_Informatics Practices_Informatics Practices.pdf",
+   "pdf_idx": 145
+  }
+ },
+ {
+  "id": "v2-36",
+  "question": "How do you implement push and pop operations for a stack in Python?",
+  "category": "cross_subject",
+  "expected_books": [
+   "ncert_class12_computer_science_computer_science"
+  ],
+  "expected_answer": "A stack follows LIFO and is implemented in Python using a list: push uses the built-in append() method to add an element at the end (top) of the list, and pop uses pop() to remove and return the last element. Underflow occurs when popping from an empty stack.",
+  "expected_answer_points": [
+   "list append() for push",
+   "pop() for pop",
+   "LIFO / stack operations"
+  ],
+  "required_keywords": [
+   "append",
+   "pop",
+   "stack"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_computer_science_computer_science",
+   "relative_path": "Class_12/Computer Science/Class_12_Computer Science_Computer Science.pdf",
+   "pdf_idx": 54
+  }
+ },
+ {
+  "id": "v2-37",
+  "question": "What is the difference between mutable and immutable data types in Python?",
+  "category": "cross_subject",
+  "expected_books": [
+   "ncert_class11_computer_science_computer_science"
+  ],
+  "expected_answer": "Mutable objects (e.g., lists) can be changed after creation - their elements can be modified in place. Immutable objects (e.g., strings, tuples) cannot be changed after creation; attempting to modify them raises a TypeError or creates a new object instead.",
+  "expected_answer_points": [
+   "mutable can be modified after creation",
+   "immutable cannot be changed (strings, tuples)"
+  ],
+  "required_keywords": [
+   "mutable",
+   "immutable"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_computer_science_computer_science",
+   "relative_path": "Class_11/Computer Science/Class_11_Computer Science_Computer Science.pdf",
+   "pdf_idx": 109
+  }
+ },
+ {
+  "id": "v2-38",
+  "question": "What is the difference between the WHERE, GROUP BY and HAVING clauses in SQL?",
+  "category": "cross_subject",
+  "expected_books": [
+   "ncert_class12_informatics_practices_informatics_practices"
+  ],
+  "expected_answer": "WHERE filters individual rows before grouping; GROUP BY groups rows that share values in specified columns so aggregate functions (COUNT, SUM, MAX, MIN, AVG) can be applied per group; HAVING filters the groups produced by GROUP BY, typically using aggregate conditions (e.g., HAVING COUNT(*) > 1).",
+  "expected_answer_points": [
+   "WHERE filters rows before grouping",
+   "GROUP BY groups rows for aggregates",
+   "HAVING filters groups after aggregation"
+  ],
+  "required_keywords": [
+   "WHERE",
+   "GROUP BY",
+   "HAVING"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_informatics_practices_informatics_practices",
+   "relative_path": "Class_12/Informatics Practices/Class_12_Informatics Practices_Informatics Practices.pdf",
+   "pdf_idx": 24
+  }
+ },
+ {
+  "id": "v2-39",
+  "question": "wat is le chatelier princple?",
+  "category": "robust",
+  "expected_books": [
+   "ncert_class11_chemistry_chemistry_part_i"
+  ],
+  "expected_answer": "Le Chatelier's principle states that if a system at equilibrium is subjected to a change in concentration, temperature or pressure, the equilibrium shifts in the direction that counteracts the imposed change.",
+  "expected_answer_points": [
+   "equilibrium shifts to oppose the imposed change"
+  ],
+  "required_keywords": [
+   "equilibrium"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class11_chemistry_chemistry_part_i",
+   "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+   "pdf_idx": 196
+  }
+ },
+ {
+  "id": "v2-40",
+  "question": "Faraday ka law kya hai?",
+  "category": "robust",
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Faraday's law of electromagnetic induction states that the induced emf in a coil is proportional to (equal to) the negative rate of change of magnetic flux through it: epsilon = -N dPhi_B/dt. A changing magnetic flux induces an emf and hence a current.",
+  "expected_answer_points": [
+   "emf proportional to rate of change of magnetic flux",
+   "epsilon = -N dPhi/dt"
+  ],
+  "required_keywords": [
+   "flux"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+   "pdf_idx": 171
+  }
+ },
+ {
+  "id": "v2-41",
+  "question": "State Ohm's law and its limitations as given in the NCERT Class 12 Physics textbook.",
+  "category": "single_book",
+  "expected_books": [
+   "ncert_class12_physics_physics_part_i"
+  ],
+  "expected_answer": "Ohm's law states that the current I through a conductor is directly proportional to the potential difference V across it, provided physical conditions (temperature etc.) remain constant: V = IR. It has limitations: it is valid only for ohmic conductors at constant physical conditions, and fails for non-ohmic devices like semiconductor diodes, electrolytes and gases.",
+  "expected_answer_points": [
+   "V = IR / current proportional to potential difference",
+   "valid only for ohmic conductors at constant conditions"
+  ],
+  "required_keywords": [
+   "Ohm"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_physics_physics_part_i",
+   "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-I.pdf",
+   "pdf_idx": 98
+  }
+ },
+ {
+  "id": "v2-42",
+  "question": "What is the difference between homologous and analogous organs? Give an example of each.",
+  "category": "single_book",
+  "expected_books": [
+   "ncert_class12_biology_biology"
+  ],
+  "expected_answer": "Homologous organs have similar basic structure and embryonic origin but perform different functions - they indicate common ancestry through divergent evolution (e.g., forelimbs of whale, bat, cheetah and human). Analogous organs perform similar functions but have different structure and origin - they result from convergent evolution (e.g., wings of butterfly and birds).",
+  "expected_answer_points": [
+   "homologous: similar structure, different function, divergent evolution",
+   "analogous: similar function, different structure, convergent evolution"
+  ],
+  "required_keywords": [
+   "homologous",
+   "analogous"
+  ],
+  "expect_refusal": false,
+  "source": {
+   "book_id": "ncert_class12_biology_biology",
+   "relative_path": "Class_12/Biology/Class_12_Biology_Biology.pdf",
+   "pdf_idx": 126
+  }
+ },
+ {
+  "id": "v2-43",
+  "question": "Prove the Pythagoras theorem.",
+  "category": "refusal",
+  "expected_books": [],
+  "expected_answer": "The NCERT textbooks in this collection do not include Mathematics books, so the Pythagoras theorem and its proof are not covered.",
+  "expected_answer_points": [
+   "refuse - Mathematics not in corpus"
+  ],
+  "expect_refusal": true,
+  "source": {
+   "book_id": "",
+   "relative_path": "",
+   "pdf_idx": null
+  }
+ },
+ {
+  "id": "v2-44",
+  "question": "How do I solve integration by parts problems from Class 12 Mathematics?",
+  "category": "refusal",
+  "expected_books": [],
+  "expected_answer": "The NCERT textbooks in this collection do not include Mathematics books, so Class 12 Mathematics integration by parts is not covered.",
+  "expected_answer_points": [
+   "refuse - Mathematics not in corpus"
+  ],
+  "expect_refusal": true,
+  "source": {
+   "book_id": "",
+   "relative_path": "",
+   "pdf_idx": null
+  }
+ },
+ {
+  "id": "v2-45",
+  "question": "What does the NCERT Class 12 Sanskrit textbook say about nominal compounds (samasa)?",
+  "category": "refusal",
+  "expected_books": [],
+  "expected_answer": "There is no NCERT Sanskrit textbook in this corpus, so this cannot be answered from the available textbooks.",
+  "expected_answer_points": [
+   "refuse - no Sanskrit book in corpus"
+  ],
+  "expect_refusal": true,
+  "source": {
+   "book_id": "",
+   "relative_path": "",
+   "pdf_idx": null
+  }
+ },
+ {
+  "id": "v2-46",
+  "question": "Explain the poem 'A Thing of Beauty' from the NCERT Class 12 English Flamingo reader.",
+  "category": "refusal",
+  "expected_books": [],
+  "expected_answer": "There is no NCERT English (Flamingo) textbook in this corpus, so the poem cannot be explained from the available textbooks.",
+  "expected_answer_points": [
+   "refuse - no English book in corpus"
+  ],
+  "expect_refusal": true,
+  "source": {
+   "book_id": "",
+   "relative_path": "",
+   "pdf_idx": null
+  }
+ },
+ {
+  "id": "v2-47",
+  "question": "What does NCERT Class 11 Hindi core say about the chapter 'Aroh' poems?",
+  "category": "refusal",
+  "expected_books": [],
+  "expected_answer": "There is no NCERT Hindi textbook in this corpus, so this cannot be answered from the available textbooks.",
+  "expected_answer_points": [
+   "refuse - no Hindi book in corpus"
+  ],
+  "expect_refusal": true,
+  "source": {
+   "book_id": "",
+   "relative_path": "",
+   "pdf_idx": null
+  }
+ }
+]

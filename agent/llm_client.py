@@ -45,13 +45,30 @@ if BASE_DIR not in sys.path:
 HARNESS_DIR = r"d:\abc"
 KEYS_PATH = os.path.join(HARNESS_DIR, ".gemini_keys")
 
-# Preferred cheap/high-quota model; remaining MODELS act as quota fallback.
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
+
+# Healthy fast models tried first so 503/timeout-prone models do not stall calls.
+PREFERRED_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"]
+
+
+def _model_order(preferred: str | None, models: list[str]) -> list[str]:
+    """[preferred] + remaining PREFERRED_MODELS + the rest of ``models``."""
+    first = preferred or DEFAULT_MODEL
+    ordered = [first]
+    ordered += [m for m in PREFERRED_MODELS if m != first]
+    ordered += [m for m in models if m not in ordered]
+    return ordered
+
+
+def _supports_json_mode(model: str) -> bool:
+    """Gemma models reject responseMimeType='application/json' on the API;
+    they get the JSON instruction via the prompt + tolerant parser instead."""
+    return not model.startswith("gemma")
 
 # Per-query token budget (estimated input + requested output).
 DEFAULT_TOKEN_BUDGET = 8192
 DEFAULT_MAX_OUTPUT_TOKENS = 1024
-DEFAULT_TIMEOUT_S = 90
+DEFAULT_TIMEOUT_S = 20
 LM_STUDIO_TIMEOUT_S = 120
 RETRY_JSON_SLEEP_S = 3.0
 
@@ -166,7 +183,7 @@ def _call_api(api_key: str, model: str, prompt: str, system: str | None,
         "temperature": temperature,
         "maxOutputTokens": max_output_tokens,
     }
-    if json_mode:
+    if json_mode and _supports_json_mode(model):
         gen_config["responseMimeType"] = "application/json"
     user_text = prompt if not system else f"{system}\n\n{prompt}"
     payload = {
@@ -180,10 +197,18 @@ def _call_api(api_key: str, model: str, prompt: str, system: str | None,
     )
     with urllib.request.urlopen(req, timeout=timeout_s) as resp:
         body = json.loads(resp.read().decode("utf-8"))
-    parts = body["candidates"][0]["content"]["parts"]
-    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+    candidates = body.get("candidates") or []
+    parts = (((candidates[0].get("content") or {}).get("parts"))
+             if candidates else None)
+    if not parts:
+        raise RuntimeError(
+            f"malformed generateContent response: {str(body)[:160]}")
+    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+    if not text:
+        finish = candidates[0].get("finishReason", "UNKNOWN") if candidates else "NONE"
+        raise RuntimeError(f"empty generateContent text (finishReason={finish})")
     usage = body.get("usageMetadata") or {}
-    return text.strip(), usage
+    return text, usage
 
 
 def _normalise_usage_gemini(usage: dict) -> dict:
@@ -211,9 +236,7 @@ def _gemini_generate(prompt: str, system: str | None = None,
     pool = _get_pool()
     max_output_tokens, est_input = _apply_budget(
         prompt, system, max_output_tokens, token_budget)
-    models = [prefer_model or DEFAULT_MODEL] + [
-        m for m in gh.MODELS if m != (prefer_model or DEFAULT_MODEL)
-    ]
+    models = _model_order(prefer_model, gh.MODELS)
     est_tokens = est_input + max_output_tokens
     last_exc: Exception | None = None
     failover_deadline = time.monotonic() + FAILOVER_WAIT_BUDGET_S
@@ -316,6 +339,18 @@ def _gemini_generate(prompt: str, system: str | None = None,
                           f"failover budget exhausted -> next model",
                           flush=True)
                     break
+                continue
+            except Exception as exc:  # noqa: BLE001 - malformed 200 etc.
+                lim.record_rejected(model, "err")
+                genuine_attempts += 1
+                backoff = _failover_backoff(genuine_attempts)
+                if not _failover_sleep(backoff, failover_deadline):
+                    print(f"  [err] {lim.label} model={model} "
+                          f"attempt={genuine_attempts}: {exc} "
+                          f"-> next model", flush=True)
+                    last_exc = exc
+                    break
+                last_exc = exc
                 continue
 
             lim.record_success(model, usage.get("totalTokenCount", 0))
@@ -521,9 +556,7 @@ def _stream_gemini(prompt: str, system: str | None,
     pool = _get_pool()
     max_output_tokens, est_input = _apply_budget(
         prompt, system, max_output_tokens, token_budget)
-    models = [prefer_model or DEFAULT_MODEL] + [
-        m for m in gh.MODELS if m != (prefer_model or DEFAULT_MODEL)
-    ]
+    models = _model_order(prefer_model, gh.MODELS)
     est_tokens = est_input + max_output_tokens
     last_exc: Exception | None = None
     failover_deadline = time.monotonic() + FAILOVER_WAIT_BUDGET_S

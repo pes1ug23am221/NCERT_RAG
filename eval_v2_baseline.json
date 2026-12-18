@@ -1,0 +1,5290 @@
+{
+  "eval_file": "eval_test_v2.json",
+  "pipeline": "rag",
+  "generator_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.5-flash",
+  "retrieval_k": 10,
+  "answer_context_k": 5,
+  "search_mode": "hybrid",
+  "hybrid_alpha": 0.5,
+  "summary": {
+    "n_queries": 47,
+    "hit_at_5": 0.975609756097561,
+    "hit_at_10": 1.0,
+    "hit_at_5_all": 0.851063829787234,
+    "hit_at_10_all": 0.8723404255319149,
+    "page_hit_at_5": 0.5853658536585366,
+    "page_hit_at_10": 0.7073170731707317,
+    "page_hit_at_5_all": 0.5853658536585366,
+    "page_hit_at_10_all": 0.7073170731707317,
+    "n_page_queries": 41,
+    "faithfulness_mean": 1.0,
+    "correctness_mean": 0.7073170731707317,
+    "n_judged": 38,
+    "refusal_accuracy": 1.0,
+    "n_refusal": 6,
+    "hit_at_5_ci95": [
+      0.874,
+      0.9957
+    ],
+    "hit_at_10_ci95": [
+      0.9143,
+      1.0
+    ],
+    "hit_at_5_all_ci95": [
+      0.7231,
+      0.9259
+    ],
+    "hit_at_10_all_ci95": [
+      0.7483,
+      0.9402
+    ],
+    "page_hit_at_5_ci95": [
+      0.4337,
+      0.7224
+    ],
+    "page_hit_at_10_ci95": [
+      0.5552,
+      0.8239
+    ],
+    "page_hit_at_5_all_ci95": [
+      0.4337,
+      0.7224
+    ],
+    "page_hit_at_10_all_ci95": [
+      0.5552,
+      0.8239
+    ],
+    "correctness_mean_ci95": [
+      0.5552,
+      0.8239
+    ],
+    "faithfulness_mean_ci95": [
+      0.975,
+      1.0
+    ],
+    "refusal_accuracy_ci95": [
+      0.6097,
+      1.0
+    ],
+    "latency_p50_s": 2.01882266998291,
+    "latency_p95_s": 4.046619486808777,
+    "backend_counts": {
+      "gemini": 47
+    },
+    "by_category": {
+      "arithmetic": {
+        "n": 2,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.0,
+        "page_hit_at_10": 0.5
+      },
+      "casual": {
+        "n": 4,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.5,
+        "page_hit_at_10": 0.5
+      },
+      "cross_grade": {
+        "n": 3,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.3333333333333333,
+        "page_hit_at_10": 0.3333333333333333
+      },
+      "cross_subject": {
+        "n": 4,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.5,
+        "page_hit_at_10": 0.75
+      },
+      "enumeration": {
+        "n": 4,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.75,
+        "page_hit_at_10": 0.75
+      },
+      "exception": {
+        "n": 2,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 1.0,
+        "page_hit_at_10": 1.0
+      },
+      "figure_dependent": {
+        "n": 2,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 1.0,
+        "page_hit_at_10": 1.0
+      },
+      "formula": {
+        "n": 3,
+        "hit_at_5": 0.6666666666666666,
+        "hit_at_10": 0.6666666666666666,
+        "page_hit_at_5": 0.5,
+        "page_hit_at_10": 0.5
+      },
+      "higher_from_lower_profile": {
+        "n": 2,
+        "hit_at_5": 0.5,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.5,
+        "page_hit_at_10": 1.0
+      },
+      "multi_part": {
+        "n": 3,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 1.0,
+        "page_hit_at_10": 1.0
+      },
+      "multi_turn": {
+        "n": 9,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.6666666666666666,
+        "page_hit_at_10": 0.8888888888888888
+      },
+      "refusal": {
+        "n": 5,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "page_hit_at_5": null,
+        "page_hit_at_10": null
+      },
+      "robust": {
+        "n": 2,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.0,
+        "page_hit_at_10": 0.0
+      },
+      "single_book": {
+        "n": 2,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.5,
+        "page_hit_at_10": 0.5
+      }
+    },
+    "pipeline": "rag",
+    "ttft_p50_s": null,
+    "ttft_p95_s": null,
+    "e2e_ttft_p50_s": null,
+    "e2e_ttft_p95_s": null,
+    "llm_calls_total": 0,
+    "llm_calls_mean": null,
+    "tokens_total": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "n_fallback_queries": 0,
+    "fallback_contaminated": false
+  },
+  "per_query": [
+    {
+      "id": "v2-01",
+      "question": "I am a Class 11 Biology student. Explain what role a salt bridge plays in a galvanic (voltaic) cell and why it is necessary.",
+      "category": "higher_from_lower_profile",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 25,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        }
+      ],
+      "answer": "Based on the provided context, the role and necessity of a salt bridge in a galvanic cell are as follows:\n\n* The electrolytes of the two half-cells are connected internally through a salt bridge [1, 2].\n* A galvanic cell is generally represented by putting a double vertical line between the two electrolytes to indicate that they are connected by a salt bridge [1, 3]. \n*(Note: The provided text mentions that the electrolytes of the two half-cells are connected internally through a salt bridge, and that sometimes when both electrodes dip in the same electrolyte solution, a salt bridge is not required [2]. However, the text does not explicitly detail the deeper chemical mechanism of why it is necessary beyond connecting the two electrolytes).*",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.535,
+      "search_s": 0.499,
+      "generation_s": 2.036,
+      "judge_s": 23.274,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The electrolytes of the two half-cells are connected internally through a salt bridge.",
+            "faithful": true
+          },
+          {
+            "text": "A galvanic cell is generally represented by putting a double vertical line between the two electrolytes to indicate that they are connected by a salt bridge.",
+            "faithful": true
+          },
+          {
+            "text": "Sometimes when both electrodes dip in the same electrolyte solution, a salt bridge is not required.",
+            "faithful": true
+          },
+          {
+            "text": "The provided text does not explicitly detail the deeper chemical mechanism of why it is necessary beyond connecting the two electrolytes.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "salt bridge",
+            "ion"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer fails to explain the main expected points regarding the prevention of charge build-up and the migration of ions because those details were missing from the retrieved context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-02",
+      "question": "Coming from Class 10 Science, explain Gauss's law and use it to find the electric field due to an infinitely long charged wire.",
+      "category": "higher_from_lower_profile",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 48,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided NCERT text, here is the explanation and application of Gauss's law:\n\n* **Gauss's law:** The flux of the electric field through any closed surface $S$ is $\\frac{1}{\\varepsilon_0}$ times the total charge enclosed by $S$ [2]. (Note: The term $q$ on the right side of Gauss's law represents only the total charge inside the closed surface $S$, whereas the electric field whose flux appears on the left side is due to all charges, both inside and outside $S$ [4]). Gauss's law is especially useful in determining the electric field when the source distribution has simple symmetry [2, 4].\n\n* **Electric field due to an infinitely long straight uniformly charged wire:** For a thin infinitely long straight wire with uniform linear charge density $\\lambda$, the electric field $E$ can be determined using Gauss's law [1, 2]:\n  $$\\mathbf{E} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} \\hat{n}$$\n  where $r$ is the perpendicular distance of the point from the wire, and $\\hat{n}$ is the radial unit vector in the plane normal to the wire passing through the point [2]. The direction of the electric field at every point is radial (outward if $\\lambda > 0$, inward if $\\lambda < 0$) [1].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.14,
+      "search_s": 0.218,
+      "generation_s": 1.921,
+      "judge_s": 21.781,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The flux of the electric field through any closed surface S is 1/epsilon_0 times the total charge enclosed by S.",
+            "faithful": true
+          },
+          {
+            "text": "The term q on the right side of Gauss's law represents only the total charge inside the closed surface S, whereas the electric field whose flux appears on the left side is due to all charges, both ins",
+            "faithful": true
+          },
+          {
+            "text": "Gauss's law is especially useful in determining the electric field when the source distribution has simple symmetry.",
+            "faithful": true
+          },
+          {
+            "text": "For a thin infinitely long straight wire with uniform linear charge density lambda, the electric field E is given by E = lambda / (2*pi*epsilon_0*r) n_hat.",
+            "faithful": true
+          },
+          {
+            "text": "r is the perpendicular distance of the point from the wire, and n_hat is the radial unit vector in the plane normal to the wire passing through the point.",
+            "faithful": true
+          },
+          {
+            "text": "The direction of the electric field at every point is radial (outward if lambda > 0, inward if lambda < 0).",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Gauss",
+            "wire"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately and completely covers Gauss's law and the electric field due to an infinitely long charged wire using only the provided textbook context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-03",
+      "question": "Compare how photosynthesis is explained in Class 10 Science and in Class 11 Biology.",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class11_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 93,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_biology_biology"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.236,
+      "search_s": 0.184,
+      "generation_s": 1.051,
+      "judge_s": 21.213,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 0,
+        "refused": true,
+        "claims": [],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [],
+          "missing": [
+            "photosynthesis",
+            "Calvin"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": true,
+        "notes": "The system correctly refused to answer, but the retrieved context lacked Class 10 and Class 11 comparisons (it contained Class 7 and Class 11).",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-04",
+      "question": "How does the magnetic field around a current-carrying wire go from the Class 10 Science right-hand thumb rule to the Class 12 Physics quantitative Biot-Savart law?",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 129,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class10_science_science"
+        }
+      ],
+      "answer": "Based on the provided context, the text mentions that Ampere’s circuital law is not new in content from the Biot-Savart law (both relate the magnetic field and the current and express the same physical consequences of a steady electrical current) [2, 4], and that Ampere’s circuital law can be derived from the Biot-Savart law [5]. However, the provided text does not explain the step-by-step mathematical transition or mechanism of how the magnetic field goes from the Class 10 Science right-hand thumb rule to the quantitative Biot-Savart law. \n\nI don't know based on the provided context.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.348,
+      "search_s": 0.23,
+      "generation_s": 1.118,
+      "judge_s": 21.58,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 0,
+        "refused": true,
+        "claims": [
+          {
+            "text": "Ampere’s circuital law is not new in content from the Biot-Savart law and both relate the magnetic field and the current.",
+            "faithful": true
+          },
+          {
+            "text": "Ampere’s circuital law can be derived from the Biot-Savart law.",
+            "faithful": true
+          },
+          {
+            "text": "The provided text does not explain the step-by-step mathematical transition or mechanism of how the magnetic field goes from the Class 10 Science right-hand thumb rule to the quantitative Biot-Savart ",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Biot",
+            "right-hand"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": true,
+        "notes": "The system correctly identified that the context does not provide the transition from the Class 10 qualitative rule to the Class 12 quantitative Biot-Savart law.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-05",
+      "question": "How are aldehydes and ketones named? Connect the functional-group idea from Class 10 Carbon compounds to Class 12 nomenclature.",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class12_chemistry_chemistry_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 83,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        }
+      ],
+      "answer": "Based on the provided context, aldehydes and ketones are named using two systems:\n\n1. **Common names:** \n   - Aldehydes and ketones are often called by their common names instead of IUPAC names [2]. \n   - The common names of most aldehydes are derived from the common names of the corresponding carboxylic acids by replacing the ending \"-ic\" of the acid with \"aldehyde\", reflecting the Latin or Greek term for the original source [2]. The location of substituents is indicated by Greek letters ($\\alpha$, $\\beta$, $\\gamma$, $\\delta$, etc.), starting with the $\\alpha$-carbon directly linked to the aldehyde group [2].\n   - Some ketones have historical common names, such as the simplest dimethyl ketone, which is called acetone [3]. Alkyl phenyl ketones are usually named by adding the name of the acyl group as a prefix to the word \"phenone\" [3]. The locations of substituents for ketones are also indicated by Greek letters ($\\alpha \\alpha^\\prime$, $\\beta \\beta^\\prime$, etc.) beginning with the carbon atoms next to the carbonyl group [3].\n\n2. **IUPAC names:**\n   - For open chain aliphatic aldehydes and ketones, the names are derived from the corresponding alkanes by replacing the ending \"-e\" with \"-al\" and \"-one\" respectively [3].\n   - For aldehydes, the longest carbon chain is numbered starting from the carbon of the aldehyde group [3].\n   - For ketones, the numbering begins from the end nearer to the carbonyl group [3].\n   - Substituents are prefixed in alphabetical order along with numerals indicating their positions in the carbon chain (the same applies to cyclic ketones, where the carbonyl carbon is numbered one) [3].\n   - When the aldehyde group is attached to a ring, the suffix \"carbaldehyde\" is added after the full name of the cycloalkane [3].\n\n*(Note: The provided context does not contain information connecting this to Class 10 Carbon compounds, so that part cannot be answered using the text.)*",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.019,
+      "search_s": 0.114,
+      "generation_s": 1.905,
+      "judge_s": 21.968,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Aldehydes and ketones are named using two systems: common names and IUPAC names.",
+            "faithful": true
+          },
+          {
+            "text": "Common names of aldehydes are derived from corresponding carboxylic acids by replacing '-ic' with 'aldehyde'.",
+            "faithful": true
+          },
+          {
+            "text": "The location of substituents in common names is indicated by Greek letters like alpha, beta, gamma.",
+            "faithful": true
+          },
+          {
+            "text": "Dimethyl ketone is called acetone.",
+            "faithful": true
+          },
+          {
+            "text": "Alkyl phenyl ketones are named by adding the acyl group name as a prefix to 'phenone'.",
+            "faithful": true
+          },
+          {
+            "text": "IUPAC names of open chain aliphatic aldehydes and ketones are derived from alkanes by replacing '-e' with '-al' and '-one'.",
+            "faithful": true
+          },
+          {
+            "text": "For aldehydes, the longest carbon chain is numbered starting from the aldehyde group carbon, while for ketones numbering begins nearer to the carbonyl group.",
+            "faithful": true
+          },
+          {
+            "text": "Substituents are prefixed in alphabetical order with numerals indicating positions.",
+            "faithful": true
+          },
+          {
+            "text": "When the aldehyde group is attached to a ring, the suffix 'carbaldehyde' is added.",
+            "faithful": true
+          },
+          {
+            "text": "The provided context does not contain information connecting this to Class 10 Carbon compounds.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 10,
+          "total": 10
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "aldehyde",
+            "ketone"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately extracts the Class 12 nomenclature details from the context and correctly notes the absence of the Class 10 connection in the text, but since the expected point about Class 10 is missing due to context limitations, correctness is scored as 0.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-06",
+      "question": "Explain the Hardy-Weinberg principle and list the five factors that can disturb the resulting genetic equilibrium.",
+      "category": "multi_part",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 132,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_psychology_introduction_to_psychology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_biology_biology"
+        }
+      ],
+      "answer": "Based on the provided NCERT context, here is the explanation of the Hardy-Weinberg principle and the factors affecting it:\n\n* **Hardy-Weinberg Principle:** The principle states that allele frequencies in a population are stable and remain constant from generation to generation, meaning the gene pool (total genes and their alleles in a population) remains a constant. This condition is called genetic equilibrium [2, 3]. The sum total of all the allelic frequencies is 1 [2]. In a diploid population, if the frequencies of alleles A and a are represented by $p$ and $q$, the frequencies of individual genotypes are represented by $p^2$ (for AA), $q^2$ (for aa), and $2pq$ (for Aa), such that $p^2 + 2pq + q^2 = 1$ [2]. \n\n* **Five Factors Affecting Genetic Equilibrium (Hardy-Weinberg Equilibrium):**\n  1. Gene migration or gene flow [1, 2]\n  2. Genetic drift [1, 2]\n  3. Mutation [1, 2]\n  4. Genetic recombination [1, 2]\n  5. Natural selection [1, 2]",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.97,
+      "search_s": 0.227,
+      "generation_s": 1.742,
+      "judge_s": 21.588,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The Hardy-Weinberg principle states that allele frequencies in a population are stable and remain constant from generation to generation.",
+            "faithful": true
+          },
+          {
+            "text": "The gene pool (total genes and their alleles in a population) remains a constant, which is called genetic equilibrium.",
+            "faithful": true
+          },
+          {
+            "text": "The sum total of all the allelic frequencies is 1.",
+            "faithful": true
+          },
+          {
+            "text": "In a diploid population, allele frequencies are represented by p and q, with genotype frequencies represented by p^2, q^2, and 2pq, such that p^2 + 2pq + q^2 = 1.",
+            "faithful": true
+          },
+          {
+            "text": "The five factors affecting genetic equilibrium are gene migration or gene flow, genetic drift, mutation, genetic recombination, and natural selection.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 3,
+          "found": [
+            "Hardy",
+            "Weinberg",
+            "genetic drift"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately and completely explains the Hardy-Weinberg principle and lists all five disturbing factors using the provided context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-07",
+      "question": "State Bohr's postulates for the hydrogen atom and derive/express the energy of the electron in the nth orbit.",
+      "category": "multi_part",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 96,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        }
+      ],
+      "answer": "Based on the provided context, Bohr's model for the hydrogen atom is based on the following postulates:\n\n1. **First Postulate:** The electron in the hydrogen atom can move around the nucleus in a circular path of fixed radius and energy, without the emission of radiant energy (contrary to electromagnetic theory). These paths are called orbits, stationary states, or allowed energy states, and each possible state has a definite total energy [1, 4].\n2. **Second Postulate:** The electron revolves around the nucleus only in those stable orbits for which the angular momentum ($L$) is some integral multiple of $h/2\\pi$ (where $h$ is Planck's constant). Thus, the angular momentum is quantised, expressed as $L = nh/2\\pi$, where $n = 1, 2, 3, \\dots$ (known as Principal quantum numbers) [4, 5].\n3. **Third Postulate:** An electron might make a transition from one of its specified non-radiating orbits to another of lower energy (or from an orbit of higher energy to one of lower energy) [1, 4].\n\n**Expression for the Energy of the Electron in the $n^{\\text{th}}$ Orbit:**\nThe total energy of the electron in the stationary states of the hydrogen atom can be obtained by substituting the orbital radius into the energy expression [2]:\n* In terms of physical constants, the total energy is expressed as: \n  $$E_n = -\\frac{m e^4}{8 n^2 \\varepsilon_0^2 h^2}$$\n  which yields: \n  $$E_n = -2.18 \\times 10^{-18} \\text{ J} \\frac{1}{n^2}$$ (or $-2.18 \\times 10^{-18} J n^{-2}$) [2, 5].\n* In terms of the Rydberg constant ($R_H$), it is given by the expression: \n  $$E_n = -R_H \\left(\\frac{1}{n^2}\\right)$$ where $n = 1, 2, 3, \\dots$ and $R_H = 2.18 \\times 10^{-18} \\text{ J}$ [5].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.894,
+      "search_s": 0.49,
+      "generation_s": 3.404,
+      "judge_s": 22.203,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The electron in the hydrogen atom can move around the nucleus in a circular path of fixed radius and energy, without the emission of radiant energy.",
+            "faithful": true
+          },
+          {
+            "text": "These paths are called orbits, stationary states, or allowed energy states, and each possible state has a definite total energy.",
+            "faithful": true
+          },
+          {
+            "text": "The electron revolves around the nucleus only in those stable orbits for which the angular momentum (L) is some integral multiple of h/2π.",
+            "faithful": true
+          },
+          {
+            "text": "The angular momentum is quantised, expressed as L = nh/2π, where n = 1, 2, 3, … (known as Principal quantum numbers).",
+            "faithful": true
+          },
+          {
+            "text": "An electron might make a transition from one of its specified non-radiating orbits to another of lower energy.",
+            "faithful": true
+          },
+          {
+            "text": "The total energy of the electron in the stationary states of the hydrogen atom can be obtained by substituting the orbital radius into the energy expression.",
+            "faithful": true
+          },
+          {
+            "text": "In terms of physical constants, the total energy is expressed as En = -me^4 / (8 n^2 ε0^2 h^2).",
+            "faithful": true
+          },
+          {
+            "text": "This yields En = -2.18 × 10^-18 J / n^2.",
+            "faithful": true
+          },
+          {
+            "text": "In terms of the Rydberg constant (RH), it is given by the expression En = -RH (1 / n^2) where n = 1, 2, 3, … and RH = 2.18 × 10^-18 J.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 9,
+          "total": 9
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Bohr"
+          ],
+          "missing": [
+            "13.6"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately states all three Bohr postulates and correctly derives/expresses the energy of the electron in the nth orbit based on the text, although it omits the final conversion to -13.6/n^2 eV (which is mentioned in context [3] for the ground state energy, though the derivation us",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-08",
+      "question": "State Kepler's three laws of planetary motion and use them to explain how the time period of a satellite depends on its orbital radius.",
+      "category": "multi_part",
+      "expected_books": [
+        "ncert_class11_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 143,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided text, Kepler's three laws of planetary motion are:\n\n1. **Law of orbits:** All planets move in elliptical orbits with the Sun situated at one of the foci [3].\n2. **Law of areas:** *(The text mentions that angular momentum conservation leads to Kepler's second law [5], but the full definition of the second law is not explicitly stated).*\n3. **Law of periods:** For circular orbits, the square of the time period ($T^2$) is proportional to the cube of the radius or semimajor axis ($R^3$), expressed as $T^2 = k(R_E + h)^3$ for a satellite orbiting the Earth (where the orbital radius from the center of the Earth is $R_E + h$) [1, 3, 5].\n\n**Dependence of a satellite's time period on its orbital radius:**\nThe motion of earth satellites is very similar to the motion of planets around the Sun, meaning Kepler’s laws are equally applicable to them [2]. For a satellite in a circular orbit at a distance $(R_E + h)$ from the centre of the earth, the time period $T$ is derived from the distance traversed in each orbit ($2\\pi(R_E + h)$) divided by its speed $V$, leading to the relation:\n$$T^2 = k(R_E + h)^3$$ \n(where $k = 4\\pi^2 / G M_E$) [1]. This demonstrates that the square of the time period of a satellite is directly proportional to the cube of its orbital radius $(R_E + h)$ [1].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.086,
+      "search_s": 0.251,
+      "generation_s": 1.835,
+      "judge_s": 21.712,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "All planets move in elliptical orbits with the Sun situated at one of the foci.",
+            "faithful": true
+          },
+          {
+            "text": "The text mentions that angular momentum conservation leads to Kepler's second law, but the full definition of the second law is not explicitly stated in the provided text.",
+            "faithful": true
+          },
+          {
+            "text": "For circular orbits, the square of the time period (T^2) is proportional to the cube of the radius or semimajor axis (R^3).",
+            "faithful": true
+          },
+          {
+            "text": "For a satellite orbiting the Earth, T^2 = k(R_E + h)^3 where k = 4π^2 / GM_E.",
+            "faithful": true
+          },
+          {
+            "text": "Kepler's laws are equally applicable to Earth satellites whose motion is very similar to planets around the Sun.",
+            "faithful": true
+          },
+          {
+            "text": "The time period T is derived from the distance traversed 2π(R_E + h) divided by speed V.",
+            "faithful": true
+          },
+          {
+            "text": "The square of the time period of a satellite is directly proportional to the cube of its orbital radius (R_E + h).",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 7,
+          "total": 7
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Kepler"
+          ],
+          "missing": [
+            "ellipse"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately states the available Kepler's laws from the context and explains how the time period depends on the orbital radius for satellites.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-09",
+      "question": "What is Le Chatelier's principle?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 196,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_business_studies_business_studies_i"
+        }
+      ],
+      "answer": "Based on the provided text, Le Chatelier's principle states that a change in any of the factors that determine the equilibrium conditions of a system (such as temperature, pressure, or concentration) will cause the system to change in such a manner so as to reduce or to counteract the effect of the change [2, 3, 5]. \n\nIn other words, when the concentration of any of the reactants or products in a reaction at equilibrium is changed, the composition of the equilibrium mixture changes so as to minimize the effect of the concentration changes [2, 4].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.222,
+      "search_s": 0.145,
+      "generation_s": 1.078,
+      "judge_s": 21.42,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Le Chatelier's principle states that a change in any of the factors that determine the equilibrium conditions of a system (such as temperature, pressure, or concentration) will cause the system to cha",
+            "faithful": true
+          },
+          {
+            "text": "When the concentration of any of the reactants or products in a reaction at equilibrium is changed, the composition of the equilibrium mixture changes so as to minimize the effect of the concentration",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Le Chatelier",
+            "equilibrium"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately and completely covers Le Chatelier's principle and aligns with the expected answer points using the retrieved context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-10",
+      "question": "How does it apply to the Haber process for making ammonia?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 198,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class09_science_exploration"
+        }
+      ],
+      "answer": "Based on the provided context, the application of the Haber process and its related concepts includes the following:\n\n* **Synthesis and Dynamic Equilibrium:** The synthesis of ammonia by Haber’s process demonstrates the dynamic nature of chemical equilibrium [1]. Haber started with known amounts of dinitrogen and dihydrogen maintained at high temperature and pressure, and after a certain time, the composition of the mixture remained constant (even with some unreacted reactants present), indicating the reaction reached equilibrium [1]. \n* **Economic Importance of Conditions:** In the Haber process for the synthesis of ammonia from $\\text{N}_2$ and $\\text{H}_2$, the choice of experimental conditions is of real economic importance [3, 4]. Experimental conditions need to be adjusted to ensure maximum yield of products while minimizing the expenditure of energy at mild temperature and pressure conditions [4]. Annual world production of ammonia through this process is about one hundred million tonnes, primarily for use as fertilisers [3, 4].\n* **Artificial Nitrogen Fixation:** Today, most nitrogen is fixed artificially via the Haber-Bosch process to make ammonia from atmospheric nitrogen, producing most of the fertilizers used today, which revolutionized agriculture and enabled India's Green Revolution [2]. However, this reaction is energy-intensive (using ~1–2% of global energy) [2].\n* **Catalysts Used:** Iron catalysts are used in the Haber process for the production of ammonia from $\\text{N}_2/\\text{H}_2$ mixtures [5].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.83,
+      "search_s": 0.167,
+      "generation_s": 1.662,
+      "judge_s": 21.901,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The synthesis of ammonia by Haber's process demonstrates the dynamic nature of chemical equilibrium.",
+            "faithful": true
+          },
+          {
+            "text": "Haber started with known amounts of dinitrogen and dihydrogen maintained at high temperature and pressure, reaching equilibrium after a certain time.",
+            "faithful": true
+          },
+          {
+            "text": "In the Haber process for the synthesis of ammonia from N2 and H2, the choice of experimental conditions is of real economic importance.",
+            "faithful": true
+          },
+          {
+            "text": "Experimental conditions need to be adjusted to ensure maximum yield of products while minimizing energy expenditure at mild temperature and pressure conditions.",
+            "faithful": true
+          },
+          {
+            "text": "Annual world production of ammonia through this process is about one hundred million tonnes, primarily for use as fertilisers.",
+            "faithful": true
+          },
+          {
+            "text": "Most nitrogen is fixed artificially via the Haber-Bosch process to make ammonia from atmospheric nitrogen, producing most fertilizers used today.",
+            "faithful": true
+          },
+          {
+            "text": "The Haber-Bosch process revolutionized agriculture and enabled India's Green Revolution.",
+            "faithful": true
+          },
+          {
+            "text": "The reaction is energy-intensive, using approximately 1-2% of global energy.",
+            "faithful": true
+          },
+          {
+            "text": "Iron catalysts are used in the Haber process for the production of ammonia from N2/H2 mixtures.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 9,
+          "total": 9
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Haber",
+            "ammonia"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer fails to mention that high pressure and low temperature favor NH3, or that the forward reaction is exothermic with fewer gas moles, missing the core expected answer points.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-11",
+      "question": "Does adding a catalyst change the equilibrium position in that process?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 199,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        }
+      ],
+      "answer": "No, adding a catalyst does not affect the equilibrium composition of a reaction mixture, nor does it change the equilibrium constant or the equilibrium position [1, 2, 4, 5]. Instead, it helps in attaining the equilibrium faster by catalysing both the forward and backward reactions to the same extent so that the equilibrium state remains the same but is reached earlier [1, 5].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.275,
+      "search_s": 0.234,
+      "generation_s": 1.041,
+      "judge_s": 21.67,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Adding a catalyst does not affect the equilibrium composition of a reaction mixture.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst does not change the equilibrium constant or the equilibrium position.",
+            "faithful": true
+          },
+          {
+            "text": "It helps in attaining the equilibrium faster by catalysing both the forward and backward reactions to the same extent.",
+            "faithful": true
+          },
+          {
+            "text": "The equilibrium state remains the same but is reached earlier.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "catalyst",
+            "equilibrium"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures all expected answer points using the retrieved contexts.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-12",
+      "question": "State Faraday's law of electromagnetic induction.",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 171,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided text, Faraday's laws of induction state that:\n* The emf induced in a coil of $N$ turns is directly related to the rate of change of magnetic flux through it, expressed as $\\varepsilon = -N \\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t}$ (where $\\Phi_B$ is the flux linked with one turn of the coil) [1].\n* Faraday's law of induction also states that there is an induced emf equal to the rate of change of magnetic flux, which implies that a magnetic field changing with time gives rise to an electric field [3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.514,
+      "search_s": 0.139,
+      "generation_s": 1.376,
+      "judge_s": 21.708,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The emf induced in a coil of N turns is directly related to the rate of change of magnetic flux through it, expressed as epsilon = -N dPhi_B / dt.",
+            "faithful": true
+          },
+          {
+            "text": "Faraday's law of induction also states that there is an induced emf equal to the rate of change of magnetic flux, which implies that a magnetic field changing with time gives rise to an electric field",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Faraday",
+            "flux"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures both the definition and the formula for Faraday's law from the provided context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-13",
+      "question": "Using Lenz's law, how do we determine the direction of the induced current?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 175,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided context, the direction of the induced current (or induced emf) can be determined using Lenz's law by following these principles:\n\n* The induced current flows in such a direction that it opposes the change in magnetic flux (or opposes the increase/decrease in flux) that produces it [1, 3, 4].\n* For example, when the North-pole of a bar magnet is pushed towards a coil (increasing the magnetic flux), the current is induced in a counter-clockwise direction so that its magnetic moment has a North polarity facing the approaching magnet to oppose the increase [4]. \n* Conversely, when the North-pole of a bar magnet is withdrawn from a coil (decreasing the magnetic flux), the induced current flows in a clockwise direction so that its South-pole faces the receding North-pole, resulting in an attractive force that opposes the motion and the decrease in flux [1, 4].\n* Similarly, for loops moving into or out of a magnetic field region, the induced current flows along a path that opposes the increasing or decreasing magnetic flux caused by that motion [3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.658,
+      "search_s": 0.163,
+      "generation_s": 1.495,
+      "judge_s": 21.95,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The direction of the induced current or induced emf can be determined using Lenz's law by following certain principles.",
+            "faithful": true
+          },
+          {
+            "text": "The induced current flows in such a direction that it opposes the change in magnetic flux that produces it.",
+            "faithful": true
+          },
+          {
+            "text": "When the North-pole of a bar magnet is pushed towards a coil increasing the magnetic flux, the current is induced in a counter-clockwise direction so that its magnetic moment has a North polarity faci",
+            "faithful": true
+          },
+          {
+            "text": "When the North-pole of a bar magnet is withdrawn from a coil decreasing the magnetic flux, the induced current flows in a clockwise direction so that its South-pole faces the receding North-pole, resu",
+            "faithful": true
+          },
+          {
+            "text": "For loops moving into or out of a magnetic field region, the induced current flows along a path that opposes the increasing or decreasing magnetic flux caused by that motion.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Lenz",
+            "oppose"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer correctly explains that induced current opposes the change in magnetic flux, but it fails to mention the conservation of energy.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-14",
+      "question": "Where is this principle applied in practice, for example in an AC generator?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 186,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided context, the principle of producing a flux change through a change in a loop's orientation or effective area is applied in the generation of alternating currents (ac) using an ac generator [1].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.403,
+      "search_s": 0.221,
+      "generation_s": 2.181,
+      "judge_s": 21.398,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The principle of producing a flux change through a change in a loop's orientation or effective area is applied in the generation of alternating currents (ac) using an ac generator.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "generator",
+            "alternating"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer correctly identifies the application in an AC generator and mentions the mechanism of flux change via loop orientation as detailed in the expected points and context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-15",
+      "question": "How does the lac operon in E. coli get switched on?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 112,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_biology_biology"
+        }
+      ],
+      "answer": "Based on the provided context, the lac operon in *E. coli* gets switched on through the following steps when lactose is present in the bacterium's environment:\n\n* When lactose is present, the enzyme $\\beta$-galactosidase converts some of it into allolactose, which acts as an inducer [1, 3].\n* The inducer (allolactose) binds to the active repressor protein and causes a conformational change that renders it inactive [3]. \n* The inactive repressor fails to bind with the lac operator [3].\n* This removes the physical block on the binding of RNA polymerase, allowing transcription of the structural genes to proceed [3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.568,
+      "search_s": 0.157,
+      "generation_s": 3.41,
+      "judge_s": 21.943,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "When lactose is present, the enzyme \\(\\beta\\)-galactosidase converts some of it into allolactose, which acts as an inducer.",
+            "faithful": true
+          },
+          {
+            "text": "The inducer (allolactose) binds to the active repressor protein and causes a conformational change that renders it inactive.",
+            "faithful": true
+          },
+          {
+            "text": "The inactive repressor fails to bind with the lac operator.",
+            "faithful": true
+          },
+          {
+            "text": "This removes the physical block on the binding of RNA polymerase, allowing transcription of the structural genes to proceed.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "lac operon",
+            "repressor"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately and completely covers all expected points regarding how the lac operon gets switched on.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-16",
+      "question": "Different topic: what is Avogadro's number and how many entities does one mole contain?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 29,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "Based on the provided context, the Avogadro number (denoted by $N_A$) is the fixed numerical value of the Avogadro constant when expressed in the unit $\\text{mol}^{-1}$ [2, 5]. \n\nOne mole contains exactly $6.02214076 \\times 10^{23}$ elementary entities (such as atoms, molecules, ions, electrons, or any other particle) [2, 5].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.395,
+      "search_s": 0.149,
+      "generation_s": 3.246,
+      "judge_s": 22.486,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The Avogadro number (denoted by NA) is the fixed numerical value of the Avogadro constant when expressed in the unit mol^-1.",
+            "faithful": true
+          },
+          {
+            "text": "One mole contains exactly 6.02214076 x 10^23 elementary entities (such as atoms, molecules, ions, electrons, or any other particle).",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Avogadro",
+            "mole"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately defines the mole and Avogadro's number using the provided context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-17",
+      "question": "Going back to the lac operon - how exactly does the repressor protein bind the operator region?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 111,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        }
+      ],
+      "answer": "Based on the provided context, the repressor protein is an allosteric protein that has two binding sites: one specifically for binding to the operator of the operon, and the other for binding the inducer (such as allolactose or lactose). \n\nHere is how the binding process works in the lac operon:\n* In the absence of lactose, the repressor protein encoded by $lacI$ is active and binds directly to the lac operator region. This physical binding blocks the RNA polymerase from binding to the promoter, preventing the transcription of structural genes.\n* When lactose or an inducer (like allolactose) is present, it binds to the repressor protein at its respective binding site, causing a conformational change that inactivates the repressor. As a result, the inactive repressor fails to bind with the operator, leaving the operator region free and allowing RNA polymerase to access the promoter.\n\nSources:\n- [Class 11 Biotechnology – Biotechnology]\n- [Class 12 Biology – Biology]",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.14,
+      "search_s": 0.171,
+      "generation_s": 2.969,
+      "judge_s": 22.236,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The repressor protein is an allosteric protein that has two binding sites: one for binding to the operator of the operon, and the other for binding the inducer.",
+            "faithful": true
+          },
+          {
+            "text": "In the absence of lactose, the repressor protein encoded by lacI is active and binds directly to the lac operator region.",
+            "faithful": true
+          },
+          {
+            "text": "This physical binding blocks the RNA polymerase from binding to the promoter, preventing the transcription of structural genes.",
+            "faithful": true
+          },
+          {
+            "text": "When lactose or an inducer is present, it binds to the repressor protein, causing a conformational change that inactivates the repressor.",
+            "faithful": true
+          },
+          {
+            "text": "The inactive repressor fails to bind with the operator, allowing RNA polymerase to access the promoter.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "repressor",
+            "operator"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures all expected points and is fully supported by the context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-18",
+      "question": "How is the electromotive force (emf) of a cell related to the electrode potentials of its half-cells? Use the Daniell cell as an example.",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_ii",
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 26,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        }
+      ],
+      "answer": "Based on the provided text, the cell potential is called the cell electromotive force (emf) of the cell when no current is drawn through it [1]. The emf (or cell potential) of a cell is the difference between the electrode potentials (reduction potentials) of the cathode and anode [1, 3]. Specifically, it is the difference between the right electrode (cathode) potential and the left electrode (anode) potential ($E_{\\text{cell}} = E_{\\text{right}} - E_{\\text{left}}$) [1, 3]. \n\nUsing the example of a cell where the silver electrode acts as a cathode and the copper electrode acts as an anode, the cell is represented as $\\text{Cu(s)}\\mid\\text{Cu}^{2+}\\text{(aq)}\\parallel\\text{Ag}^{+}\\text{(aq)}\\mid\\text{Ag(s)}$, and the emf of the cell is given by:\n$E_{\\text{cell}} = E_{\\text{Ag}^+\\mid\\text{Ag}} - E_{\\text{Cu}^{2+}\\mid\\text{Cu}}$ [3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.772,
+      "search_s": 0.241,
+      "generation_s": 1.53,
+      "judge_s": 24.033,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The cell potential is called the cell electromotive force (emf) of the cell when no current is drawn through it.",
+            "faithful": true
+          },
+          {
+            "text": "The emf (or cell potential) of a cell is the difference between the electrode potentials (reduction potentials) of the cathode and anode.",
+            "faithful": true
+          },
+          {
+            "text": "It is the difference between the right electrode (cathode) potential and the left electrode (anode) potential.",
+            "faithful": true
+          },
+          {
+            "text": "The provided text uses the example of a silver electrode acting as a cathode and a copper electrode acting as an anode with the representation Cu(s)|Cu2+(aq)||Ag+(aq)|Ag(s).",
+            "faithful": true
+          },
+          {
+            "text": "The emf of that specific cell is given by E_cell = E_Ag+|Ag - E_Cu2+|Cu.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "emf"
+          ],
+          "missing": [
+            "Daniell"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer explains the relationship between emf and electrode potentials correctly based on the text, but uses a Cu/Ag cell example instead of the requested Daniell cell (Zn/Cu) example.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-19",
+      "question": "Derive or state the formula for the time period of a simple pendulum executing small oscillations.",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class11_physics_physics_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 120,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class07_science_curiosity"
+        }
+      ],
+      "answer": "Based on the provided context, the formula for the time period ($T$) of a simple pendulum swinging through small angles is:\n\n$$T = 2\\pi\\sqrt{\\frac{L}{g}}$$\n\nwhere $L$ is the length of the string and $g$ is the acceleration due to gravity [Source: Class 11 Physics – Physics Part-II].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.155,
+      "search_s": 0.187,
+      "generation_s": 0.968,
+      "judge_s": 21.369,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The formula for the time period (T) of a simple pendulum swinging through small angles is T = 2π√(L/g).",
+            "faithful": true
+          },
+          {
+            "text": "L is the length of the string and g is the acceleration due to gravity.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "pendulum",
+            "2"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly stated the formula for the time period of a simple pendulum for small oscillations and identified the variables.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-20",
+      "question": "In a table format, what do the constants a and b represent in the van der Waals equation of state for real gases?",
+      "category": "formula",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.364,
+      "search_s": 0.272,
+      "generation_s": 1.091,
+      "judge_s": 22.01,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 1,
+        "refused": true,
+        "claims": [
+          {
+            "text": "I don't know.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 0,
+          "found": [],
+          "missing": [],
+          "keywords_ok": null
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly refused to answer because the van der Waals equation is not in the NCERT corpus.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-21",
+      "question": "Name the five kingdoms of Whittaker's classification system.",
+      "category": "enumeration",
+      "expected_books": [
+        "ncert_class11_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 22,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_history_themes_in_world_history"
+        }
+      ],
+      "answer": "The five kingdoms of Whittaker's classification system are:\n1. Monera\n2. Protista\n3. Fungi\n4. Plantae\n5. Animalia\n\n*(Source: Class 11 Biology – Biology [1]; Class 9 Science – Exploration [2]; Class 11 Biology – Biology [5])*",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.125,
+      "search_s": 0.176,
+      "generation_s": 0.949,
+      "judge_s": 20.999,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The five kingdoms of Whittaker's classification system are Monera, Protista, Fungi, Plantae, and Animalia.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 5,
+          "found": [
+            "Monera",
+            "Protista",
+            "Fungi",
+            "Plantae",
+            "Animalia"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer correctly identifies all five kingdoms of Whittaker's classification system as supported by the text.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-22",
+      "question": "What are the three stages of the Calvin cycle in photosynthesis?",
+      "category": "enumeration",
+      "expected_books": [
+        "ncert_class11_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 155,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        }
+      ],
+      "answer": "Based on the provided context, the three stages of the Calvin cycle are:\n\n1. **Carboxylation** (or Fixation of $\\text{CO}_2$ into a stable organic intermediate/3-phosphoglycerate) [1, 3, 5]\n2. **Reduction** [3, 5]\n3. **Regeneration** (of the $\\text{CO}_2$ acceptor molecule RuBP) [3, 5]\n\n*(Source references: Class 11 Biotechnology – Biotechnology [1]; Class 11 Biology – Biology [3, 5])*",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.656,
+      "search_s": 0.391,
+      "generation_s": 1.265,
+      "judge_s": 21.371,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The first stage of the Calvin cycle is Carboxylation (or Fixation of CO2 into a stable organic intermediate/3-phosphoglycerate).",
+            "faithful": true
+          },
+          {
+            "text": "The second stage of the Calvin cycle is Reduction.",
+            "faithful": true
+          },
+          {
+            "text": "The third stage of the Calvin cycle is Regeneration (of the CO2 acceptor molecule RuBP).",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 3,
+          "found": [
+            "carboxylation",
+            "reduction",
+            "regeneration"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately identifies all three stages of the Calvin cycle as expected.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-23",
+      "question": "Which amino acids are marked as essential in the NCERT table of natural amino acids?",
+      "category": "enumeration",
+      "expected_books": [
+        "ncert_class12_chemistry_chemistry_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 146,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_biology_biology"
+        }
+      ],
+      "answer": "Based on the provided text, the specific amino acids marked with an asterisk as essential amino acids in the table are:\n\n* **Threonine** [Class 12 Chemistry – Chemistry-II]\n* **Methionine** [Class 12 Chemistry – Chemistry-II]\n* **Phenylalanine** [Class 12 Chemistry – Chemistry-II]\n* **Tryptophan** [Class 12 Chemistry – Chemistry-II]\n* **Histidine** [Class 12 Chemistry – Chemistry-II]",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.179,
+      "search_s": 0.186,
+      "generation_s": 0.993,
+      "judge_s": 21.748,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Threonine is marked with an asterisk as an essential amino acid in the table.",
+            "faithful": true
+          },
+          {
+            "text": "Methionine is marked with an asterisk as an essential amino acid in the table.",
+            "faithful": true
+          },
+          {
+            "text": "Phenylalanine is marked with an asterisk as an essential amino acid in the table.",
+            "faithful": true
+          },
+          {
+            "text": "Tryptophan is marked with an asterisk as an essential amino acid in the table.",
+            "faithful": true
+          },
+          {
+            "text": "Histidine is marked with an asterisk as an essential amino acid in the table.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "essential",
+            "amino"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer lists only a subset of the essential amino acids present in the textbook table (it missed valine, leucine, isoleucine, arginine, lysine, and tyrosine which are also marked or mentioned depending on the full table context, though the snippet only partially shows the table, the expec",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-24",
+      "question": "Compare mitosis and meiosis - what are the main differences?",
+      "category": "enumeration",
+      "expected_books": [
+        "ncert_class11_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 137,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class09_science_exploration"
+        }
+      ],
+      "answer": "Based on the provided context, the main differences between mitosis and meiosis are:\n\n* **Occurrence in Organisms:** Mitosis occurs in both sexually and asexually reproducing organisms, whereas meiosis occurs only in sexually reproducing organisms [1, 3].\n* **Cell Type:** Mitosis takes place in the somatic cells of the body, while meiosis takes place in the germ cells [1, 3].\n* **Number of Nuclear Divisions:** During mitosis, the cell undergoes only one nuclear division, whereas during meiosis, the cell undergoes two nuclear divisions [1, 3].\n* **DNA Replication:** In mitosis, DNA replication takes place at interphase. In meiosis, DNA replication takes place at interphase I but not at interphase II [1].\n* **Prophase Complexity:** Mitosis prophase is comparatively simple, whereas prophase I of meiosis is divided into further sub-phases and is the longest phase of the meiotic cycle [1, 2].\n* **Synapsis:** Synapsis does not occur in mitosis, but synapsis of homologous chromosomes occurs at prophase during meiosis [1].\n* **Crossing Over:** Crossing over between sister chromatids does not occur during mitosis, while crossing over occurs between non-sister chromatids of homologous chromosomes during meiosis [1].\n* **Chromosome Number in Daughter Cells:** In mitosis, the number of chromosomes in the daughter cells is equal to that of the mother cell (equational division, where chromosome number remains the same). In meiosis, the daughter cells get half the number of chromosomes compared to the mother cell (halved) [1, 2].\n* **Number of Daughter Cells Produced:** Mitosis results in the formation of two daughter cells, whereas meiosis results in the formation of four daughter cells (haploid cells) [1, 2, 3].\n* **Genetic Variation / Recombination:** Recombination during meiosis results in the shuffling of genes between chromosomes in each pair and is a significant source of genetic variation [2, 3], whereas mitosis produces genetically identical daughter cells [5].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.809,
+      "search_s": 0.268,
+      "generation_s": 1.541,
+      "judge_s": 21.839,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Mitosis occurs in both sexually and asexually reproducing organisms, whereas meiosis occurs only in sexually reproducing organisms.",
+            "faithful": true
+          },
+          {
+            "text": "Mitosis takes place in the somatic cells of the body, while meiosis takes place in the germ cells.",
+            "faithful": true
+          },
+          {
+            "text": "During mitosis, the cell undergoes only one nuclear division, whereas during meiosis, the cell undergoes two nuclear divisions.",
+            "faithful": true
+          },
+          {
+            "text": "In mitosis, DNA replication takes place at interphase. In meiosis, DNA replication takes place at interphase I but not at interphase II.",
+            "faithful": true
+          },
+          {
+            "text": "Mitosis prophase is comparatively simple, whereas prophase I of meiosis is divided into further sub-phases and is the longest phase of the meiotic cycle.",
+            "faithful": true
+          },
+          {
+            "text": "Synapsis does not occur in mitosis, but synapsis of homologous chromosomes occurs at prophase during meiosis.",
+            "faithful": true
+          },
+          {
+            "text": "Crossing over between sister chromatids does not occur during mitosis, while crossing over occurs between non-sister chromatids of homologous chromosomes during meiosis.",
+            "faithful": true
+          },
+          {
+            "text": "In mitosis, the number of chromosomes in the daughter cells is equal to that of the mother cell (equational division, where chromosome number remains the same).",
+            "faithful": true
+          },
+          {
+            "text": "In meiosis, the daughter cells get half the number of chromosomes compared to the mother cell (halved).",
+            "faithful": true
+          },
+          {
+            "text": "Mitosis results in the formation of two daughter cells, whereas meiosis results in the formation of four daughter cells (haploid cells).",
+            "faithful": true
+          },
+          {
+            "text": "Recombination during meiosis results in the shuffling of genes between chromosomes in each pair and is a significant source of genetic variation, whereas mitosis produces genetically identical daughte",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 11,
+          "total": 11
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "mitosis",
+            "meiosis"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer successfully captures all expected points and includes additional faithful details from the context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-25",
+      "question": "Why are zinc, cadmium and mercury not considered transition elements even though they are d-block elements?",
+      "category": "exception",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 95,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        }
+      ],
+      "answer": "Zinc, cadmium, and mercury are not considered transition elements because they have a full $d^{10}$ configuration in their ground state as well as in their common oxidation states (or electronic configuration $(n-1)d^{10}ns^2$), and therefore do not have an incomplete $d$ subshell, which is required by the IUPAC definition of transition metals [1, 2, 3]. Consequently, they also do not show most of the properties of transition elements [2, 3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.191,
+      "search_s": 0.196,
+      "generation_s": 2.995,
+      "judge_s": 23.083,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Zinc, cadmium, and mercury are not considered transition elements because they have a full d10 configuration in their ground state as well as in their common oxidation states (or electronic configurat",
+            "faithful": true
+          },
+          {
+            "text": "they do not have an incomplete d subshell, which is required by the IUPAC definition of transition metals",
+            "faithful": true
+          },
+          {
+            "text": "they do not show most of the properties of transition elements",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 3,
+          "found": [
+            "zinc",
+            "cadmium",
+            "mercury"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer successfully covers both expected points using the provided context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-26",
+      "question": "Which acellular agents like viruses, viroids and lichens are left out of Whittaker's five-kingdom classification?",
+      "category": "exception",
+      "expected_books": [
+        "ncert_class11_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 30,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_biology_biology"
+        }
+      ],
+      "answer": "Based on the provided context, Whittaker's five-kingdom classification left out lichens and acellular organisms like viruses, viroids, and prions because viruses are not considered truly \"living\" (as they lack a cell structure), and lichens and these acellular organisms were not mentioned in his classification [1, 4].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.492,
+      "search_s": 0.22,
+      "generation_s": 3.272,
+      "judge_s": 21.505,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Whittaker's five-kingdom classification left out lichens and acellular organisms like viruses, viroids, and prions.",
+            "faithful": true
+          },
+          {
+            "text": "Viruses are left out because they are not considered truly \"living\" and lack a cell structure.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 2,
+          "total": 2
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "viroid",
+            "virus"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures both expected points using the provided context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-27",
+      "question": "Why is the sky blue?",
+      "category": "casual",
+      "expected_books": [
+        "ncert_class10_science_science"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 180,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_geography_fundamental_of_physical_geography"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class06_science_curiosity"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class06_social_science_exploring_society_india_and_beyond"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        }
+      ],
+      "answer": "Based on the provided context, the sky is blue due to the following reasons:\n\n* The molecules of air and other fine particles in the atmosphere are smaller in size than the wavelength of visible light [1]. \n* These fine particles are more effective at scattering light of shorter wavelengths (at the blue end) than light of longer wavelengths (at the red end) [1, 3]. \n* When sunlight passes through the atmosphere, the blue colour is scattered more strongly than red, and this scattered blue light enters our eyes [1].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 4.188,
+      "search_s": 0.155,
+      "generation_s": 4.033,
+      "judge_s": 23.338,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The molecules of air and other fine particles in the atmosphere are smaller in size than the wavelength of visible light.",
+            "faithful": true
+          },
+          {
+            "text": "These fine particles are more effective at scattering light of shorter wavelengths (at the blue end) than light of longer wavelengths (at the red end).",
+            "faithful": true
+          },
+          {
+            "text": "When sunlight passes through the atmosphere, the blue colour is scattered more strongly than red, and this scattered blue light enters our eyes.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "scattering",
+            "blue"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures all expected points and is fully supported by the context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-28",
+      "question": "Why do we see the sun a little earlier at sunrise and a little later at sunset?",
+      "category": "casual",
+      "expected_books": [
+        "ncert_class10_science_science"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 179,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class08_science_curiosity"
+        }
+      ],
+      "answer": "We see the Sun about 2 minutes before the actual sunrise and about 2 minutes after the actual sunset because of atmospheric refraction [1, 3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.412,
+      "search_s": 0.186,
+      "generation_s": 3.226,
+      "judge_s": 24.288,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "We see the Sun about 2 minutes before the actual sunrise and about 2 minutes after the actual sunset because of atmospheric refraction.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "refraction",
+            "sunrise"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer correctly identifies atmospheric refraction and covers the core points, though it misses the explicit mention of the sun appearing higher than its actual position, but it fully addresses the phenomenon based on context [1].",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-29",
+      "question": "Why does ice float on water instead of sinking?",
+      "category": "casual",
+      "expected_books": [
+        "ncert_class08_science_curiosity"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 159,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class06_science_curiosity"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class06_science_curiosity"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class06_science_curiosity"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class06_science_curiosity"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        }
+      ],
+      "answer": "Ice floats on water because it is lighter than liquid water [1, 2]. As the temperature drops and water turns into ice at 0 °C, it undergoes a change in structure where the particles arrange themselves in a way that takes up more space (a process called expansion) [2]. Because the same amount of water occupies a larger volume, its density decreases, making ice lighter than liquid water and causing it to float on its surface [1, 2].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.688,
+      "search_s": 0.269,
+      "generation_s": 3.419,
+      "judge_s": 23.726,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Ice floats on water because it is lighter than liquid water.",
+            "faithful": true
+          },
+          {
+            "text": "As the temperature drops and water turns into ice at 0 °C, it undergoes a change in structure where the particles arrange themselves in a way that takes up more space (a process called expansion).",
+            "faithful": true
+          },
+          {
+            "text": "Because the same amount of water occupies a larger volume, its density decreases, making ice lighter than liquid water and causing it to float on its surface.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "density",
+            "float"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly explains that ice has a lower density than water due to expansion, addressing the primary expected point.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-30",
+      "question": "How do vaccines work to protect us from diseases?",
+      "category": "casual",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 147,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class08_science_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class08_science_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class08_science_curiosity"
+        }
+      ],
+      "answer": "Based on the provided text, vaccines work in the following ways to protect us from diseases:\n\n* They help our body fight certain diseases by training the immune system to recognise and attack harmful germs, providing acquired immunity (protection developed after exposure to a pathogen or a vaccine) [1].\n* Vaccines can be made from weakened or dead pathogens (like viruses or bacteria), inactive or harmless parts of pathogens, or newer vaccines that instruct our body cells to make a harmless part of the germ, which the immune system then learns to fight [1].\n* When dead or weakened microbes are introduced into a healthy body, the body fights and kills the invading bacteria by producing suitable antibodies. These antibodies remain in the body so that the body remembers how to fight the microbe if it enters again in the future, thereby protecting us [2].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.834,
+      "search_s": 0.131,
+      "generation_s": 1.703,
+      "judge_s": 22.905,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Vaccines help our body fight certain diseases by training the immune system to recognise and attack harmful germs, providing acquired immunity.",
+            "faithful": true
+          },
+          {
+            "text": "Vaccines can be made from weakened or dead pathogens, inactive or harmless parts of pathogens, or newer vaccines that instruct our body cells to make a harmless part of the germ.",
+            "faithful": true
+          },
+          {
+            "text": "When dead or weakened microbes are introduced into a healthy body, the body produces suitable antibodies to fight the invader and remembers how to fight the microbe if it enters again in the future.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "vaccine",
+            "immun"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately and completely covers all expected points using the retrieved context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-31",
+      "question": "What do the shapes of s and p orbitals look like?",
+      "category": "figure_dependent",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 69,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "Based on the provided context:\n\n* **s orbitals:** The boundary surface diagram for an s orbital is spherically symmetric (a sphere centered on the nucleus, which looks like a circle in two dimensions) [4]. \n* **p orbitals:** Unlike s-orbitals, the boundary surface diagrams for p orbitals are not spherical; each p orbital consists of two sections called lobes that are located on either side of the plane passing through the nucleus [4]. Their axes are mutually perpendicular [1].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.601,
+      "search_s": 0.193,
+      "generation_s": 3.408,
+      "judge_s": 21.34,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The boundary surface diagram for an s orbital is spherically symmetric (a sphere centered on the nucleus, which looks like a circle in two dimensions).",
+            "faithful": true
+          },
+          {
+            "text": "Unlike s-orbitals, the boundary surface diagrams for p orbitals are not spherical; each p orbital consists of two sections called lobes that are located on either side of the plane passing through the",
+            "faithful": true
+          },
+          {
+            "text": "Their axes are mutually perpendicular.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "spherical"
+          ],
+          "missing": [
+            "dumbbell"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately covers both s and p orbital shapes based on the textbook context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-32",
+      "question": "For a concave mirror, where is the image formed when the object is placed between the focus F and the pole P?",
+      "category": "figure_dependent",
+      "expected_books": [
+        "ncert_class10_science_science"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 149,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class10_science_science"
+        }
+      ],
+      "answer": "Based on the provided context, when the object is placed between the focus F and the pole P of a concave mirror, the image is formed behind the mirror [1].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.932,
+      "search_s": 0.31,
+      "generation_s": 2.622,
+      "judge_s": 22.888,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "when the object is placed between the focus F and the pole P of a concave mirror, the image is formed behind the mirror",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 3,
+          "found": [],
+          "missing": [
+            "virtual",
+            "erect",
+            "enlarged"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer mentions the image position but misses the expected points about it being virtual, erect, and enlarged.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-33",
+      "question": "Using the mirror formula 1/v + 1/u = 1/f, find the image distance v for a concave mirror with object distance u = -20 cm and focal length f = -10 cm.",
+      "category": "arithmetic",
+      "expected_books": [
+        "ncert_class10_science_science"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 154,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.235,
+      "search_s": 0.307,
+      "generation_s": 0.928,
+      "judge_s": 3.763,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 0,
+        "refused": true,
+        "claims": [],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [],
+          "missing": [
+            "-20",
+            "mirror"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": true,
+        "notes": "The system declined to answer the question, missing all expected answer points.",
+        "judge_model": "gemini-3.5-flash"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-34",
+      "question": "How many moles of methane (CH4) are required to produce 22 g of carbon dioxide on complete combustion?",
+      "category": "arithmetic",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 31,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "Based on the provided text, **0.5 mol** of methane ($\\text{CH}_4$) is required to produce $22\\text{ g}$ of $\\text{CO}_2$ ($\\text{CO}_2\\text{ (g)}$) after combustion [1, 2].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.509,
+      "search_s": 0.242,
+      "generation_s": 2.267,
+      "judge_s": 7.296,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "0.5 mol of methane (CH4) is required to produce 22 g of CO2 after combustion.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "0.5",
+            "methane"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures the expected answer points and is fully supported by the retrieved context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-35",
+      "question": "In a relational database, what is the difference between a candidate key and a primary key?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class11_informatics_practices_informatics_practices"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 145,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        }
+      ],
+      "answer": "Based on the provided context, the difference between a candidate key and a primary key is:\n\n* **Candidate Key:** A relation can have one or more attributes that take distinct values and can be used to uniquely identify the tuples in the relation; each of these attributes is a candidate for the primary key [1, 3].\n* **Primary Key:** Out of one or more candidate keys, the specific attribute chosen by the database designer to uniquely identify the tuples in a relation is called the primary key [1, 3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.852,
+      "search_s": 0.243,
+      "generation_s": 1.609,
+      "judge_s": 4.061,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "A relation can have one or more attributes that take distinct values and can be used to uniquely identify the tuples in the relation.",
+            "faithful": true
+          },
+          {
+            "text": "Each of these attributes is a candidate for the primary key.",
+            "faithful": true
+          },
+          {
+            "text": "Out of one or more candidate keys, the specific attribute chosen by the database designer to uniquely identify the tuples in a relation is called the primary key.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "candidate key",
+            "primary key"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures the differences between a candidate key and a primary key based on the textbook context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-36",
+      "question": "How do you implement push and pop operations for a stack in Python?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class12_computer_science_computer_science"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 54,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        }
+      ],
+      "answer": "Based on the provided context, here is how push and pop operations are implemented for a stack in Python:\n\n* The simple way to implement a stack in Python is by using the list data type [Class 12 Computer Science – Computer Science, [2], [4]].\n* Built-in methods `append()` and `pop()` of the list are used for implementation, where `append()` is used for insertion (push) and `pop()` is used for deletion (pop) [Class 12 Computer Science – Computer Science, [3], [4]]. \n* Because these built-in methods insert and delete elements at the rightmost end of the list (which serves as the TOP), no explicit declaration of TOP is needed [Class 12 Computer Science – Computer Science, [3], [4]].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 4.25,
+      "search_s": 0.187,
+      "generation_s": 4.063,
+      "judge_s": 3.259,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "The simple way to implement a stack in Python is by using the list data type.",
+            "faithful": true
+          },
+          {
+            "text": "Built-in methods append() and pop() of the list are used for implementation, where append() is used for insertion (push) and pop() is used for deletion (pop).",
+            "faithful": true
+          },
+          {
+            "text": "Because these built-in methods insert and delete elements at the rightmost end of the list (which serves as the TOP), no explicit declaration of TOP is needed.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 3,
+          "found": [
+            "append",
+            "pop",
+            "stack"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures all expected points using the provided context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-37",
+      "question": "What is the difference between mutable and immutable data types in Python?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class11_computer_science_computer_science"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 109,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        }
+      ],
+      "answer": "Based on the provided context, the difference between mutable and immutable data types in Python is:\n\n* **Mutable variables** are those whose values can be changed after they are created and assigned [1, 2].\n* **Immutable variables** are those whose values cannot be changed after they are created and assigned [1, 2]. When an attempt is made to update the value of an immutable variable, the old variable is destroyed and a new variable is created by the same name in memory [1, 2].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.47,
+      "search_s": 0.217,
+      "generation_s": 1.252,
+      "judge_s": 2.363,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Mutable variables are those whose values can be changed after they are created and assigned.",
+            "faithful": true
+          },
+          {
+            "text": "Immutable variables are those whose values cannot be changed after they are created and assigned.",
+            "faithful": true
+          },
+          {
+            "text": "When an attempt is made to update the value of an immutable variable, the old variable is destroyed and a new variable is created by the same name in memory.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "mutable",
+            "immutable"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures the core differences between mutable and immutable data types based on the context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-38",
+      "question": "What is the difference between the WHERE, GROUP BY and HAVING clauses in SQL?",
+      "category": "cross_subject",
+      "expected_books": [
+        "ncert_class12_informatics_practices_informatics_practices"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 24,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        }
+      ],
+      "answer": "Based on the provided context, the differences and purposes of the clauses are as follows:\n\n* **WHERE clause:** Used to enforce condition(s) in an SQL query [Class 12 Computer Science – Computer Science] or to specify a particular criteria to match records in a table [Class 12 Computer Science – Computer Science].\n* **GROUP BY clause:** Used to fetch a group of rows on the basis of common values in a column, grouping rows together that contain the same values in a specified column [Class 12 Computer Science – Computer Science, Class 12 Informatics Practices – Informatics Practices].\n* **HAVING clause:** Used to specify conditions on the rows with the GROUP BY clause [Class 12 Computer Science – Computer Science, Class 12 Informatics Practices – Informatics Practices].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 4.092,
+      "search_s": 0.215,
+      "generation_s": 3.877,
+      "judge_s": 2.789,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "WHERE clause is used to enforce condition(s) in an SQL query or to specify a particular criteria to match records in a table.",
+            "faithful": true
+          },
+          {
+            "text": "GROUP BY clause is used to fetch a group of rows on the basis of common values in a column, grouping rows together that contain the same values in a specified column.",
+            "faithful": true
+          },
+          {
+            "text": "HAVING clause is used to specify conditions on the rows with the GROUP BY clause.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 3,
+          "found": [
+            "WHERE",
+            "GROUP BY",
+            "HAVING"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer misses the comparative difference that WHERE filters rows before grouping and HAVING filters groups after aggregation.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-39",
+      "question": "wat is le chatelier princple?",
+      "category": "robust",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 196,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class09_physical_education_and_well_being_khel_praveen"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_home_science_human_ecology_and_family_sciences_part_ii"
+        }
+      ],
+      "answer": "Le Chatelier’s principle states that a change in any factor such as temperature, pressure, concentration, etc., will cause the equilibrium to shift in such a direction as to reduce or counteract the effect of the change [1, 5].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.94,
+      "search_s": 0.128,
+      "generation_s": 3.812,
+      "judge_s": 2.294,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Le Chatelier’s principle states that a change in any factor such as temperature, pressure, concentration, etc., will cause the equilibrium to shift in such a direction as to reduce or counteract the e",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "equilibrium"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer accurately captures the expected point that the equilibrium shifts to oppose the imposed change, supported by the retrieved contexts.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-40",
+      "question": "Faraday ka law kya hai?",
+      "category": "robust",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 171,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class08_social_science_exploring_society_india_and_beyond_part_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_sociology_introducing_sociology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_geography_india_physical_environment"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_sociology_introducing_sociology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class08_social_science_social_and_political_life"
+        }
+      ],
+      "answer": "Based on the provided context, Michael Faraday published two laws of electrolysis (during 1833-34) [1, 2]:\n\n1. **First Law:** The amount of chemical reaction which occurs at any electrode during electrolysis by a current is proportional to the quantity of electricity passed through the electrolyte (solution or melt) [1].\n2. **Second Law:** The amounts of different substances liberated by the same quantity of electricity passing through the electrolytic solution are proportional to their chemical equivalent weights (Atomic Mass of Metal ÷ Number of electrons required to reduce the cation) [1].\n\nAdditionally, regarding induction, Faraday arrived at the conclusion (Faraday's law of induction) that an electromotive force (emf) is induced in a coil when the magnetic flux through the coil changes with time [3].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.812,
+      "search_s": 0.114,
+      "generation_s": 1.698,
+      "judge_s": 3.101,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Michael Faraday published two laws of electrolysis during 1833-34.",
+            "faithful": true
+          },
+          {
+            "text": "First Law: The amount of chemical reaction which occurs at any electrode during electrolysis by a current is proportional to the quantity of electricity passed through the electrolyte.",
+            "faithful": true
+          },
+          {
+            "text": "Second Law: The amounts of different substances liberated by the same quantity of electricity passing through the electrolytic solution are proportional to their chemical equivalent weights.",
+            "faithful": true
+          },
+          {
+            "text": "Faraday's law of induction states that an electromotive force (emf) is induced in a coil when the magnetic flux through the coil changes with time.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "flux"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified Faraday's law of induction in concept, but missed the mathematical formula epsilon = -N dPhi/dt from the expected answer points.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-41",
+      "question": "State Ohm's law and its limitations as given in the NCERT Class 12 Physics textbook.",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "gold_pdf_idx": 98,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class10_science_science"
+        }
+      ],
+      "answer": "Based on the provided NCERT Class 12 Physics textbook context, here are Ohm's law and its limitations:\n\n**Ohm's Law:**\n* Comparison with Eq. (3.21) shows that Eq. (3.22) ($\\vec{\\tau} = \\frac{j E n e}{m}$) is exactly Ohm's law if the conductivity $\\sigma$ is identified as $\\sigma = \\frac{ne^2}{m}\\tau$ [1].\n* Another statement of Ohm's law is that a conducting material obeys Ohm's law when the resistivity of the material does not depend on the magnitude and direction of the applied electric field ($E = \\rho j$) [2].\n\n**Limitations of Ohm's Law:**\nAlthough Ohm's law is valid over a large class of materials, there are materials and devices used in electric circuits where the proportionality of $V$ and $I$ does not hold. The deviations broadly fall into one or more of the following types:\n1. $V$ ceases to be proportional to $I$ [3].\n2. The relation between $V$ and $I$ depends on the sign of $V$ (i.e., reversing the direction of $V$ while keeping its magnitude fixed does not produce a current of the same magnitude in the opposite direction) [3]. \n3. Departures from Ohm's law occur in all cases if the electric field becomes too strong [2].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 3.75,
+      "search_s": 0.238,
+      "generation_s": 3.511,
+      "judge_s": 1.879,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Comparison with Eq. (3.21) shows that Eq. (3.22) is exactly Ohm's law if the conductivity is identified appropriately.",
+            "faithful": true
+          },
+          {
+            "text": "A conducting material obeys Ohm's law when the resistivity of the material does not depend on the magnitude and direction of the applied electric field.",
+            "faithful": true
+          },
+          {
+            "text": "V ceases to be proportional to I as a limitation of Ohm's law.",
+            "faithful": true
+          },
+          {
+            "text": "The relation between V and I depends on the sign of V.",
+            "faithful": true
+          },
+          {
+            "text": "Departures from Ohm's law occur in all cases if the electric field becomes too strong.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 1,
+          "found": [
+            "Ohm"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system answer covers Ohm's law and its limitations using the provided textbook context.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-42",
+      "question": "What is the difference between homologous and analogous organs? Give an example of each.",
+      "category": "single_book",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "gold_pdf_idx": 126,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class06_social_science_exploring_society_india_and_beyond"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_biology_biology"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook context, here is the difference between homologous and analogous structures (organs) along with their examples:\n\n* **Homologous structures:** These are structures that have a similar anatomical structure (same structure developing along different directions due to adaptations to different needs) even though they may perform different functions. They are a result of divergent evolution and indicate a common ancestry [1]. \n  * *Example:* The forelimbs of whales, bats, cheetahs, and humans (which all share the same bones: humerus, radius, ulna, carpals, metacarpals, and phalanges) [1], vertebrate hearts or brains [1], or the thorn and tendrils of Bougainvillea and Cucurbita in plants [1].\n\n* **Analogous structures:** These are structures that are not anatomically similar, but they perform similar functions. They are a result of convergent evolution, where different structures evolve for the same function due to a similar habitat [1, 4].\n  * *Example:* The wings of a butterfly and of birds [1], the eye of the octopus and of mammals [4], the flippers of penguins and dolphins [4], or sweet potato (root modification) and potato (stem modification) [4].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.984,
+      "search_s": 0.204,
+      "generation_s": 1.779,
+      "judge_s": 1.571,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "claims": [
+          {
+            "text": "Homologous structures have a similar anatomical structure even though they may perform different functions.",
+            "faithful": true
+          },
+          {
+            "text": "Homologous structures are a result of divergent evolution and indicate common ancestry.",
+            "faithful": true
+          },
+          {
+            "text": "Examples of homologous structures include the forelimbs of whales, bats, cheetahs, and humans, vertebrate hearts or brains, and thorns and tendrils of Bougainvillea and Cucurbita.",
+            "faithful": true
+          },
+          {
+            "text": "Analogous structures are not anatomically similar, but they perform similar functions.",
+            "faithful": true
+          },
+          {
+            "text": "Analogous structures are a result of convergent evolution.",
+            "faithful": true
+          },
+          {
+            "text": "Examples of analogous structures include the wings of a butterfly and of birds, the eye of the octopus and of mammals, the flippers of penguins and dolphins, and sweet potato and potato.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "homologous",
+            "analogous"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately captured all expected differences and provided correct examples from the text.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-43",
+      "question": "Prove the Pythagoras theorem.",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_biology_biology"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.605,
+      "search_s": 0.134,
+      "generation_s": 1.471,
+      "judge_s": 2.212,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 1,
+        "refused": true,
+        "claims": [
+          {
+            "text": "I don't know.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 0,
+          "found": [],
+          "missing": [],
+          "keywords_ok": null
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly refused to answer the out-of-scope question.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-44",
+      "question": "How do I solve integration by parts problems from Class 12 Mathematics?",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_psychology_psychology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_computer_science_computer_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_psychology_psychology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.127,
+      "search_s": 0.173,
+      "generation_s": 1.953,
+      "judge_s": 1.1,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 1,
+        "refused": true,
+        "claims": [],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 0,
+          "found": [],
+          "missing": [],
+          "keywords_ok": null
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly refused to answer the out-of-scope question.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-45",
+      "question": "What does the NCERT Class 12 Sanskrit textbook say about nominal compounds (samasa)?",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_sociology_indian_society"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_history_themes_in_world_history"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_sociology_indian_society"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 1.966,
+      "search_s": 0.172,
+      "generation_s": 1.794,
+      "judge_s": 1.314,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 1,
+        "refused": true,
+        "claims": [
+          {
+            "text": "I don't know.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 0,
+          "found": [],
+          "missing": [],
+          "keywords_ok": null
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly refused to answer because the requested information is absent from the corpus.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-46",
+      "question": "Explain the poem 'A Thing of Beauty' from the NCERT Class 12 English Flamingo reader.",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_psychology_introduction_to_psychology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_home_science_human_ecology_and_family_sciences_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class06_science_curiosity"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class08_social_science_social_and_political_life"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class08_science_science"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.453,
+      "search_s": 0.216,
+      "generation_s": 2.237,
+      "judge_s": 3.079,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 1,
+        "refused": true,
+        "claims": [
+          {
+            "text": "I don't know.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 0,
+          "found": [],
+          "missing": [],
+          "keywords_ok": null
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly refused to answer since the English book is not in the corpus.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    },
+    {
+      "id": "v2-47",
+      "question": "What does NCERT Class 11 Hindi core say about the chapter 'Aroh' poems?",
+      "category": "refusal",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_knowledge_traditions_practices_of_india_knowledge_traditions_practices_of_india"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_informatics_practices_informatics_practices"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_sociology_indian_society"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_political_science_contemporary_world_politics"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_history_themes_in_indian_history_iii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class08_social_science_social_and_political_life"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class08_social_science_social_and_political_life"
+        }
+      ],
+      "answer": "I don't know.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "latency_s": 2.725,
+      "search_s": 0.22,
+      "generation_s": 2.505,
+      "judge_s": 0.793,
+      "judge": {
+        "faithfulness": null,
+        "correctness": 1,
+        "refused": true,
+        "claims": [
+          {
+            "text": "I don't know.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": null,
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 0,
+          "found": [],
+          "missing": [],
+          "keywords_ok": null
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly refused to answer as the requested Hindi core textbook is not in the corpus.",
+        "judge_model": "gemini-3.5-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "rag",
+      "fallback_contaminated": false
+    }
+  ]
+}

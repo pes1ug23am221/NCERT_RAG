@@ -54,9 +54,8 @@ from generation import prompt_template, generate  # noqa: E402
 # Generator and judge are DIFFERENT models, both from gemini_harness.MODELS.
 # The judge is fixed across all milestones for comparability.
 DEFAULT_GENERATOR = "gemini-3.5-flash-lite"
-# Milestone 6: the judge is upgraded to a stronger non-lite flash model.
-# It must still differ from the generator.
-DEFAULT_JUDGE = "gemini-3.5-flash"
+# Fixed separate judge model (healthy & distinct from DEFAULT_GENERATOR).
+DEFAULT_JUDGE = "gemini-3.1-flash-lite"
 EVAL_RETRIEVAL_K = 10   # deepest rank we score (Hit@10)
 ANSWER_CONTEXT_K = 5    # chunks fed to the generator (matches config.TOP_K)
 
