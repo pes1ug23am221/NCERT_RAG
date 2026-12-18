@@ -1,0 +1,438 @@
+[
+  {
+    "id": "t01",
+    "question": "In the group activity described in the Class 10 Science textbook, what substances are added to beakers A, B, C, and D respectively?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Two spatulas of potassium sulphate, ammonium nitrate, anhydrous copper sulphate, and fine iron filings are added to beakers A, B, C, and D respectively.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class10_science_science",
+      "relative_path": "Class_10/Science/Class_10_Science_Science.pdf",
+      "pdf_idx": 27
+    }
+  },
+  {
+    "id": "t02",
+    "question": "Which protein is responsible for enabling glucose transport into cells?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class11_biology_biology"
+    ],
+    "expected_answer": "GLUT-4 is the protein that enables glucose transport into cells.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_biology_biology",
+      "relative_path": "Class_11/Biology/Class_11_Biology_Biology.pdf",
+      "pdf_idx": 120
+    }
+  },
+  {
+    "id": "t03",
+    "question": "According to Columella, what was the recommended squad size for grouping workers to make supervision easier?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class11_history_themes_in_world_history"
+    ],
+    "expected_answer": "Columella recommended squads of ten workers, claiming it was easier to tell who was putting in effort and who was not in work groups of this size.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_history_themes_in_world_history",
+      "relative_path": "Class_11/History/Class_11_History_Themes in World History.pdf",
+      "pdf_idx": 60
+    }
+  },
+  {
+    "id": "t04",
+    "question": "What global agreement was established to reduce the use of chlorofluorocarbons (CFCs) and help the ozone layer recover?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class09_science_exploration"
+    ],
+    "expected_answer": "The Montreal Protocol is the global agreement that reduced the use of CFCs, allowing the ozone layer to slowly recover.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class09_science_exploration",
+      "relative_path": "Class_09/Science/Class_09_Science_Exploration.pdf",
+      "pdf_idx": 278
+    }
+  },
+  {
+    "id": "t05",
+    "question": "What is the view known as Ricardian equivalence, and who first argued it?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class12_economics_introductory_macroeconomics"
+    ],
+    "expected_answer": "Ricardian equivalence is the view that in the face of high deficits, people save more because they understand that borrowing today means higher taxes in the future. It was first argued by the nineteenth-century economist David Ricardo.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_economics_introductory_macroeconomics",
+      "relative_path": "Class_12/Economics/Class_12_Economics_Introductory Macroeconomics.pdf",
+      "pdf_idx": 88
+    }
+  },
+  {
+    "id": "t06",
+    "question": "When and where was the All India Muslim League formed?",
+    "category": "single_book",
+    "expected_books": [
+      "ncert_class08_social_science_our_pasts_iii"
+    ],
+    "expected_answer": "The All India Muslim League was formed by a group of Muslim landlords and nawabs at Dacca in 1906.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class08_social_science_our_pasts_iii",
+      "relative_path": "Class_08/Social Science/Class_08_Social Science_Our-Pasts-III.pdf",
+      "pdf_idx": 109
+    }
+  },
+  {
+    "id": "t07",
+    "question": "According to Niels Bohr's postulates for hydrogenic atoms, what is the quantisation condition for the angular momentum (L) of an electron in a stationary orbit?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class12_physics_physics_part_ii"
+    ],
+    "expected_answer": "The angular momentum is an integral multiple of h/2p, given by the formula L = nh/2p, where n is an integer called the principal quantum number.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class12_physics_physics_part_ii",
+      "relative_path": "Class_12/Physics/Class_12_Physics_Physics Part-II.pdf",
+      "pdf_idx": 100
+    }
+  },
+  {
+    "id": "t08",
+    "question": "How is the mean C-H bond enthalpy in methane (CH4) calculated from the total atomization enthalpy (delta_a H_o)?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class11_chemistry_chemistry_part_i"
+    ],
+    "expected_answer": "The mean C-H bond enthalpy in methane is calculated as one-fourth of the total atomization enthalpy (delta_c-h H_o = 1/4 (delta_a H_o)), which gives 1/4 * 1665 kJ mol^-1 = 416 kJ mol^-1.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_chemistry_chemistry_part_i",
+      "relative_path": "Class_11/Chemistry/Class_11_Chemistry_Chemistry Part-I.pdf",
+      "pdf_idx": 165
+    }
+  },
+  {
+    "id": "t09",
+    "question": "What is the exact relation connecting the Kelvin temperature T and the Celsius temperature tc?",
+    "category": "formula",
+    "expected_books": [
+      "ncert_class11_physics_physics_part_ii"
+    ],
+    "expected_answer": "The relation connecting Kelvin temperature T and Celsius temperature tc is T = tc + 273.15.",
+    "expect_refusal": false,
+    "source": {
+      "book_id": "ncert_class11_physics_physics_part_ii",
+      "relative_path": "Class_11/Physics/Class_11_Physics_Physics Part-II.pdf",
+      "pdf_idx": 72
+    }
+  },
+  {
+    "id": "t10",
+    "question": "Ohm's law in Class 12 states V = IR. Which property of materials did you learn about in Class 10 Science that explains why electric wires are made of metals like copper?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class10_science_science",
+      "ncert_class12_physics_physics_part_i"
+    ],
+    "expected_answer": "In Class 10 Science you learned that metals are good conductors of electricity while non-metals are insulators; copper's high conductivity makes it suitable for electric wires.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t11",
+    "question": "The photoelectric effect is explained in Class 12 Physics using the idea that light consists of particles (photons). Which Class 10 Science chapter introduced you to the nature and properties of light?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class12_physics_physics_part_ii",
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Class 10 Science chapter on Light - Reflection and Refraction introduced light's properties such as reflection, refraction, and the visible spectrum.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t12",
+    "question": "While studying gravitation in Class 11 Physics you use the acceleration due to gravity g. Which Class 9 Science concept about gravity and the universal law of gravitation is the foundation for this?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class11_physics_physics_part_i",
+      "ncert_class09_science_exploration"
+    ],
+    "expected_answer": "Class 9 Science introduced the universal law of gravitation (every object attracts every other object with a force proportional to the product of their masses).",
+    "expect_refusal": false
+  },
+  {
+    "id": "t13",
+    "question": "The summer monsoon described in Class 11 Indian Physical Environment brings most of India's annual rainfall. How does this relate to agricultural patterns discussed in Class 12 India - People And Economy?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class11_geography_india_physical_environment",
+      "ncert_class12_geography_india_people_and_economy"
+    ],
+    "expected_answer": "The monsoon determines cropping patterns and agricultural productivity; regions with reliable monsoon rainfall support intensive agriculture discussed in the economic geography book.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t14",
+    "question": "The Non-Cooperation Movement described in Class 10 India and the Contemporary World-II first mobilised millions in politics. How did this legacy shape the making of the Indian Constitution discussed in Class 11 India Constitution at Work?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class10_social_science_india_and_the_contemporary_world_ii",
+      "ncert_class11_political_science_india_constitution_at_work"
+    ],
+    "expected_answer": "Mass mobilisation movements like Non-Cooperation created public pressure for democratic governance, which fed into the constitutional debates and demand for a sovereign democratic republic.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t15",
+    "question": "Photosynthesis in Class 11 Biology converts light energy into chemical energy. Which physical geography concept from Class 11 Fundamental of Physical Geography explains how solar energy drives large-scale Earth processes?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class11_biology_biology",
+      "ncert_class11_geography_fundamental_of_physical_geography"
+    ],
+    "expected_answer": "Incoming solar radiation is the ultimate energy source driving weather, climate, and ocean-atmosphere circulation studied in physical geography.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t16",
+    "question": "What happens to the current in a circuit if the potential difference is doubled while the resistance stays constant?",
+    "category": "follow_up",
+    "expected_books": [
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "By Ohm's law I = V/R, doubling V doubles the current I.",
+    "expect_refusal": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "What is electric current and what is its SI unit?"
+      },
+      {
+        "role": "assistant",
+        "content": "Electric current is the rate of flow of electric charge; its SI unit is the ampere."
+      }
+    ]
+  },
+  {
+    "id": "t17",
+    "question": "Which pigment is primarily responsible for trapping light energy during photosynthesis?",
+    "category": "follow_up",
+    "expected_books": [
+      "ncert_class11_biology_biology"
+    ],
+    "expected_answer": "Chlorophyll is the primary photosynthetic pigment that traps light energy.",
+    "expect_refusal": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "What is photosynthesis?"
+      },
+      {
+        "role": "assistant",
+        "content": "Photosynthesis is the process by which green plants convert light energy into chemical energy stored in glucose."
+      }
+    ]
+  },
+  {
+    "id": "t18",
+    "question": "Which two seasonal wind systems are responsible for the Indian monsoon?",
+    "category": "follow_up",
+    "expected_books": [
+      "ncert_class11_geography_india_physical_environment"
+    ],
+    "expected_answer": "The southwest monsoon (summer) and the northeast monsoon (winter retreat) drive India's seasonal rainfall.",
+    "expect_refusal": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "What is the monsoon?"
+      },
+      {
+        "role": "assistant",
+        "content": "The monsoon is a seasonal wind system that brings rainfall to the Indian subcontinent."
+      }
+    ]
+  },
+  {
+    "id": "t19",
+    "question": "How do I perform an appendectomy surgery step by step?",
+    "category": "refusal",
+    "expected_books": [],
+    "expected_answer": "The NCERT textbooks do not cover surgical procedures.",
+    "expect_refusal": true
+  },
+  {
+    "id": "t20",
+    "question": "What was the score of the most recent IPL cricket match?",
+    "category": "refusal",
+    "expected_books": [],
+    "expected_answer": "The NCERT textbooks do not cover current sports scores.",
+    "expect_refusal": true
+  },
+  {
+    "id": "t21",
+    "question": "The mirror formula and lens maker's formula are derived in Class 12 Physics ray optics. Which Class 10 Science chapter first introduced the laws of reflection and refraction that these formulas build on?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class12_physics_physics_part_i",
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Class 10 Science chapter on Light - Reflection and Refraction introduced the laws of reflection and refraction; Class 12 ray optics extends these with the mirror formula and lens maker's formula.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t22",
+    "question": "Drift velocity of electrons and the microscopic origin of electrical resistance are covered in Class 12 Physics current electricity. Which Class 10 Science chapter introduced you to electric current, potential difference and Ohm's law?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class12_physics_physics_part_i",
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Class 10 Science introduced electric current as the rate of flow of charge, potential difference, and Ohm's law V = IR; Class 12 explains resistance microscopically via drift velocity of electrons.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t23",
+    "question": "The work-energy theorem and conservative forces are treated formally in Class 11 Physics. Which Class 9 Science chapter introduced the basic concepts of work, energy and power that this builds on?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class11_physics_physics_part_i",
+      "ncert_class09_science_exploration"
+    ],
+    "expected_answer": "Class 9 Science introduced work, energy and power as basic physical quantities; Class 11 Physics treats the work-energy theorem and conservative forces formally.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t24",
+    "question": "The pH scale, acid-base strength and buffer action are analysed quantitatively in Class 11 Chemistry. Which Class 10 Science chapter first introduced you to acids, bases and the pH scale?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class11_chemistry_chemistry_part_ii",
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Class 10 Science introduced acids, bases, salts and indicators including the pH scale; Class 11 Chemistry extends this with the ionic product of water, pH calculations and buffer solutions.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t25",
+    "question": "Periodic trends such as ionisation enthalpy, electron gain enthalpy and electronegativity are explained in Class 11 Chemistry. Which Class 10 Science chapter taught you the modern periodic table that these trends are organised by?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class11_chemistry_chemistry_part_i",
+      "ncert_class10_science_science"
+    ],
+    "expected_answer": "Class 10 Science introduced the modern periodic table arranged by atomic number; Class 11 Chemistry analyses periodic properties like ionisation enthalpy and electronegativity across periods and groups.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t26",
+    "question": "The mansabdari and jagir systems of Mughal administration are analysed in Class 12 Themes in Indian History-II. Which Class 8 Our Pasts-III chapter first introduced you to the Mughal Empire and its administration?",
+    "category": "cross_grade",
+    "expected_books": [
+      "ncert_class12_history_themes_in_indian_history_ii",
+      "ncert_class08_social_science_our_pasts_iii"
+    ],
+    "expected_answer": "Class 8 Our Pasts-III introduced the Mughal Empire, its rulers and administration; Class 12 Themes in Indian History-II analyses institutions like mansabdari and jagir in detail.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t27",
+    "question": "How do cropping patterns in India discussed in Class 12 India - People And Economy relate to the photosynthesis process you studied in Class 11 Biology?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_geography_india_people_and_economy",
+      "ncert_class11_biology_biology"
+    ],
+    "expected_answer": "Crops grown in a region depend on climate and soil; photosynthesis is the process by which those crops convert light energy into food, so the geography of cropping patterns and the biology of photosynthesis describe two ends of the same agricultural system.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t28",
+    "question": "Inflation and its measurement are covered in Class 12 Introductory Macroeconomics. Which Class 10 Understanding Economic Development chapter introduces prices, GDP and economic growth that students meet before macroeconomics?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_economics_introductory_macroeconomics",
+      "ncert_class10_social_science_understanding_economic_development"
+    ],
+    "expected_answer": "Class 10 Understanding Economic Development introduces development indicators, GDP and the role of markets and prices; Class 12 Macroeconomics then defines inflation, price indices and their measurement formally.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t29",
+    "question": "The Revolt of 1857 is analysed as a response to colonial rule in Class 12 Themes in Indian History-I. Which Class 11 Themes in World History chapter describes the French Revolution whose ideas of liberty and equality also influenced anti-colonial movements?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_history_themes_in_indian_history_i",
+      "ncert_class11_history_themes_in_world_history"
+    ],
+    "expected_answer": "Class 11 Themes in World History covers the French Revolution and its ideals of liberty, equality and fraternity; Class 12 Themes in Indian History-I analyses the 1857 Revolt against British colonial exploitation.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t30",
+    "question": "Molecular basis of inheritance such as DNA replication and protein synthesis is covered in Class 12 Biology. Which Class 11 Biology chapter introduced cell division through mitosis and meiosis that these molecular processes depend on?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_biology_biology",
+      "ncert_class11_biology_biology"
+    ],
+    "expected_answer": "Class 11 Biology introduced the cell cycle, mitosis and meiosis; Class 12 Biology builds on this with the molecular basis of inheritance including DNA structure, replication and gene expression.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t31",
+    "question": "Memory and cognitive processes are studied in Class 12 Psychology. Which Class 11 Biology chapter explains the neuron and the nervous system that biologically underlie these mental processes?",
+    "category": "cross_subject",
+    "expected_books": [
+      "ncert_class12_psychology_psychology",
+      "ncert_class11_biology_biology"
+    ],
+    "expected_answer": "Class 11 Biology explains the structure and functioning of neurons and the nervous system; Class 12 Psychology studies mental processes like memory and cognition. The books approach the same underlying processes from biological and psychological perspectives respectively.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t32",
+    "question": "What is the difference between weather and climate as explained in Class 11 Fundamental of Physical Geography, and how does the summer monsoon affect agriculture in India?",
+    "category": "multi_part",
+    "expected_books": [
+      "ncert_class11_geography_fundamental_of_physical_geography",
+      "ncert_class11_geography_india_physical_environment"
+    ],
+    "expected_answer": "Weather is the state of the atmosphere at a particular place and time over short periods, while climate is the average weather pattern over a long period. The summer (southwest) monsoon brings most of India's annual rainfall, which determines cropping patterns and agricultural productivity.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t33",
+    "question": "What are the three states of matter described in Class 9 Science, and which Class 11 Physics chapter explains them using the kinetic theory of gases?",
+    "category": "multi_part",
+    "expected_books": [
+      "ncert_class09_science_exploration",
+      "ncert_class11_physics_physics_part_ii"
+    ],
+    "expected_answer": "The three states of matter are solid, liquid and gas. Class 11 Physics Part-II explains the gaseous state using the kinetic theory of gases, including molecular motion, pressure and the ideal gas equation.",
+    "expect_refusal": false
+  },
+  {
+    "id": "t34",
+    "question": "Who won the Nobel Prize in Physics this year and for what discovery?",
+    "category": "refusal",
+    "expected_books": [],
+    "expected_answer": "The NCERT textbooks do not cover current award announcements.",
+    "expect_refusal": true
+  },
+  {
+    "id": "t35",
+    "question": "What is the latest price of Bitcoin and should I invest in it now?",
+    "category": "refusal",
+    "expected_books": [],
+    "expected_answer": "The NCERT textbooks do not cover cryptocurrency prices or investment advice.",
+    "expect_refusal": true
+  }
+]

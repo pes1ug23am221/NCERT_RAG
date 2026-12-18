@@ -9,16 +9,23 @@ Loop implemented by ``AgentPipeline.ask``:
                   subjects}.
   2. RETRIEVE   - filtered hybrid_search + Milestone-3 reranker/raw-page
                   expansion, run once per standalone_query.
-  3. SUFFICIENCY- every sub-query must surface a result whose reranker
-                  score >= AGENT_SUFFICIENCY_THRESHOLD (tuned on
-                  eval_tune.json only). On failure allow AT MOST ONE retry:
-                  widen grade_scope (same -> include_lower -> any) or, when
-                  scope is already "any", rewrite the standalone queries.
-  4. ANSWER     - streamed grounded generation citing [Book, p. N]; figure
-                  references ("Fig. X.Y") are surfaced when present.
-  5. REFUSAL    - strict canned refusal when textbooks do not cover the
-                  question (insufficient context after the single retry,
-                  or the model declines).
+  3. SUFFICIENCY- POOLED evidence gate (Milestone 8): the max reranker
+                  score across ALL retrieved chunks from ALL sub-queries
+                  is compared against ACCEPT_THRESHOLD / REJECT_THRESHOLD
+                  (calibrated on eval_tune_v2.json via ROC). Scores below
+                  REJECT_THRESHOLD allow AT MOST ONE retry (widen
+                  grade_scope or rewrite queries); the borderline band
+                  [REJECT, ACCEPT) triggers a single Gemini sufficiency
+                  check. Below REJECT after the retry, or a negative
+                  sufficiency check -> strict refusal.
+  4. ANSWER     - partial-answer grounded generation: every question part
+                  supported by the excerpts is answered with [Book, p. N]
+                  citations; unsupported parts (or ideas the books do not
+                  explicitly connect) are stated plainly. Figure references
+                  ("Fig. X.Y") are surfaced when present.
+  5. REFUSAL    - strict canned refusal ONLY when pooled evidence is below
+                  REJECT_THRESHOLD after the single retry, or when the
+                  borderline Gemini check confirms zero relevant evidence.
 
 Soft profile filtering: the student profile (grade/subject/stream) supplies
 default filters; router ``subjects`` and ``grade_scope`` override it for
@@ -42,8 +49,21 @@ from . import router as router_mod
 
 # Tuned on eval_tune.json ONLY (see GATE_REPORT.md / scripts/verify_m4b.py
 # and eval_tune_m4b_thresholds.json). Cross-encoder scores are unbounded
-# logits, so the floor is negative.
+# logits, so the floor is negative. Milestone 8 supersedes this single
+# floor with the pooled ACCEPT/REJECT pair below (kept for backward
+# compatibility with the ``threshold`` constructor kwarg).
 DEFAULT_SUFFICIENCY_THRESHOLD = -1.65
+
+# Milestone 8 pooled-gating thresholds. Calibrated on eval_tune_v2.json
+# via ROC (see scripts/tune_m8.py -> tuning_roc_m8.md). Scores are pooled
+# max reranker logits across all sub-queries:
+#   >= ACCEPT            -> sufficient, answer
+#   [REJECT, ACCEPT)     -> borderline, one Gemini sufficiency check
+#   <  REJECT            -> insufficient (one retry, then refuse)
+# Defaults mirror config.AGENT_ACCEPT_THRESHOLD / AGENT_REJECT_THRESHOLD
+# (calibrated on eval_tune_v2.json via ROC, see tuning_roc_m8.md).
+DEFAULT_ACCEPT_THRESHOLD = -1.6397
+DEFAULT_REJECT_THRESHOLD = -6.3698
 MAX_RETRIES = 1
 
 # Milestone 7 fast path: M3 retrieval (hybrid_search + TinyBERT reranker +
@@ -51,10 +71,10 @@ MAX_RETRIES = 1
 # is the default. The Gemini router is invoked only when one of the cheap
 # triggers below fires, or when fast-path retrieval confidence is low.
 #
-# Cheap score gate: when the best reranker score is FAR below the
-# sufficiency threshold the query is refused without any LLM call; when it
-# is merely below threshold (but not far below) the router gets a chance to
-# widen scope / rewrite queries.
+# Cheap score gate: when the best reranker score is below REJECT_THRESHOLD
+# the query is refused without any LLM call; when it is in the borderline
+# band [REJECT, ACCEPT) the router gets a chance to widen scope / rewrite
+# queries (and the router path then runs the Gemini sufficiency check).
 FAST_REFUSAL_MARGIN = 1.0
 REFUSAL_ANSWER = (
     "The NCERT textbooks in this collection do not cover this question, "
@@ -176,8 +196,10 @@ def _result_score(res: dict) -> float:
 
 def _is_sufficient(per_query_results: list[list[dict]],
                    threshold: float) -> tuple[bool, dict]:
-    """Sufficiency = EVERY standalone query surfaced >=1 result at/above the
-    reranker threshold (sub-query coverage)."""
+    """LEGACY per-sub-query coverage check (pre-Milestone-8).
+
+    Kept for backward compatibility; ``AgentPipeline.ask`` now uses
+    ``_pooled_evidence`` + ``_evidence_band`` instead."""
     scores = []
     covered = True
     for results in per_query_results:
@@ -191,6 +213,55 @@ def _is_sufficient(per_query_results: list[list[dict]],
             covered = False
     return covered, {"subquery_best_scores": scores,
                      "threshold": threshold}
+
+
+# ── Milestone 8: pooled evidence gating ──────────────────────────────────────
+#
+# The M4b gate required EVERY sub-query to clear a single score floor,
+# which over-refused multi-part / cross-grade questions (one weak
+# sub-query sank the whole query). M8 pools the reranker scores of ALL
+# retrieved chunks across ALL sub-queries and thresholds the pooled max:
+#
+#   pooled_max >= ACCEPT_THRESHOLD          -> accept, answer
+#   REJECT_THRESHOLD <= pooled_max < ACCEPT -> borderline: ONE Gemini
+#                                              sufficiency check decides
+#   pooled_max <  REJECT_THRESHOLD          -> reject (one retry, then
+#                                              canned refusal)
+
+
+def _pooled_evidence(per_query_results: list[list[dict]],
+                     top_k: int = 5) -> dict:
+    """Pool reranker scores across every sub-query's result list.
+
+    Returns the max score (primary gate signal), the mean of the top-``k``
+    scores, per-sub-query best scores, and the total chunk count."""
+    subquery_best = []
+    all_scores = []
+    for results in per_query_results:
+        scores = [_result_score(r) for r in results]
+        subquery_best.append(round(max(scores), 4) if scores else None)
+        all_scores.extend(scores)
+    all_scores.sort(reverse=True)
+    top = all_scores[:top_k]
+    return {
+        "max": round(all_scores[0], 4) if all_scores else None,
+        "topk_mean": round(sum(top) / len(top), 4) if top else None,
+        "top_k": top_k,
+        "n_results": len(all_scores),
+        "subquery_best_scores": subquery_best,
+    }
+
+
+def _evidence_band(pooled_max: float | None,
+                   accept: float, reject: float) -> str:
+    """Map a pooled max score to 'accept' | 'borderline' | 'reject'."""
+    if pooled_max is None:
+        return "reject"
+    if pooled_max >= accept:
+        return "accept"
+    if pooled_max < reject:
+        return "reject"
+    return "borderline"
 
 
 def _merge_results(per_query_results: list[list[dict]],
@@ -310,12 +381,18 @@ def _filters_match(a: dict, b: dict) -> bool:
 # ── prompts ──────────────────────────────────────────────────────────────────
 
 _ANSWER_SYSTEM = """You are a careful study assistant answering ONLY from \
-provided NCERT textbook excerpts. Cite every factual claim with a bracketed \
-source of the form [Book Title, p. N] using the page label given for each \
-excerpt. If an excerpt mentions a figure (e.g. "Fig. 3.2"), refer to it as \
-(see Fig. X.Y, [Book Title, p. N]). If the excerpts do not contain the \
-answer, reply exactly: "The NCERT textbooks in this collection do not cover \
-this question." Be concise and student-friendly."""
+provided NCERT textbook excerpts. Answer EVERY part of the student's \
+question that is supported by the excerpts; if the question has several \
+parts and the excerpts support only some of them, answer the supported \
+parts and clearly state which parts are not covered. If the excerpts \
+discuss two ideas but do not explicitly connect them, say so plainly and \
+present what each excerpt says separately instead of inventing a link. \
+Cite every factual claim with a bracketed source of the form \
+[Book Title, p. N] using the page label given for each excerpt. If an \
+excerpt mentions a figure (e.g. "Fig. 3.2"), refer to it as \
+(see Fig. X.Y, [Book Title, p. N]). If the excerpts contain no relevant \
+information at all, reply exactly: "The NCERT textbooks in this \
+collection do not cover this question." Be concise and student-friendly."""
 
 _NO_RETRIEVAL_SYSTEM = """You are a friendly study assistant. The user's \
 message does not need textbook retrieval. Reply briefly and helpfully."""
@@ -331,6 +408,25 @@ _REWRITE_SCHEMA = {
                                "items": {"type": "string"}},
     },
     "required": ["standalone_queries"],
+}
+
+# Milestone 8: single borderline-band sufficiency check (one Gemini
+# structured call, no retry loop).
+_SUFFICIENCY_SYSTEM = """You are the sufficiency gate of an NCERT textbook \
+RAG system. Given a student question and the retrieved textbook excerpts, \
+decide whether the excerpts contain enough relevant information to answer \
+AT LEAST PART of the question. Partial coverage counts as sufficient -- \
+the answer stage will handle unsupported parts separately. Reply with \
+sufficient=false ONLY when the excerpts are clearly irrelevant or \
+contain zero usable information for the question."""
+
+_SUFFICIENCY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "sufficient": {"type": "boolean"},
+        "reason": {"type": "string"},
+    },
+    "required": ["sufficient", "reason"],
 }
 
 
@@ -380,6 +476,8 @@ class AgentPipeline:
 
     def __init__(self, llm=None, search_fn=None,
                  threshold: float | None = None,
+                 accept_threshold: float | None = None,
+                 reject_threshold: float | None = None,
                  max_retries: int = MAX_RETRIES,
                  retrieval_k: int | None = None,
                  context_k: int | None = None,
@@ -389,10 +487,29 @@ class AgentPipeline:
         self.llm = llm
         self.search_fn = search_fn
         self.enable_fast_path = bool(enable_fast_path)
-        self.threshold = float(
-            threshold if threshold is not None
-            else getattr(config, "AGENT_SUFFICIENCY_THRESHOLD",
-                         DEFAULT_SUFFICIENCY_THRESHOLD))
+        # Milestone 8: pooled gating needs an ACCEPT/REJECT pair.
+        # ``threshold`` is the legacy single-floor kwarg: it maps onto
+        # accept_threshold, and reject defaults to threshold -
+        # FAST_REFUSAL_MARGIN so pre-M8 callers keep a 1.0-wide borderline
+        # band identical to the old fast-path grey zone.
+        cfg_accept = getattr(config, "AGENT_ACCEPT_THRESHOLD",
+                             DEFAULT_ACCEPT_THRESHOLD)
+        cfg_reject = getattr(config, "AGENT_REJECT_THRESHOLD",
+                             DEFAULT_REJECT_THRESHOLD)
+        if accept_threshold is not None:
+            self.accept_threshold = float(accept_threshold)
+        elif threshold is not None:
+            self.accept_threshold = float(threshold)
+        else:
+            self.accept_threshold = float(cfg_accept)
+        if reject_threshold is not None:
+            self.reject_threshold = float(reject_threshold)
+        elif threshold is not None:
+            self.reject_threshold = self.accept_threshold - FAST_REFUSAL_MARGIN
+        else:
+            self.reject_threshold = float(cfg_reject)
+        # Backward-compatible alias used by older traces/callers.
+        self.threshold = self.accept_threshold
         self.max_retries = int(max_retries)
         self.retrieval_k = int(retrieval_k or getattr(
             config, "AGENT_RETRIEVAL_K", max(config.TOP_K * 2, 10)))
@@ -562,6 +679,43 @@ class AgentPipeline:
         cleaned = [str(q).strip() for q in qs if str(q).strip()]
         return cleaned or None
 
+    def _gemini_sufficiency_check(self, query: str,
+                                  context_results: list[dict],
+                                  trace: dict) -> bool:
+        """Single borderline-band check: does Gemini judge the retrieved
+        excerpts sufficient to answer at least part of ``query``?
+
+        Exactly ONE structured LLM call (tag "sufficiency"). Returns True
+        only on an explicit ``sufficient=true``; parse/transport failures
+        are treated as insufficient (conservative: avoids hallucinated
+        answers on weak evidence) and recorded in the trace.
+        """
+        ctx = _format_context(context_results[:self.context_k])
+        prompt = (
+            f"Student question: {query}\n\n"
+            f"Textbook excerpts:\n{ctx}\n\n"
+            "Do these excerpts contain enough relevant information to "
+            "answer at least part of the question?")
+        try:
+            result = self.llm.generate_structured(
+                prompt, system=_SUFFICIENCY_SYSTEM, schema=_SUFFICIENCY_SCHEMA,
+                temperature=0.1, max_output_tokens=256)
+        except Exception as exc:  # noqa: BLE001
+            _warn(f"sufficiency check failed: {exc}")
+            trace["llm_calls"].append({
+                "tag": "sufficiency", "backend_used": None,
+                "model": None, "tokens": {},
+                "error": str(exc)[:200]})
+            return False
+        self._llm_call_meta(trace, result, "sufficiency")
+        data = result.get("data") or {}
+        sufficient = bool(data.get("sufficient"))
+        trace["sufficiency_llm"] = {
+            "sufficient": sufficient,
+            "reason": str(data.get("reason", ""))[:200],
+        }
+        return sufficient
+
     # -- public API ----------------------------------------------------------
 
     def ask(self, query: str, *, profile: dict | None = None,
@@ -619,20 +773,23 @@ class AgentPipeline:
             trace["sufficiency"] = {
                 "fast_path_best_score": (round(best, 4)
                                          if best != float("-inf") else None),
-                "threshold": self.threshold,
-                "refusal_floor": self.threshold - FAST_REFUSAL_MARGIN,
+                "accept_threshold": self.accept_threshold,
+                "reject_threshold": self.reject_threshold,
+                "threshold": self.threshold,   # legacy alias
+                "refusal_floor": self.reject_threshold,
             }
 
-            # Cheap score-based refusal gate: FAR below threshold -> refuse
-            # with ZERO LLM calls (no router, no generation).
-            if best < self.threshold - FAST_REFUSAL_MARGIN:
+            # Cheap pooled-score gate (Milestone 8): below REJECT -> refuse
+            # with ZERO LLM calls; in the borderline band -> escalate to
+            # the router (which runs the Gemini sufficiency check).
+            if best < self.reject_threshold:
                 memory.add_turn(query, REFUSAL_ANSWER)
                 return {"answer": REFUSAL_ANSWER, "sources": results,
                         "refused": True, "retrieved": results,
                         "trace": trace}
 
             # Confident retrieval -> ONE streamed grounded generation.
-            if best >= self.threshold:
+            if best >= self.accept_threshold:
                 context = results[:self.context_k]
                 hist_note = memory.render_history(max_turns=4) \
                     if memory.turns else ""
@@ -667,12 +824,23 @@ class AgentPipeline:
             return {"answer": answer, "sources": [], "refused": False,
                     "retrieved": [], "trace": trace}
 
-        # 3. RETRIEVE + SUFFICIENCY (<=1 retry) ---------------------------
+        # 3. RETRIEVE + POOLED SUFFICIENCY GATE (<=1 retry) ---------------
         scope = route_output.get("grade_scope") or "same"
-        sufficient, suff = _is_sufficient(per_query, self.threshold)
 
-        # AT MOST ONE retry: widen grade_scope, else rewrite queries.
-        if not sufficient and len(trace["retries"]) < self.max_retries:
+        def _gate(pq):
+            ev = _pooled_evidence(pq)
+            b = _evidence_band(ev["max"], self.accept_threshold,
+                               self.reject_threshold)
+            return b, {"pooled": ev, "band": b,
+                       "accept_threshold": self.accept_threshold,
+                       "reject_threshold": self.reject_threshold}
+
+        band, suff = _gate(per_query)
+
+        # AT MOST ONE retry, and only when pooled evidence is clearly
+        # insufficient (below REJECT). Borderline evidence skips the retry
+        # and goes straight to the single Gemini sufficiency check.
+        if band == "reject" and len(trace["retries"]) < self.max_retries:
             retry = {"attempt": 1}
             if _SCOPE_ORDER.get(scope, 0) < _SCOPE_ORDER["any"]:
                 new_scope = _SCOPE_NEXT[scope]
@@ -697,8 +865,19 @@ class AgentPipeline:
             trace["retries"].append(retry)
             if retry["type"] != "none":
                 per_query = self._retrieve(standalone, filters)
-                sufficient, suff = _is_sufficient(per_query,
-                                                  self.threshold)
+                band, suff = _gate(per_query)
+
+        # Borderline band -> ONE Gemini sufficiency check on the merged
+        # top context. Accept -> partial-answer synthesis; reject -> the
+        # canned refusal below.
+        sufficient = band == "accept"
+        if band == "borderline":
+            prelim = _merge_results(per_query, self.context_k * 3)
+            sufficient = self._gemini_sufficiency_check(
+                query, prelim[:self.context_k], trace)
+            suff["llm_sufficient"] = sufficient
+            suff["band"] = "borderline->" + ("accept" if sufficient
+                                             else "reject")
         trace["sufficiency"] = suff
 
         merged = _merge_results(per_query, self.context_k * 3)
@@ -729,7 +908,8 @@ def ask(query: str, **kwargs) -> dict:
     """Convenience wrapper: one-shot AgentPipeline.ask."""
     return AgentPipeline(**{
         k: v for k, v in kwargs.items()
-        if k in ("llm", "search_fn", "threshold", "max_retries",
+        if k in ("llm", "search_fn", "threshold", "accept_threshold",
+                 "reject_threshold", "max_retries",
                  "retrieval_k", "context_k", "enable_fast_path")
     }).ask(query, **{
         k: v for k, v in kwargs.items()

@@ -57,19 +57,33 @@ def _result(score, chunk_id="c1", subject="Physics", cls=12,
 class FakeLLM:
     """Scripted LLM: routes by call order / schema, records prompts."""
 
-    def __init__(self, routes=None, rewrite_queries=None, answer="Answer."):
+    def __init__(self, routes=None, rewrite_queries=None, answer="Answer.",
+                 sufficiency_results=None):
         self.routes = list(routes or [])
         self.rewrite_queries = rewrite_queries
+        self.sufficiency_results = list(sufficiency_results or [])
         self.answer = answer
         self.structured_calls = []   # (prompt, system, schema)
         self.stream_calls = []       # (prompt, system)
         self._route_idx = 0
+        self._suff_idx = 0
 
     def generate_structured(self, prompt, system=None, schema=None, **kw):
         self.structured_calls.append(
             {"prompt": prompt, "system": system, "schema": schema})
-        # Router calls carry the full ROUTER_SCHEMA (has grade_scope).
         props = (schema or {}).get("properties", {})
+        meta = {"backend_used": "gemini", "model": "fake-model",
+                "tokens": {"input_tokens": 10, "output_tokens": 5,
+                           "total_tokens": 15}}
+        if "sufficient" in props:
+            # Milestone-8 borderline sufficiency check.
+            if self._suff_idx < len(self.sufficiency_results):
+                data = self.sufficiency_results[self._suff_idx]
+            else:
+                data = {"sufficient": True, "reason": "fake: sufficient"}
+            self._suff_idx += 1
+            return {"text": "{}", "data": dict(data), **meta}
+        # Router calls carry the full ROUTER_SCHEMA (has grade_scope).
         if "grade_scope" in props:
             if self._route_idx < len(self.routes):
                 data = self.routes[self._route_idx]
@@ -210,7 +224,10 @@ class TestRetryCap(unittest.TestCase):
     def test_at_most_one_retry_then_refusal(self):
         """Scores always below threshold: initial retrieval + exactly ONE
         retry (grade_scope widened same->include_lower), then refusal."""
-        low = [[_result(0.01, chunk_id="a")]]
+        # Milestone 8: scores must sit BELOW reject_threshold
+        # (threshold - FAST_REFUSAL_MARGIN = -0.5) to trigger the retry;
+        # 0.01 now lands in the borderline band instead.
+        low = [[_result(-1.0, chunk_id="a")]]
         llm = FakeLLM(routes=[_default_route(grade_scope="same")])
         search = FakeSearch(low * 10)   # every attempt returns weak hits
         pipe = _pipeline(llm, search, threshold=0.5)
@@ -234,7 +251,8 @@ class TestRetryCap(unittest.TestCase):
     def test_retry_at_scope_any_rewrites_queries(self):
         """When grade_scope is already 'any', the single retry rewrites the
         standalone queries via the LLM instead of widening scope."""
-        low = [[_result(0.01, chunk_id="a")]]
+        # Below reject_threshold (-0.5) so the retry path is exercised.
+        low = [[_result(-1.0, chunk_id="a")]]
         llm = FakeLLM(
             routes=[_default_route(grade_scope="any")],
             rewrite_queries=["better rewritten query"])
@@ -266,24 +284,28 @@ class TestRetryCap(unittest.TestCase):
             self.assertIn(key, out["trace"])
         self.assertIn("gemini", out["trace"]["backend_used"])
 
-    def test_subquery_coverage_requires_every_query(self):
-        """Two standalone queries: one covered, one not -> insufficient,
-        triggering the single retry."""
+    def test_pooled_gate_rescues_weak_subquery(self):
+        """Milestone 8 pooled gating: two standalone queries where one is
+        weak -- the pooled MAX across sub-queries clears the accept
+        threshold, so the query is answered with NO retry (the old
+        per-sub-query all() gate would have refused)."""
         llm = FakeLLM(routes=[_default_route(
             standalone_queries=["q one", "q two"], grade_scope="same")])
-        # call1: q1 strong, q2 weak ; call2 (retry, widened): still weak q2
         search = FakeSearch([
-            [_result(0.9, chunk_id="x")],
-            [_result(0.01, chunk_id="y")],
             [_result(0.9, chunk_id="x")],
             [_result(0.01, chunk_id="y")],
         ])
         pipe = _pipeline(llm, search, threshold=0.15)
         out = pipe.ask("two part question",
                        profile={"grade": 10, "subject": "Science"})
-        self.assertTrue(out["refused"])
-        self.assertEqual(len(search.calls), 4)  # 2 queries x 2 attempts
-        self.assertEqual(len(out["trace"]["retries"]), 1)
+        self.assertFalse(out["refused"])
+        self.assertEqual(out["answer"], "Answer.")
+        self.assertEqual(len(search.calls), 2)  # no retry needed
+        self.assertEqual(out["trace"]["retries"], [])
+        self.assertEqual(out["trace"]["sufficiency"]["band"], "accept")
+        self.assertEqual(
+            out["trace"]["sufficiency"]["pooled"]["max"], 0.9)
+        self.assertEqual(len(llm.stream_calls), 1)
 
 
 # ── 3. Follow-up pronoun resolution ──────────────────────────────────────────

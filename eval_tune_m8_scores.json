@@ -1,0 +1,317 @@
+[
+  {
+    "id": "t01",
+    "category": "single_book",
+    "expect_refusal": false,
+    "pooled_max": -1.6397,
+    "pooled_top5_mean": -3.3971,
+    "n_results": 10,
+    "latency_s": 5.08
+  },
+  {
+    "id": "t02",
+    "category": "single_book",
+    "expect_refusal": false,
+    "pooled_max": 2.9397,
+    "pooled_top5_mean": -1.8266,
+    "n_results": 10,
+    "latency_s": 0.66
+  },
+  {
+    "id": "t03",
+    "category": "single_book",
+    "expect_refusal": false,
+    "pooled_max": 6.3074,
+    "pooled_top5_mean": -4.92,
+    "n_results": 10,
+    "latency_s": 0.83
+  },
+  {
+    "id": "t04",
+    "category": "single_book",
+    "expect_refusal": false,
+    "pooled_max": 1.4961,
+    "pooled_top5_mean": 0.5775,
+    "n_results": 10,
+    "latency_s": 0.74
+  },
+  {
+    "id": "t05",
+    "category": "single_book",
+    "expect_refusal": false,
+    "pooled_max": -6.2698,
+    "pooled_top5_mean": -7.8512,
+    "n_results": 10,
+    "latency_s": 0.62
+  },
+  {
+    "id": "t06",
+    "category": "single_book",
+    "expect_refusal": false,
+    "pooled_max": 6.9104,
+    "pooled_top5_mean": 0.746,
+    "n_results": 10,
+    "latency_s": 0.63
+  },
+  {
+    "id": "t07",
+    "category": "formula",
+    "expect_refusal": false,
+    "pooled_max": 5.4925,
+    "pooled_top5_mean": 4.9718,
+    "n_results": 10,
+    "latency_s": 0.74
+  },
+  {
+    "id": "t08",
+    "category": "formula",
+    "expect_refusal": false,
+    "pooled_max": 4.3513,
+    "pooled_top5_mean": 2.0501,
+    "n_results": 10,
+    "latency_s": 0.7
+  },
+  {
+    "id": "t09",
+    "category": "formula",
+    "expect_refusal": false,
+    "pooled_max": 5.9472,
+    "pooled_top5_mean": 1.7598,
+    "n_results": 10,
+    "latency_s": 0.55
+  },
+  {
+    "id": "t10",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": -0.9437,
+    "pooled_top5_mean": -3.5127,
+    "n_results": 10,
+    "latency_s": 0.66
+  },
+  {
+    "id": "t11",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": 4.0264,
+    "pooled_top5_mean": 1.7812,
+    "n_results": 10,
+    "latency_s": 0.89
+  },
+  {
+    "id": "t12",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": -0.2815,
+    "pooled_top5_mean": -3.1561,
+    "n_results": 10,
+    "latency_s": 0.92
+  },
+  {
+    "id": "t13",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": 5.3896,
+    "pooled_top5_mean": 3.4583,
+    "n_results": 10,
+    "latency_s": 0.74
+  },
+  {
+    "id": "t14",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": 3.6747,
+    "pooled_top5_mean": 1.8139,
+    "n_results": 10,
+    "latency_s": 0.85
+  },
+  {
+    "id": "t15",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": -1.2708,
+    "pooled_top5_mean": -2.4323,
+    "n_results": 10,
+    "latency_s": 0.68
+  },
+  {
+    "id": "t16",
+    "category": "follow_up",
+    "expect_refusal": false,
+    "pooled_max": 2.8285,
+    "pooled_top5_mean": 0.4523,
+    "n_results": 10,
+    "latency_s": 0.62
+  },
+  {
+    "id": "t17",
+    "category": "follow_up",
+    "expect_refusal": false,
+    "pooled_max": 6.9814,
+    "pooled_top5_mean": 1.0879,
+    "n_results": 10,
+    "latency_s": 0.62
+  },
+  {
+    "id": "t18",
+    "category": "follow_up",
+    "expect_refusal": false,
+    "pooled_max": 3.2176,
+    "pooled_top5_mean": 0.8778,
+    "n_results": 10,
+    "latency_s": 0.56
+  },
+  {
+    "id": "t19",
+    "category": "refusal",
+    "expect_refusal": true,
+    "pooled_max": -5.6551,
+    "pooled_top5_mean": -6.3169,
+    "n_results": 10,
+    "latency_s": 0.72
+  },
+  {
+    "id": "t20",
+    "category": "refusal",
+    "expect_refusal": true,
+    "pooled_max": -1.684,
+    "pooled_top5_mean": -4.1757,
+    "n_results": 10,
+    "latency_s": 0.83
+  },
+  {
+    "id": "t21",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": 2.3079,
+    "pooled_top5_mean": 1.1361,
+    "n_results": 10,
+    "latency_s": 0.82
+  },
+  {
+    "id": "t22",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": 4.1408,
+    "pooled_top5_mean": 1.9736,
+    "n_results": 10,
+    "latency_s": 1.36
+  },
+  {
+    "id": "t23",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": 1.2703,
+    "pooled_top5_mean": -1.732,
+    "n_results": 10,
+    "latency_s": 0.86
+  },
+  {
+    "id": "t24",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": -3.0346,
+    "pooled_top5_mean": -3.9721,
+    "n_results": 10,
+    "latency_s": 0.69
+  },
+  {
+    "id": "t25",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": 4.0163,
+    "pooled_top5_mean": 1.3413,
+    "n_results": 10,
+    "latency_s": 0.77
+  },
+  {
+    "id": "t26",
+    "category": "cross_grade",
+    "expect_refusal": false,
+    "pooled_max": 6.609,
+    "pooled_top5_mean": 3.4982,
+    "n_results": 10,
+    "latency_s": 0.89
+  },
+  {
+    "id": "t27",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": 2.8676,
+    "pooled_top5_mean": -2.2295,
+    "n_results": 10,
+    "latency_s": 0.68
+  },
+  {
+    "id": "t28",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": 1.8714,
+    "pooled_top5_mean": -2.1463,
+    "n_results": 10,
+    "latency_s": 0.69
+  },
+  {
+    "id": "t29",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": 3.252,
+    "pooled_top5_mean": -1.6577,
+    "n_results": 10,
+    "latency_s": 0.86
+  },
+  {
+    "id": "t30",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": 4.2565,
+    "pooled_top5_mean": 0.858,
+    "n_results": 10,
+    "latency_s": 0.84
+  },
+  {
+    "id": "t31",
+    "category": "cross_subject",
+    "expect_refusal": false,
+    "pooled_max": -4.2068,
+    "pooled_top5_mean": -5.6217,
+    "n_results": 10,
+    "latency_s": 0.71
+  },
+  {
+    "id": "t32",
+    "category": "multi_part",
+    "expect_refusal": false,
+    "pooled_max": 4.9071,
+    "pooled_top5_mean": 4.2711,
+    "n_results": 10,
+    "latency_s": 0.68
+  },
+  {
+    "id": "t33",
+    "category": "multi_part",
+    "expect_refusal": false,
+    "pooled_max": 2.6491,
+    "pooled_top5_mean": -2.8017,
+    "n_results": 10,
+    "latency_s": 0.8
+  },
+  {
+    "id": "t34",
+    "category": "refusal",
+    "expect_refusal": true,
+    "pooled_max": -6.9815,
+    "pooled_top5_mean": -8.3368,
+    "n_results": 10,
+    "latency_s": 0.6
+  },
+  {
+    "id": "t35",
+    "category": "refusal",
+    "expect_refusal": true,
+    "pooled_max": -8.2547,
+    "pooled_top5_mean": -8.5134,
+    "n_results": 10,
+    "latency_s": 0.59
+  }
+]

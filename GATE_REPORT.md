@@ -1,157 +1,183 @@
-# GATE REPORT — Milestone 7: Fast Path, Router Triggers & Failover Cap
+# GATE REPORT — Milestone 8: Pooled Gating & Partial-Answer Synthesis
 
-Branch: `milestone-7` (from `milestone-6` @ `1d0f85e`)
-Date: 2026-12-16
-Code: `agent/pipeline.py`, `agent/llm_client.py`,
-`tests/test_agent_m4b.py`, `tests/test_fast_path_m7.py`,
-`scripts/verify_m7.py`
-Gate command: `python scripts/verify_m7.py`
+Branch: `milestone-8` (from `milestone-7` @ `959b402`)
+Date: 2026-12-18
+Code: `agent/pipeline.py`, `config.py`, `eval_tune_v2.json`,
+`eval_tune_m8_scores.json`, `tuning_roc_m8.md`,
+`tests/test_gating_m8.py`, `tests/test_agent_m4b.py`,
+`tests/test_fast_path_m7.py`, `scripts/tune_m8.py`,
+`scripts/verify_m8.py`
+Gate command: `python scripts/verify_m8.py`
 Exit code: **0** — ALL CHECKS PASSED.
 
 ## What was done
 
-1. **M3 fast path is now the default (`agent/pipeline.py`)** —
-   `AgentPipeline.ask` runs M3 retrieval (hybrid_search + TinyBERT
-   reranker + verbatim page expansion) on the RAW query with
-   profile-default filters, then makes ONE streamed grounded generation.
-   The Gemini router is invoked only when a cheap trigger fires:
-   (a) `follow_up` — non-empty `SessionMemory` + short/elliptical query;
-   (b) `multi_part` — multiple `?`, comparison/difference markers, or an
-   `and`-joined question; (c) `cross_grade` — explicit other-class intent;
-   (d) `low_confidence` — best fast-path reranker score below the
-   sufficiency threshold (but not far below). Conversational
-   greetings bypass retrieval entirely.
-2. **Cheap score gates** — a top score `>= threshold` answers directly;
-   `threshold - FAST_REFUSAL_MARGIN (1.0) <= best < threshold` escalates
-   to the router; `best < threshold - 1.0` (or empty results) refuses
-   with ZERO LLM calls.
-3. **Speculative parallel retrieval** — when the router IS invoked, a
-   raw-query M3 search runs concurrently with the router call and is
-   reused iff `standalone_queries == [raw_query]` and the filters match
-   (`trace["speculative_reused"]`); low-confidence escalation hands its
-   already-computed retrieval to the router path.
-4. **<=10s failover cap (`agent/llm_client.py`)** — per-call retry
-   sleeping is bounded by `FAILOVER_WAIT_BUDGET_S = 10.0`: pool-cooldown
-   waits that exceed the remaining budget are skipped, 5xx/timeout
-   retries use short exponential backoff (`FAILOVER_BACKOFF_BASE_S=1.0`,
-   `MAX=3.0`, jitter 0.5s) instead of the harness 15s/30s/60s ladder, and
-   the call fails over to the next key/model when the budget is spent.
-5. **Tests** — `tests/test_fast_path_m7.py` (15 cases, fully mocked):
-   fast-path bypass with exactly 1 LLM call, all four router triggers,
-   speculative reuse/discard, zero-LLM-call cheap refusal, and the
-   deterministic-clock failover-cap tests. `tests/test_agent_m4b.py`
-   now passes `enable_fast_path=False` so the M4b router-path tests keep
-   exercising the router deterministically.
-6. **`scripts/verify_m7.py`** — gate: M0 SHA-256 hashes, M7 unit tests +
-   full suite (M2-M6 regression), live in-process smoke test, clean git
-   status.
+1. **`eval_tune_v2.json` (35 queries)** — the 20 `eval_tune.json`
+   entries plus 15 new ones: 8 cross-grade, 5 cross-subject, 2
+   multi-part answerable queries and 2 out-of-corpus refusals, all
+   grounded in real books from `data/metadata.json` (76-book corpus,
+   ZERO Maths). `eval_test.json` was never touched (verified
+   byte-identical to `milestone-7`).
+2. **Pooled evidence gate (`agent/pipeline.py`)** — the per-sub-query
+   `all(scores) >= -1.65` cutoff is replaced by `_pooled_evidence()`:
+   the max `rerank_score` across ALL retrieved chunks from ALL
+   sub-queries (plus a top-5 mean diagnostic) is mapped by
+   `_evidence_band()` to `accept` / `borderline` / `reject` against
+   `ACCEPT_THRESHOLD` / `REJECT_THRESHOLD`.
+3. **ROC calibration (`scripts/tune_m8.py` -> `tuning_roc_m8.md`)** —
+   pooled-max scores for all 35 tune queries (31 answerable, 4
+   refusal): ACCEPT = **-1.6397** (Youden J = 0.9032, TPR = 0.9032,
+   FPR = 0.0); REJECT = **-6.3698** (keeps TPR = 1.0 — every
+   answerable query scores above it). The overlap region
+   (-6.27 .. -1.64) contains both answerable and refusal queries, so
+   the borderline band [-6.3698, -1.6397) routes to ONE Gemini
+   structured sufficiency check (`_SUFFICIENCY_SCHEMA`, tag
+   `sufficiency`); failures count as insufficient. Wired into
+   `config.py` as `AGENT_ACCEPT_THRESHOLD` / `AGENT_REJECT_THRESHOLD`.
+4. **Partial-answer synthesis** — `_ANSWER_SYSTEM` now instructs the
+   generator to answer EVERY supported part with `[Book, p. N]`
+   citations, state plainly when the books do not explicitly connect
+   two ideas (presenting each side separately), and reserve the canned
+   refusal for zero-evidence cases. Canned `REFUSAL_ANSWER` is now
+   emitted only below REJECT after the single retry, or on a negative
+   borderline check.
+5. **Fast path** — the cheap M7 gate now uses the same pair: best score
+   `>= ACCEPT` answers directly, `< REJECT` refuses with zero LLM
+   calls, borderline escalates to the router (which runs the Gemini
+   check). Legacy `threshold=` kwarg maps to accept with
+   `reject = threshold - FAST_REFUSAL_MARGIN` for backward
+   compatibility.
+6. **Tests** — `tests/test_gating_m8.py` (11 cases): pooled max across
+   sub-queries, band boundaries, borderline LLM check
+   (sufficient/insufficient/failure), partial-answer prompt contents.
+   `tests/test_agent_m4b.py` FakeLLM learned the sufficiency schema;
+   three tests updated for pooled/borderline semantics (weak scores
+   moved below the reject floor; the old all() coverage test became a
+   pooled-rescue test). `tests/test_fast_path_m7.py` low-confidence
+   test updated: borderline reuse now ends in the sufficiency check.
 
-## Gate results (`scripts/verify_m7.py`, exit 0)
+## Gate results (`scripts/verify_m8.py`, exit 0)
 
-- SHA-256 of `index.faiss` / `bm25_index.json`: **unchanged vs M0**
-  (`bc257472...`, `0d50c74c...`).
-- Unit tests: `tests.test_fast_path_m7` **15/15 OK**; full suite
-  `unittest discover tests` **76/76 OK** (includes M2-M6 regression).
-- Live smoke test (real FAISS+BM25+TinyBERT indices, real Gemini):
-  - Q1 `"What is Ohm's law?"` -> `path=fast`, `llm_calls=1`
-    (tag=answer, `gemini-3.5-flash-lite`), answer-stream **TTFT 1.800s
-    < 4.0s**, not refused.
-  - Q2 `"What is Ohm's law? How does it differ from Kirchhoff's circuit
-    laws?"` -> `path=router`, `router_triggers=['multi_part']`, a
-    `route`-tagged Gemini llm_call ran (router split it into two
-    standalone queries; the pipeline then legitimately refused on
-    insufficient context, so no answer call — expected behaviour).
-- git status: only expected M7 deliverables plus the two pre-existing
-  untracked docs (`delegation_v2.md`, `EVAL_REPORT_FOR_CLAUDE.md`).
+- Index SHA-256 unchanged vs M0 for `index.faiss` and
+  `bm25_index.json`.
+- `tests.test_gating_m8`: 11/11 pass; full `unittest discover`: 87/87
+  pass (M2-M7 regression included).
+- `tuning_roc_m8.md` present with ROC table + chosen thresholds;
+  `eval_tune_m8_scores.json` has all 35 rows; `eval_tune_v2.json`
+  has 35 unique entries, 4 refusals, zero Maths books;
+  `eval_test.json` byte-identical to milestone-7.
+- Pipeline defaults resolve to the calibrated config thresholds;
+  borderline band and partial-answer prompt verified in code.
+- `git status` clean: only expected M8 files plus the two
+  pre-existing untracked docs.
 
-## Raw gate output (`scripts/verify_m7.py`, exit 0)
+## Raw gate output (`scripts/verify_m8.py`, exit 0)
 
 ```
 ==============================================================
-  MILESTONE 7 VERIFICATION GATE
+  MILESTONE 8 VERIFICATION GATE
   repo: D:\a
-  python: 3.12.4 (C:\Users\purus\AppData\Local\Programs\Python\Python312\python.exe)
+  python: 3.12.4 (D:\a\.venv\Scripts\python.exe)
 ==============================================================
-[INFO] GEMINI_HARNESS_STATE_DIR -> C:\Users\purus\AppData\Local\Temp\m7_harness_state_qnbr8hf5 (d:/abc read-only)
 
 === 1. INDEX SHA-256 vs MILESTONE-0 BASELINE ===
 [ OK ] faiss_store/index.faiss sha256=bc2574724caee6dbfe0f4cb8f75329469e1fddf107c7482b33228928660f3e5f (unchanged vs M0)
 [ OK ] bm25_search/bm25_index.json sha256=0d50c74c6792c8bc9cf603bb7cb6ec57ecc0c49c9d4ea547680a187da8b83f08 (unchanged vs M0)
 
-=== 2a. UNIT TESTS: tests.test_fast_path_m7 ===
-[INFO] $ ...\python.exe -m unittest tests.test_fast_path_m7 -v
-    (15 tests, all ok -- fast-path bypass, 4 router triggers,
-     speculative reuse x3, cheap refusal gate x3, failover cap x2)
+=== 2a. UNIT TESTS: tests.test_gating_m8 ===
+[INFO] $ D:\a\.venv\Scripts\python.exe -m unittest tests.test_gating_m8 -v
+    [WARN] sufficiency check failed: gemini down
+
+    test_borderline_check_failure_is_conservative (tests.test_gating_m8.TestBorderlineSufficiencyCheck.test_borderline_check_failure_is_conservative)
+    A raising sufficiency call counts as insufficient. ... ok
+    test_borderline_insufficient_refuses (tests.test_gating_m8.TestBorderlineSufficiencyCheck.test_borderline_insufficient_refuses) ... ok
+    test_borderline_sufficient_answers_with_one_llm_check (tests.test_gating_m8.TestBorderlineSufficiencyCheck.test_borderline_sufficient_answers_with_one_llm_check) ... ok
+    test_answer_system_prompt_is_partial_answer (tests.test_gating_m8.TestPartialAnswerPrompt.test_answer_system_prompt_is_partial_answer) ... ok
+    test_streamed_answer_uses_partial_prompt (tests.test_gating_m8.TestPartialAnswerPrompt.test_streamed_answer_uses_partial_prompt) ... ok
+    test_empty_results_give_none_max (tests.test_gating_m8.TestPooledEvidence.test_empty_results_give_none_max) ... ok
+    test_evidence_band_boundaries (tests.test_gating_m8.TestPooledEvidence.test_evidence_band_boundaries) ... ok
+    test_pooled_max_across_subqueries (tests.test_gating_m8.TestPooledEvidence.test_pooled_max_across_subqueries) ... ok
+    test_all_weak_subqueries_retry_once_then_refuse (tests.test_gating_m8.TestPooledGating.test_all_weak_subqueries_retry_once_then_refuse) ... ok
+    test_legacy_threshold_kwarg_keeps_binary_band (tests.test_gating_m8.TestPooledGating.test_legacy_threshold_kwarg_keeps_binary_band)
+    threshold=0.5 -> accept 0.5, reject -0.5 (threshold - margin); ... ok
+    test_one_strong_subquery_rescues_weak_sibling (tests.test_gating_m8.TestPooledGating.test_one_strong_subquery_rescues_weak_sibling)
+    Old all() gate refused when ANY sub-query was weak; pooled max ... ok
+
     ----------------------------------------------------------------------
-    Ran 15 tests in 0.036s
+    Ran 11 tests in 0.003s
+
     OK
-[ OK ] tests.test_fast_path_m7 passed
+[ OK ] tests.test_gating_m8 passed
 
 === 2b. UNIT TESTS: full suite (unittest discover) ===
-[INFO] $ ...\python.exe -m unittest discover tests
+[INFO] $ D:\a\.venv\Scripts\python.exe -m unittest discover tests
+      [503] key0[...ke-key] model=m-lite attempt=1/3 sleeping 1.2s
+      [503] key0[...ke-key] model=m-lite attempt=2/3 sleeping 2.1s
+      [503] key0[...ke-key] model=m-lite attempt=3/3 failover budget exhausted -> next model
+    [WARN] sufficiency check failed: gemini down
     [RERANK] loaded cross-encoder 'cross-encoder/ms-marco-TinyBERT-L-2-v2' on CPU (max_length=512)
+
+    ...................................................................................Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+    Loading weights:   0%|          | 0/41 [00:00<?, ?it/s]
+    Loading weights: 100%|??????????| 41/41 [00:00<00:00, 4947.39it/s]
+    ....
     ----------------------------------------------------------------------
-    Ran 76 tests in 64.286s
+    Ran 87 tests in 28.265s
+
     OK
-[ OK ] full unit test suite passed (incl. M2-M6 regression)
+[ OK ] full unit test suite passed (incl. M2-M7 regression)
 
-=== 3. LIVE SMOKE TEST (real indices + LLM backends) ===
-[INDEX] Loading existing FAISS semantic index...
-  FAISS index loaded.
-[INDEX] Loading existing BM25 keyword index...
-  BM25 index loaded.
-[ OK ] indices loaded
-[RERANK] loaded cross-encoder 'cross-encoder/ms-marco-TinyBERT-L-2-v2' on CPU (max_length=512)
-[ OK ] cross-encoder reranker warm-loaded
-  Q1 (fast path expected): What is Ohm's law?
-    path=fast triggers=[] llm_calls=1 refused=False
-    llm_call tag=answer backend=gemini model=gemini-3.5-flash-lite ttft_s=1.8 tokens=3476
-    answer (head): Ohm's law states that the potential difference, $V$, across the ends of a given metallic wire in an electric circuit is directly proportional to the current flo
-[ OK ] Q1 used fast path with exactly 1 LLM call
-[ OK ] Q1 answer TTFT 1.800s < 4.0s
-[ OK ] Q1 served by Gemini backend(s): ['gemini']
-  Q2 (router expected): What is Ohm's law? How does it differ from Kirchhoff's circuit laws?
-  [503] key1[...kej8fA] model=gemini-3.5-flash-lite attempt=1/3 sleeping 1.1s
-    path=router triggers=['multi_part'] llm_calls=1 refused=True
-    llm_call tag=route backend=gemini model=None ttft_s=None tokens=864
-    router_output: {'needs_retrieval': True, 'standalone_queries': ["Ohm's law definition and formula", "Difference between Ohm's law and Kirchhoff's circuit laws"], 'grade_scope': 'include_lower', 'subjects': ['Physics', 'Science']}
-    answer (head): The NCERT textbooks in this collection do not cover this question, so I cannot answer it from the provided context.
-[ OK ] Q2 triggered the router (triggers=['multi_part'], llm_calls=1, route_backend=['gemini'])
+=== 3. CALIBRATION ARTIFACTS + EVAL-SET INTEGRITY ===
+[ OK ] tuning_roc_m8.md present with thresholds + ROC table
+[ OK ] eval_tune_m8_scores.json has 35 scored queries
+[ OK ] eval_tune_v2.json: 35 unique entries (4 expect_refusal)
+[ OK ] eval_tune_v2.json: zero Maths expected_books
+[INFO] $ git show milestone-7:eval_test.json
+[INFO] $ git hash-object eval_test.json
+[INFO] $ git rev-parse milestone-7:eval_test.json
+[ OK ] eval_test.json identical to milestone-7 (untouched)
 
-=== 4. GIT STATUS (expected M7 files only) ===
-[ OK ] git status clean: 7 path(s), all expected M7 deliverables or pre-existing untracked docs
+=== 4. PIPELINE WIRING SANITY ===
+[ OK ] default thresholds accept=-1.6397 reject=-6.3698 (match config)
+[ OK ] borderline Gemini sufficiency schema wired
+[ OK ] partial-answer synthesis prompt wired
+[ OK ] _pooled_evidence pools across sub-queries
+[ OK ] borderline band maps correctly with calibrated thresholds
+
+=== 5. GIT STATUS (expected M8 files only) ===
+[ OK ] git status clean: 12 path(s), all expected M8 deliverables or pre-existing untracked docs
     - EVAL_REPORT_FOR_CLAUDE.md (pre-existing untracked)
-    - agent/llm_client.py
     - agent/pipeline.py
+    - config.py
     - delegation_v2.md (pre-existing untracked)
-    - scripts/verify_m7.py
+    - eval_tune_m8_scores.json
+    - eval_tune_v2.json
+    - scripts/tune_m8.py
+    - scripts/verify_m8.py
     - tests/test_agent_m4b.py
     - tests/test_fast_path_m7.py
+    - tests/test_gating_m8.py
+    - tuning_roc_m8.md
 
 ==============================================================
   RESULT: ALL CHECKS PASSED
 ==============================================================
 ```
 
-Full untruncated output: `verify_m7.log`. (Unit-test stderr noise from
-the mocked m4a/m7 suites, the TinyBERT load warning and one transient
-Gemini `[503]` retry line are expected and were trimmed above; the log
-has them verbatim.)
-
 ## Notes / scope boundaries
 
-- TTFT variance: an earlier identical run measured Q1 TTFT **6.975s**
-  (transient Gemini latency; the answer was still produced correctly)
-  and failed the <4s gate; the recorded passing run measured **1.800s**.
-  TTFT is live-network dependent — the gate measures the answer stream's
-  request-to-first-delta time on `gemini-3.5-flash-lite`.
-- Q2's refusal is legitimate pipeline behaviour: the router rewrote the
-  question into two standalone queries, retrieval stayed below the
-  sufficiency threshold after the single allowed retry, and the strict
-  canned refusal was returned — the gate asserts the router fired
-  (`path=router`, known trigger, `route` llm_call), not that an answer
-  was produced.
-- No retrieval/index code was touched; `index.faiss` and
-  `bm25_index.json` are byte-identical to M0 (SHA-256 verified).
-- `delegation_v2.md` and `EVAL_REPORT_FOR_CLAUDE.md` were already
-  untracked before M7 and are intentionally left uncommitted.
+- The ROC shows the pooled-max score alone does NOT perfectly separate
+  the classes: the weakest answerable query (t05, -6.27) overlaps the
+  refusal band, and the strongest refusal (t20, -1.68) sits inside the
+  borderline band. This overlap is exactly what the borderline Gemini
+  sufficiency check is for; ACCEPT was chosen at FPR = 0 (no refusal
+  auto-accepted) and REJECT at TPR = 1.0 (no answerable query auto-
+  refused), maximising recall on the accept side to fix the M4b
+  over-refusal defect.
+- Calibration used the raw question as a single sub-query proxy;
+  `_pooled_evidence` pools identically once the router splits
+  multi-part queries, so the semantics carry over.
+- `AGENT_SUFFICIENCY_THRESHOLD` (-1.65) is retained in config for
+  backward compatibility; the pipeline now reads the ACCEPT/REJECT pair.
+- Milestone 9 (sealed 45-query benchmark) was NOT started.

@@ -198,9 +198,10 @@ class TestSpeculativeReuse(unittest.TestCase):
 
         self.assertIn("low_confidence", out["trace"]["router_triggers"])
         self.assertTrue(out["trace"]["speculative_reused"])
-        # fast-path search + ONE retry retrieve (widened scope, still weak
-        # scripted data is avoided by returning 'high' on the retry).
-        self.assertEqual(len(search.calls), 2)
+        # Milestone 8: the reused single-query retrieval scores 0.05, which
+        # lands in the borderline band -> ONE Gemini sufficiency check
+        # (fake returns sufficient=true) instead of the old retry path.
+        self.assertEqual(len(search.calls), 1)
         self.assertEqual(search.calls[0]["query"], query)
         self.assertFalse(out["refused"])
 
