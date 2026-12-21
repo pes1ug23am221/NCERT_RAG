@@ -719,6 +719,7 @@ class AgentPipeline:
         }
         self._llm_call_meta(trace, {
             "backend_used": route_output.get("router_backend", "gemini"),
+            "model": route_output.get("router_model"),
             "tokens": route_output.get("router_tokens", {}),
         }, "route")
 
@@ -770,6 +771,7 @@ class AgentPipeline:
         import time as _time
         parts: list[str] = []
         done: dict = {}
+        stream_error: dict | None = None
         stream_t0 = _time.time()
         first_delta_t = None
         # M11: the 12-page verbatim context needs a larger prompt budget
@@ -789,16 +791,74 @@ class AgentPipeline:
                     on_delta(event.get("text", ""))
             elif etype == "done":
                 done = event
+            elif etype == "error":
+                # M14: never silently drop a stream error (it used to
+                # return the partial text as a complete answer).
+                stream_error = event
         stream_end = _time.time()
-        if not done:
-            done = {"backend_used": "unknown", "tokens": {}}
-        text = "".join(parts) or done.get("text", "")
+        text = "".join(parts) or (done or {}).get("text", "")
+        finish = (done or {}).get("finish_reason")
+        problem = None
+        if stream_error is not None:
+            problem = f"stream error: {stream_error.get('error')}"
+        elif not done:
+            problem = "stream ended without a done event"
+        elif finish and finish != "STOP":
+            problem = f"finishReason={finish}"
         extra = {
             "ttft_s": (round(first_delta_t - stream_t0, 3)
                        if first_delta_t is not None else None),
             "stream_s": round(stream_end - stream_t0, 3),
+            "finish_reason": finish,
         }
+        if problem is not None:
+            text, done = self._recover_answer(
+                prompt, system, stream_kwargs, problem, finish,
+                had_text=bool(parts), on_delta=on_delta)
+            extra["stream_problem"] = problem
+            extra["retried"] = True
+            extra["finish_reason"] = done.get("finish_reason")
+        if not done:
+            done = {"backend_used": "unknown", "tokens": {}}
         self._llm_call_meta(trace, done, tag, extra=extra)
+        return text, done
+
+    def _recover_answer(self, prompt: str, system: str, stream_kwargs: dict,
+                        problem: str, finish, *, had_text: bool,
+                        on_delta=None) -> tuple[str, dict]:
+        """M14: regenerate an interrupted/truncated answer ONCE with a
+        buffered (non-streamed) Gemini call. Raises RuntimeError when the
+        retry also fails -- a half answer is never returned as complete."""
+        gen = getattr(self.llm, "generate", None)
+        if gen is None:
+            raise RuntimeError(f"answer generation failed ({problem}); "
+                               "no buffered retry available")
+        kwargs = dict(stream_kwargs)
+        if finish == "MAX_TOKENS":
+            kwargs["max_output_tokens"] = int(
+                kwargs.get("max_output_tokens", 2048)) * 2
+        print(f"  [answer] {problem} -> regenerating (buffered)", flush=True)
+        try:
+            res = gen(prompt, system=system, **kwargs)
+        except Exception as exc:  # noqa: BLE001
+            raise RuntimeError(
+                f"answer generation failed ({problem}); retry failed: "
+                f"{exc}") from exc
+        text = (res.get("text") or "").strip()
+        if not text:
+            raise RuntimeError(
+                f"answer generation failed ({problem}); empty retry")
+        if on_delta:
+            if had_text:
+                on_delta("\n\n[connection interrupted - full answer below]\n\n")
+            on_delta(text)
+        done = {
+            "type": "done", "text": text,
+            "backend_used": res.get("backend_used"),
+            "model": res.get("model"),
+            "tokens": res.get("tokens", {}),
+            "finish_reason": res.get("finish_reason"),
+        }
         return text, done
 
     # -- public API ----------------------------------------------------------

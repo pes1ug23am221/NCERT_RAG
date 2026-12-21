@@ -298,30 +298,92 @@ def hybrid_search(
 
 # ── query ─────────────────────────────────────────────────────────────────────
 
+def _history_parts(history):
+    """M14: render chat history for the simple (reranked) pipeline.
+
+    ``history`` is a list of ``{"role": "user"|"assistant", "content": str}``.
+    Returns ``(retrieval_prefix, prompt_prefix)``: retrieval uses only the
+    prior STUDENT turns (short, keyword-dense); the answer prompt gets the
+    transcript with assistant turns clipped to 600 chars.
+    """
+    if not history:
+        return "", ""
+    user_turns, lines = [], []
+    for h in history:
+        role = str(h.get("role", "")).lower()
+        content = str(h.get("content", "")).strip()
+        if not content:
+            continue
+        if role == "user":
+            user_turns.append(content)
+            lines.append(f"Student: {content}")
+        elif role == "assistant":
+            lines.append(f"Assistant: {content[:600]}")
+    retrieval_prefix = (" ".join(user_turns[-2:]) + " ") if user_turns else ""
+    prompt_prefix = (("Conversation so far:\n" + "\n".join(lines[-6:])
+                      + "\n\nCurrent question: ") if lines else "")
+    return retrieval_prefix, prompt_prefix
+
+
+def _generate_rag_answer(prompt: str) -> dict:
+    """M14: generate via Gemini (config.RAG_BACKEND == "gemini", default)
+    or the legacy local LM Studio model ("local")."""
+    if getattr(config, "RAG_BACKEND", "gemini") == "local":
+        return {"text": generate.generate_answer(prompt),
+                "backend_used": "lm_studio", "model": config.LLM_MODEL_NAME,
+                "finish_reason": None}
+    from agent import llm_client
+    res = llm_client.generate(
+        prompt, temperature=0.2,
+        max_output_tokens=int(getattr(config, "RAG_MAX_OUTPUT_TOKENS", 2048)),
+        token_budget=int(getattr(config, "ANSWER_TOKEN_BUDGET", 40000)))
+    if res.get("finish_reason") == "MAX_TOKENS":
+        res = llm_client.generate(
+            prompt, temperature=0.2,
+            max_output_tokens=2 * int(getattr(
+                config, "RAG_MAX_OUTPUT_TOKENS", 2048)),
+            token_budget=int(getattr(config, "ANSWER_TOKEN_BUDGET", 40000)))
+    return res
+
+
 def rag_query(
     query: str,
     k: int = None,
     mode: str = None,
     alpha: float = None,
     filters: dict = None,
+    history: list = None,
+    include_meta: bool = False,
 ) -> dict:
     """Answer *query* and return a dict with ``answer``, ``sources``, ``query``.
 
     ``filters`` is optional and backward-compatible: omitting it preserves
     the Milestone-1 behaviour exactly.
+
+    M14: generation uses Gemini by default (``config.RAG_BACKEND``); the
+    optional ``history`` list (role/content dicts) makes follow-up
+    questions work. Return keys stay exact (``answer``, ``sources``,
+    ``query``, ``search_mode``) unless ``include_meta=True``, which adds
+    ``backend_used``, ``model``, and ``finish_reason``.
     """
     k = k or config.TOP_K
     search_mode = mode or config.DEFAULT_SEARCH_MODE
-    retrieved = hybrid_search(query, k=k, mode=search_mode, alpha=alpha,
-                              filters=filters)
-    prompt = prompt_template.build_prompt(query, retrieved)
-    answer = generate.generate_answer(prompt)
-    return {
-        "answer": answer,
+    retr_prefix, prompt_prefix = _history_parts(history)
+    retrieved = hybrid_search(retr_prefix + query, k=k, mode=search_mode,
+                              alpha=alpha, filters=filters)
+    prompt = prompt_template.build_prompt(prompt_prefix + query, retrieved)
+    gen = _generate_rag_answer(prompt)
+    out = {
+        "answer": gen.get("text", ""),
         "sources": retrieved,
         "query": query,
         "search_mode": search_mode,
     }
+    if include_meta:
+        out["backend_used"] = gen.get("backend_used")
+        out["model"] = gen.get("model")
+        out["finish_reason"] = gen.get("finish_reason")
+    return out
 
 
 def list_available_models():

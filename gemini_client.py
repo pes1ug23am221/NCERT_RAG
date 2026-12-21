@@ -31,10 +31,14 @@ PREFERRED_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-
 
 
 def _model_order(preferred_model: str, models: list) -> list:
-    """[preferred] + remaining PREFERRED_MODELS + the rest of ``models``."""
+    """[preferred] + remaining PREFERRED_MODELS + the rest of ``models``.
+
+    M14: Gemma models are dropped from failover (leaked reasoning text);
+    they are only used when explicitly requested as ``preferred_model``."""
     ordered = [preferred_model]
     ordered += [m for m in PREFERRED_MODELS if m != preferred_model]
-    ordered += [m for m in models if m not in ordered]
+    ordered += [m for m in models
+                if m not in ordered and not str(m).startswith("gemma")]
     return ordered
 
 
@@ -51,6 +55,11 @@ FAILOVER_WAIT_BUDGET_S = 10.0
 FAILOVER_BACKOFF_BASE_S = 1.0
 FAILOVER_BACKOFF_MAX_S = 3.0
 FAILOVER_BACKOFF_JITTER_S = 0.5
+
+# Milestone 14: one bounded retry round of the whole model list when every
+# model fails (503 storm), mirroring agent/llm_client.py.
+STORM_RETRY_ROUNDS = 1
+STORM_BACKOFF_S = 6.0
 
 
 def _failover_sleep(seconds: float, deadline: float) -> bool:
@@ -90,8 +99,9 @@ def _load_harness():
 
 def _call_model(api_key: str, model: str, prompt: str,
                 temperature: float, max_output_tokens: int,
-                json_mode: bool) -> tuple[str, int]:
-    """Single generateContent call with a custom payload. Returns (text, tokens)."""
+                json_mode: bool) -> tuple[str, int, str | None]:
+    """Single generateContent call with a custom payload.
+    Returns (text, tokens, finish_reason)."""
     gh = _harness
     url = f"{gh.API_BASE}/{model}:generateContent?key={api_key}"
     gen_config = {
@@ -122,7 +132,7 @@ def _call_model(api_key: str, model: str, prompt: str,
         finish = candidates[0].get("finishReason", "UNKNOWN") if candidates else "NONE"
         raise RuntimeError(f"empty generateContent text (finishReason={finish})")
     tokens = body.get("usageMetadata", {}).get("totalTokenCount", 0)
-    return text, int(tokens)
+    return text, int(tokens), candidates[0].get("finishReason")
 
 
 def gemini_generate(prompt: str, preferred_model: str,
@@ -130,6 +140,33 @@ def gemini_generate(prompt: str, preferred_model: str,
                     max_output_tokens: int = 1024,
                     json_mode: bool = False,
                     max_rotations: int = 24) -> dict:
+    """Generate text via the Gemini pool with a custom prompt.
+
+    Returns dict: {"text", "model", "tokens", "finish_reason"}.
+    M14: when every model fails, waits STORM_BACKOFF_S and retries the
+    whole model list once before raising RuntimeError.
+    """
+    last_exc = None
+    for rnd in range(STORM_RETRY_ROUNDS + 1):
+        try:
+            return _gemini_generate_once(
+                prompt, preferred_model, temperature, max_output_tokens,
+                json_mode, max_rotations)
+        except RuntimeError as exc:
+            last_exc = exc
+            if rnd < STORM_RETRY_ROUNDS:
+                print(f"  [storm] all Gemini models failed "
+                      f"({str(exc)[:120]}); retrying in "
+                      f"{STORM_BACKOFF_S:.0f}s", flush=True)
+                time.sleep(STORM_BACKOFF_S)
+    raise last_exc
+
+
+def _gemini_generate_once(prompt: str, preferred_model: str,
+                          temperature: float = 0.2,
+                          max_output_tokens: int = 1024,
+                          json_mode: bool = False,
+                          max_rotations: int = 24) -> dict:
     """Generate text via the Gemini pool with a custom prompt.
 
     Tries ``preferred_model`` first, then the remaining MODELS in order as
@@ -167,7 +204,7 @@ def gemini_generate(prompt: str, preferred_model: str,
                 if wait >= 5.0:
                     print(f"  [wait] {wait:4.1f}s  {lim.label} model={model}", flush=True)
             try:
-                text, tokens = _call_model(
+                text, tokens, finish = _call_model(
                     lim.key, model, prompt, temperature, max_output_tokens, json_mode
                 )
             except urllib.error.HTTPError as exc:
@@ -255,7 +292,11 @@ def gemini_generate(prompt: str, preferred_model: str,
                 continue
 
             lim.record_success(model, tokens)
-            return {"text": text, "model": model, "tokens": tokens}
+            if finish and finish != "STOP":
+                print(f"  [finish] model={model} finishReason={finish}",
+                      flush=True)
+            return {"text": text, "model": model, "tokens": tokens,
+                    "finish_reason": finish}
 
     raise RuntimeError(f"gemini_generate failed for all models: {last_exc}")
 

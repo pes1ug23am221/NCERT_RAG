@@ -353,7 +353,9 @@ def generate_answer_gemini(prompt, model):
 
 
 def generate_answer_with_fallback(prompt, model):
-    """Try Gemini; on failure fall back to local LM Studio (flagged).
+    """Try Gemini; on failure fall back to local LM Studio (flagged) ONLY
+    when config.ALLOW_LOCAL_LLM_FALLBACK is True (M14 default: False ->
+    the Gemini error is raised instead).
     Returns (answer, backend, model_used, total_tokens)."""
     try:
         text, used, tokens = generate_answer_gemini(prompt, model)
@@ -361,6 +363,10 @@ def generate_answer_with_fallback(prompt, model):
             return text, "gemini", used, tokens
         raise RuntimeError("empty Gemini response")
     except Exception as exc:
+        if not getattr(config, "ALLOW_LOCAL_LLM_FALLBACK", False):
+            raise RuntimeError(
+                f"Gemini generation failed and local fallback is "
+                f"disabled: {exc}") from exc
         _warn(f"Gemini generation failed ({exc}); falling back to LM Studio")
         return (generate.generate_answer(prompt), "lm_studio_fallback",
                 "local", 0)

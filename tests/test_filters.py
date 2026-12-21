@@ -207,7 +207,12 @@ class TestHybridAndRagQuery(FilterTestBase):
     def test_rag_query_backward_compatible(self):
         self._patch_embed()
         generate.generate_answer = lambda prompt: "mock answer"
-        out = rag_pipeline.rag_query("What is photosynthesis?")
+        old_backend = config.RAG_BACKEND
+        config.RAG_BACKEND = "local"
+        try:
+            out = rag_pipeline.rag_query("What is photosynthesis?")
+        finally:
+            config.RAG_BACKEND = old_backend
         self.assertEqual(set(out.keys()),
                          {"answer", "sources", "query", "search_mode"})
         self.assertEqual(out["answer"], "mock answer")
@@ -217,9 +222,14 @@ class TestHybridAndRagQuery(FilterTestBase):
     def test_rag_query_with_filters(self):
         self._patch_embed()
         generate.generate_answer = lambda prompt: "mock answer"
-        out = rag_pipeline.rag_query(
-            "What is photosynthesis?", k=4,
-            filters={"subject": "Biology"})
+        old_backend = config.RAG_BACKEND
+        config.RAG_BACKEND = "local"
+        try:
+            out = rag_pipeline.rag_query(
+                "What is photosynthesis?", k=4,
+                filters={"subject": "Biology"})
+        finally:
+            config.RAG_BACKEND = old_backend
         self.assertEqual(len(out["sources"]), 4)
         self.assertTrue(
             all(s["subject"] == "Biology" for s in out["sources"]))

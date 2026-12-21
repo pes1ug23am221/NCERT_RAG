@@ -198,7 +198,9 @@ class Test429Rotation(AgentM4aTestBase):
 
     def test_all_keys_exhausted_falls_back(self):
         llm_client._pool = FakePool([FakeNoKeysAvailable("daily quota spent")])
-        with mock.patch.object(llm_client, "_call_api") as call_api, \
+        import config
+        with mock.patch.object(config, "ALLOW_LOCAL_LLM_FALLBACK", True), \
+             mock.patch.object(llm_client, "_call_api") as call_api, \
              mock.patch.object(llm_client, "_lm_studio_chat",
                                return_value=("local answer",
                                              {"input_tokens": 5,
@@ -256,8 +258,10 @@ class TestLocalFallback(AgentM4aTestBase):
             raise _http_error(503, b"backend unavailable")
 
         llm_client._harness = FakeHarness
+        import config
         # 503s exhaust MAX_RETRIES quickly with tiny backoff
-        with mock.patch.object(llm_client, "_call_api",
+        with mock.patch.object(config, "ALLOW_LOCAL_LLM_FALLBACK", True), \
+             mock.patch.object(llm_client, "_call_api",
                                side_effect=always_fail), \
              mock.patch.object(llm_client, "_lm_studio_chat",
                                return_value=("local text",
@@ -271,7 +275,9 @@ class TestLocalFallback(AgentM4aTestBase):
 
     def test_structured_fallback_parses_local_json(self):
         llm_client._pool = FakePool([FakeNoKeysAvailable("exhausted")])
-        with mock.patch.object(
+        import config
+        with mock.patch.object(config, "ALLOW_LOCAL_LLM_FALLBACK", True), \
+             mock.patch.object(
                 llm_client, "_lm_studio_chat",
                 return_value=('{"ok": true}',
                               {"input_tokens": 1, "output_tokens": 1,

@@ -104,5 +104,15 @@ LLM_MODEL_NAME        = os.getenv("LM_STUDIO_LLM_MODEL", "qwen/qwen3-4b")
 MAX_TOKENS_RESPONSE   = 512
 PROMPT_TEMPLATE_PATH  = None   # defined in generation/prompt_template.py
 
+# ---- Milestone 14: Gemini-only generation ----
+# When False (default) NO chat/LLM generation ever falls back to the local
+# LM Studio model: Gemini failures raise GeminiUnavailable instead.
+# LM Studio is still used for query EMBEDDINGS (required by index.faiss).
+ALLOW_LOCAL_LLM_FALLBACK = os.getenv(
+    "ALLOW_LOCAL_LLM_FALLBACK", "0").strip().lower() in {"1", "true", "yes"}
+# Backend used by rag_pipeline.rag_query(): "gemini" (default) or "local".
+RAG_BACKEND = os.getenv("RAG_BACKEND", "gemini").strip().lower()
+RAG_MAX_OUTPUT_TOKENS = 2048
+
 # ---- Eval ----
 EVAL_TOP_K = 5

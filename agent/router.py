@@ -268,6 +268,7 @@ def route(query: str, *, memory: SessionMemory | None = None,
         temperature=0.1, max_output_tokens=512)
     route_dict = _normalise_route(result.get("data") or {}, query)
     route_dict["router_backend"] = result.get("backend_used", "gemini")
+    route_dict["router_model"] = result.get("model")
     route_dict["router_tokens"] = result.get("tokens", {})
     # Keep the rolling summary fresh for the next turn.
     if memory is not None and route_dict.get("summary"):

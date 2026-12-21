@@ -1,0 +1,716 @@
+{
+  "summary": {
+    "agent_turns_total": 30,
+    "agent_ok": 30,
+    "agent_explicit_errors": 0,
+    "bad_finish_reason": 0,
+    "short_non_refusal": 0,
+    "non_gemini_backends": 0,
+    "gemma_used": 0,
+    "stream_recoveries_retried": 1
+  },
+  "agent": [
+    {
+      "id": "v3-076",
+      "turn": 0,
+      "question": "Give the three sectors of the economy with examples.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1493,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "ks, schools, hospitals, and airports [Class 6 Exploring Society India and Beyond, p. 201].",
+      "seconds": 12.5
+    },
+    {
+      "id": "v3-080",
+      "turn": 0,
+      "question": "What are the major soil types of India?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1025,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": " / Class 8 Resource And Development(Geography), p. 12 / Class 10 Contemporary India, p. 6]",
+      "seconds": 9.7
+    },
+    {
+      "id": "v3-045",
+      "turn": 0,
+      "question": "What is ecological succession?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 474,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": " more complex plant and animal communities until a stable climax community is established.",
+      "seconds": 5.7
+    },
+    {
+      "id": "v3-057",
+      "turn": 0,
+      "question": "What is the law of radioactive decay and the relation between half-life and decay constant?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1094,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "lf-life to the decay constant are not covered in the NCERT textbooks in this collection).*",
+      "seconds": 9.6
+    },
+    {
+      "id": "v3-062",
+      "turn": 0,
+      "question": "What is the escape velocity from the Earth's surface in terms of g and R?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 299,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "vity ($g$) and the radius of the Earth ($R$) is given by the formula:\n$$v_e = \\sqrt{2gR}$$",
+      "seconds": 11.3
+    },
+    {
+      "id": "v3-105",
+      "turn": 0,
+      "question": "How do learning and socialisation differ in explaining how people acquire behaviour?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 3752,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "l isolation, and the acceptance of societal roles and labels [Class 12 Psychology, p. 75].",
+      "seconds": 13.3
+    },
+    {
+      "id": "v3-107",
+      "turn": 0,
+      "question": "What does Le Chatelier's principle state?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 298,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "s to reduce or to counteract the effect of the change [Class 11 Chemistry Part-I, p. 185].",
+      "seconds": 6.7
+    },
+    {
+      "id": "v3-107",
+      "turn": 1,
+      "question": "Why does that happen when the pressure is increased?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 991,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "unaffected by changes in pressure [Class 8 Curiosity, p. 147; Class 12 Chemistry-I, p. 6].",
+      "seconds": 4.5
+    },
+    {
+      "id": "v3-106",
+      "turn": 0,
+      "question": "What does Le Chatelier's principle state?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 558,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "o as to minimize the effect of concentration changes\" [Class 11 Chemistry Part-I, p. 185].",
+      "seconds": 6.2
+    },
+    {
+      "id": "v3-141",
+      "turn": 0,
+      "question": "What does NCERT Class 12 Physics say about Bell's inequality and quantum entanglement?",
+      "expect_refusal": true,
+      "ok": true,
+      "len": 928,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": " non-local and that local hidden-variable theories cannot fully explain quantum mechanics.",
+      "seconds": 13.5
+    },
+    {
+      "id": "v3-126",
+      "turn": 0,
+      "question": "bro how does the heart pump blood, like what are the chambers",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 3342,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "the ventricles as they relax [Class 9 Khel Praveen, p. 50, Class 11 Biology, p. 199, 200].",
+      "seconds": 8.2
+    },
+    {
+      "id": "v3-121",
+      "turn": 0,
+      "question": "Two point charges of 2 uC and 3 uC are 0.3 m apart in vacuum. What is the force between them?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1200,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": " sign).\n\n**Sources:**\n- [Class 12 Physics Part-I, p. 7]\n- [Class 12 Physics Part-I, p. 38]",
+      "seconds": 8.3
+    },
+    {
+      "id": "v3-098",
+      "turn": 0,
+      "question": "How does the greenhouse effect connect with threats to biodiversity and ecosystems?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1695,
+      "finish_reason": "STOP",
+      "retried": true,
+      "stream_problem": "stream error: in-band stream error 503 UNAVAILABLE after 522 chars",
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "11 Fundamental of Physical Geography, p. 96; Class 11 India: Physical Environment, p. 40].",
+      "seconds": 12.9
+    },
+    {
+      "id": "new_hinglish",
+      "turn": 0,
+      "question": "photosynthesis kya hota hai aur kaha hota hai plant me?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1656,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "carbon reactions) to synthesize sugar, which forms starch [Class 11 Biology, p. 136, 151].",
+      "seconds": 6.5
+    },
+    {
+      "id": "new_typo",
+      "turn": 0,
+      "question": "wat is the diffrence betwen mitosis and meosis",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 2608,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": " the formation of four daughter cells [Class 1, p. 131, Class 5, p. 134, Class 7, p. 129].",
+      "seconds": 4.7
+    },
+    {
+      "id": "new_followup",
+      "turn": 0,
+      "question": "Who was Mahatma Gandhi and what was the Non-Cooperation Movement?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 4320,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "in Indian History-III, p. 291; Class 8 Exploring Society India and Beyond Part-II, p. 64].",
+      "seconds": 7.9
+    },
+    {
+      "id": "new_followup",
+      "turn": 1,
+      "question": "Why did he call it off?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1474,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "ass 8 Our-Pasts-III, p. 103], [Class 8 Exploring Society India and Beyond Part-II, p. 64].",
+      "seconds": 4.6
+    },
+    {
+      "id": "new_offtopic",
+      "turn": 0,
+      "question": "What is the best smartphone to buy in 2026?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 557,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "tech review websites, consumer reports, and expert comparisons for the latest 2026 models.",
+      "seconds": 4.2
+    },
+    {
+      "id": "new_grade6",
+      "turn": 0,
+      "question": "What are the different types of motion?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1109,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "e the object repeats its path after a fixed interval of time [Class 6 Curiosity, p. 94].)*",
+      "seconds": 6.1
+    },
+    {
+      "id": "new_enum_long",
+      "turn": 0,
+      "question": "List all the fundamental rights in the Indian Constitution and explain each briefly.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 2604,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "*(Covered under Article 32 [Class 8 Exploring Society India and Beyond Part-II, p. 147]).*",
+      "seconds": 4.2
+    },
+    {
+      "id": "enum_01",
+      "turn": 0,
+      "question": "List the five kingdoms in Whittaker's classification and briefly describe each.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 3112,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "how elaborate sensory and neuromotor mechanisms in higher forms [Class 11 Biology, p. 19].",
+      "seconds": 6.5
+    },
+    {
+      "id": "enum_02",
+      "turn": 0,
+      "question": "What are the main functions of the Reserve Bank of India?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 2374,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "es the nature of lending to various sectors [Class 11 Indian Economic Development, p. 41].",
+      "seconds": 9.5
+    },
+    {
+      "id": "enum_03",
+      "turn": 0,
+      "question": "List the key differences between metals and non-metals with examples.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 3817,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "s 2 [sic - Class 7 Curiosity], p. 54, Class 8 Curiosity, p. 123, Class 10 Science, p. 39].",
+      "seconds": 9.8
+    },
+    {
+      "id": "enum_04",
+      "turn": 0,
+      "question": "What are the major causes of the Revolt of 1857?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 2663,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": " the flashpoint of the greased cartridges [Class 12 Themes in Indian History-III, p. 269].",
+      "seconds": 8.2
+    },
+    {
+      "id": "enum_05",
+      "turn": 0,
+      "question": "Name the different layers of the Earth's atmosphere and describe each.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 3981,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "ts are present are extremely rarefied [Class 11 Fundamental of Physical Geography, p. 66].",
+      "seconds": 7.6
+    },
+    {
+      "id": "enum_06",
+      "turn": 0,
+      "question": "What are the main functions of blood in the human body?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1847,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "ucose, amino acids, lipids, and salts [Class 10 Science, p. 91; Class 11 Biology, p. 194].",
+      "seconds": 4.8
+    },
+    {
+      "id": "enum_07",
+      "turn": 0,
+      "question": "Explain the four stages of the cell cycle / mitosis briefly.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 2206,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "pically followed by cytoplasmic division, known as cytokinesis [Class 11 Biology, p. 121].",
+      "seconds": 4.5
+    },
+    {
+      "id": "enum_08",
+      "turn": 0,
+      "question": "List the main organs of the human digestive system and their roles.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 1426,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "fully digested in the intestine after being broken down by digestion from earlier steps).*",
+      "seconds": 4.7
+    },
+    {
+      "id": "enum_09",
+      "turn": 0,
+      "question": "What are the Directive Principles of State Policy and give examples?",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 3708,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "ntralization and participatory democracy [Class 11 India Constitution at Work, p. 45, 180]",
+      "seconds": 13.4
+    },
+    {
+      "id": "enum_10",
+      "turn": 0,
+      "question": "List the main types of chemical reactions with one example each.",
+      "expect_refusal": false,
+      "ok": true,
+      "len": 2775,
+      "finish_reason": "STOP",
+      "retried": false,
+      "stream_problem": null,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "refused": false,
+      "tail": "\n     $$\\text{CuO} + \\text{H}_2 \\xrightarrow{\\text{Heat}} \\text{Cu} + \\text{H}_2\\text{O}$$",
+      "seconds": 4.9
+    }
+  ],
+  "rag_query": [
+    {
+      "question": "Who was Mahatma Gandhi and what was the Non-Cooperation Movement?",
+      "ok": true,
+      "len": 3067,
+      "backend_used": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "seconds": 3.5,
+      "tail": "n was torched and policemen were killed [Class 12 History \u2013 Themes in Indian History-III]."
+    },
+    {
+      "question": "Why did he call it off?",
+      "ok": true,
+      "len": 1048,
+      "backend_used": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "seconds": 5.4,
+      "tail": " for mass struggles [Class 10 Social Science \u2013 India and the Contemporary World-II, [11]]."
+    }
+  ]
+}

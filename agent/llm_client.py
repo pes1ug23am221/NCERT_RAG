@@ -23,6 +23,18 @@ On top of the Gemini path this module adds:
 ``d:/abc/`` is only ever READ (harness module + keys file). Keys are
 never printed or returned.
 
+Milestone 14 transport hardening:
+
+- Streams that carry an in-band SSE ``{"error": ...}`` chunk or end
+  without a ``finishReason`` are treated as FAILED (never returned as a
+  complete answer). Before the first token they fail over to the next
+  key/model; after text has streamed they raise ``StreamInterrupted``.
+- ``finish_reason`` is reported on every Gemini result / ``done`` event.
+- Local LM Studio fallback is OFF unless ``config.ALLOW_LOCAL_LLM_FALLBACK``
+  is True; otherwise Gemini failure raises ``GeminiUnavailable``.
+- One bounded "storm" retry round when every model fails.
+- Gemma models are excluded from failover (leaked reasoning text).
+
 All print() output is ASCII-only (Windows cp1252 safety).
 """
 
@@ -52,11 +64,15 @@ PREFERRED_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-
 
 
 def _model_order(preferred: str | None, models: list[str]) -> list[str]:
-    """[preferred] + remaining PREFERRED_MODELS + the rest of ``models``."""
+    """[preferred] + remaining PREFERRED_MODELS + the rest of ``models``.
+
+    M14: Gemma models are dropped from failover (their output leaked
+    reasoning text); they are only used when explicitly preferred."""
     first = preferred or DEFAULT_MODEL
     ordered = [first]
     ordered += [m for m in PREFERRED_MODELS if m != first]
-    ordered += [m for m in models if m not in ordered]
+    ordered += [m for m in models
+                if m not in ordered and not str(m).startswith("gemma")]
     return ordered
 
 
@@ -80,6 +96,31 @@ FAILOVER_WAIT_BUDGET_S = 10.0
 FAILOVER_BACKOFF_BASE_S = 1.0    # short exponential base for 5xx/timeout
 FAILOVER_BACKOFF_MAX_S = 3.0
 FAILOVER_BACKOFF_JITTER_S = 0.5
+
+# Milestone 14: when EVERY model fails (503 storm), wait once and retry
+# the full model list before giving up.
+STORM_RETRY_ROUNDS = 1
+STORM_BACKOFF_S = 6.0
+
+
+class GeminiUnavailable(RuntimeError):
+    """Gemini failed for every key/model and local fallback is disabled."""
+
+
+class StreamInterrupted(RuntimeError):
+    """A Gemini stream broke AFTER text was yielded (partial answer)."""
+
+
+def _local_fallback_enabled(allow_fallback: bool) -> bool:
+    """Local LM Studio fallback needs BOTH the per-call flag and the
+    global ``config.ALLOW_LOCAL_LLM_FALLBACK`` switch (default False)."""
+    if not allow_fallback:
+        return False
+    try:
+        import config  # local import keeps tests independent of config
+    except Exception:  # noqa: BLE001
+        return False
+    return bool(getattr(config, "ALLOW_LOCAL_LLM_FALLBACK", False))
 
 _harness = None
 _pool = None
@@ -207,7 +248,9 @@ def _call_api(api_key: str, model: str, prompt: str, system: str | None,
     if not text:
         finish = candidates[0].get("finishReason", "UNKNOWN") if candidates else "NONE"
         raise RuntimeError(f"empty generateContent text (finishReason={finish})")
-    usage = body.get("usageMetadata") or {}
+    usage = dict(body.get("usageMetadata") or {})
+    # M14: carry finishReason alongside usage (keeps the 2-tuple API).
+    usage["finishReason"] = candidates[0].get("finishReason")
     return text, usage
 
 
@@ -354,11 +397,16 @@ def _gemini_generate(prompt: str, system: str | None = None,
                 continue
 
             lim.record_success(model, usage.get("totalTokenCount", 0))
+            finish = usage.get("finishReason")
+            if finish and finish != "STOP":
+                print(f"  [finish] model={model} finishReason={finish}",
+                      flush=True)
             return {
                 "text": text,
                 "backend_used": "gemini",
                 "model": model,
                 "tokens": _normalise_usage_gemini(usage),
+                "finish_reason": finish,
             }
 
     raise RuntimeError(f"gemini generation failed for all models: {last_exc}")
@@ -440,22 +488,31 @@ def generate(prompt: str, system: str | None = None, *,
     and ``fallback_reason`` when the local backend served the request.
     """
     _apply_budget(prompt, system, max_output_tokens, token_budget)  # early ValueError
-    try:
-        return _gemini_generate(
-            prompt, system=system, temperature=temperature,
-            max_output_tokens=max_output_tokens, json_mode=json_mode,
-            timeout_s=timeout_s, prefer_model=prefer_model,
-            token_budget=token_budget)
-    except Exception as exc:
-        if not allow_fallback:
-            raise
-        print(f"  [fallback] Gemini unavailable ({exc}); "
-              f"using LM Studio", flush=True)
-        result = _lm_studio_generate(
-            prompt, system, temperature, max_output_tokens,
-            LM_STUDIO_TIMEOUT_S, json_mode, token_budget)
-        result["fallback_reason"] = str(exc)[:300]
-        return result
+    last_exc: Exception | None = None
+    for rnd in range(STORM_RETRY_ROUNDS + 1):
+        try:
+            return _gemini_generate(
+                prompt, system=system, temperature=temperature,
+                max_output_tokens=max_output_tokens, json_mode=json_mode,
+                timeout_s=timeout_s, prefer_model=prefer_model,
+                token_budget=token_budget)
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if rnd < STORM_RETRY_ROUNDS:
+                print(f"  [storm] all Gemini models failed ({str(exc)[:120]}); "
+                      f"retrying in {STORM_BACKOFF_S:.0f}s", flush=True)
+                time.sleep(STORM_BACKOFF_S)
+    if not _local_fallback_enabled(allow_fallback):
+        raise GeminiUnavailable(
+            f"Gemini unavailable (local fallback disabled): {last_exc}"
+        ) from last_exc
+    print(f"  [fallback] Gemini unavailable ({last_exc}); "
+          f"using LM Studio", flush=True)
+    result = _lm_studio_generate(
+        prompt, system, temperature, max_output_tokens,
+        LM_STUDIO_TIMEOUT_S, json_mode, token_budget)
+    result["fallback_reason"] = str(last_exc)[:300]
+    return result
 
 
 # ── Structured JSON output ───────────────────────────────────────────────────
@@ -609,6 +666,8 @@ def _stream_gemini(prompt: str, system: str | None,
 
         full_parts: list[str] = []
         usage: dict = {}
+        finish: str | None = None
+        inband_error = None
         try:
             with resp:
                 for data in _sse_lines(resp):
@@ -618,17 +677,55 @@ def _stream_gemini(prompt: str, system: str | None,
                         chunk = json.loads(data)
                     except json.JSONDecodeError:
                         continue
+                    if not isinstance(chunk, dict):
+                        continue
+                    if chunk.get("error"):
+                        # M14: Gemini can send HTTP 200, stream part of the
+                        # answer, then an in-band error chunk and close.
+                        inband_error = chunk["error"]
+                        break
                     if chunk.get("usageMetadata"):
                         usage = chunk["usageMetadata"]
                     for cand in chunk.get("candidates") or []:
+                        if cand.get("finishReason"):
+                            finish = cand["finishReason"]
                         for part in (cand.get("content") or {}).get("parts") or []:
+                            if part.get("thought"):
+                                continue
                             delta = part.get("text")
                             if delta:
                                 full_parts.append(delta)
                                 yield {"type": "delta", "text": delta}
         except (TimeoutError, ConnectionError, OSError) as exc:
             lim.record_rejected(model, "net")
-            raise RuntimeError(f"stream interrupted: {exc}") from exc
+            if not full_parts:
+                last_exc = exc
+                continue
+            raise StreamInterrupted(
+                f"stream interrupted after {len(''.join(full_parts))} "
+                f"chars: {exc}") from exc
+
+        if inband_error is not None or finish is None:
+            if inband_error is not None:
+                code = (inband_error.get("code")
+                        if isinstance(inband_error, dict) else None)
+                status = (inband_error.get("status")
+                          if isinstance(inband_error, dict) else None)
+                reason = f"in-band stream error {code} {status}"
+                lim.record_rejected(model, str(code or "inband"))
+            else:
+                reason = "stream ended without finishReason"
+                lim.record_rejected(model, "eof")
+            if not full_parts:
+                print(f"  [stream] {lim.label} model={model} {reason} "
+                      f"before first token -> next model", flush=True)
+                last_exc = RuntimeError(reason)
+                continue
+            print(f"  [stream] {lim.label} model={model} {reason} after "
+                  f"{len(''.join(full_parts))} chars -> interrupted",
+                  flush=True)
+            raise StreamInterrupted(
+                f"{reason} after {len(''.join(full_parts))} chars")
 
         tokens = _normalise_usage_gemini(usage)
         lim.record_success(model, tokens["total_tokens"])
@@ -638,6 +735,7 @@ def _stream_gemini(prompt: str, system: str | None,
             "backend_used": "gemini",
             "model": model,
             "tokens": tokens,
+            "finish_reason": finish,
         }
         return
 
@@ -707,26 +805,44 @@ def stream(prompt: str, system: str | None = None, *,
 
     Yields ``{"type": "delta", "text": ...}`` events followed by one
     ``{"type": "done", "text": <full>, "backend_used": ...,
-    "model": ..., "tokens": {...}}`` event. Falls back to LM Studio when
-    Gemini fails BEFORE the first token; a mid-stream failure yields an
-    ``{"type": "error", ...}`` event instead of silently switching backends.
+    "model": ..., "tokens": {...}, "finish_reason": ...}`` event.
+
+    A mid-stream failure yields ``{"type": "error", "interrupted": True}``
+    (never a silent backend switch). When Gemini fails BEFORE the first
+    token, one storm-retry round is attempted; then LM Studio is used only
+    if local fallback is enabled, else ``{"type": "error",
+    "interrupted": False}`` is yielded.
     """
     _apply_budget(prompt, system, max_output_tokens, token_budget)
     yielded = False
-    try:
-        for event in _stream_gemini(
-                prompt, system, temperature, max_output_tokens, timeout_s,
-                prefer_model, token_budget):
-            if event.get("type") == "delta":
-                yielded = True
-            yield event
-        return
-    except Exception as exc:
-        if yielded or not allow_fallback:
-            yield {"type": "error", "error": str(exc)[:300]}
+    last_exc: Exception | None = None
+    for rnd in range(STORM_RETRY_ROUNDS + 1):
+        try:
+            for event in _stream_gemini(
+                    prompt, system, temperature, max_output_tokens, timeout_s,
+                    prefer_model, token_budget):
+                if event.get("type") == "delta":
+                    yielded = True
+                yield event
             return
-        print(f"  [fallback] Gemini stream unavailable ({exc}); "
-              f"using LM Studio", flush=True)
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if yielded:
+                yield {"type": "error", "error": str(exc)[:300],
+                       "interrupted": True}
+                return
+            if rnd < STORM_RETRY_ROUNDS:
+                print(f"  [storm] all Gemini stream models failed "
+                      f"({str(exc)[:120]}); retrying in "
+                      f"{STORM_BACKOFF_S:.0f}s", flush=True)
+                time.sleep(STORM_BACKOFF_S)
+    if not _local_fallback_enabled(allow_fallback):
+        yield {"type": "error",
+               "error": f"Gemini unavailable: {last_exc}"[:300],
+               "interrupted": False}
+        return
+    print(f"  [fallback] Gemini stream unavailable ({last_exc}); "
+          f"using LM Studio", flush=True)
     yield from _stream_lm_studio(
         prompt, system, temperature, max_output_tokens,
         LM_STUDIO_TIMEOUT_S, token_budget)
