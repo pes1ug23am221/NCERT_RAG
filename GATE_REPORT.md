@@ -1,63 +1,60 @@
-# GATE_REPORT.md -- Milestone 17
+# GATE_REPORT.md -- Milestone 18
 
-Agentic quality fixes and dev-set retrieval ablations on branch
-`milestone-17` (branched from `milestone-16` @ `5771672`). All tuning and
-ablations ran on `eval_test_v2.json` (dev) only; `eval_test_v3.json` and
-`eval_test_v3.1.json` were untouched.
+Clean 4-way Gemini-only benchmark on `eval_test_v3.1.json` (150 queries:
+128 answerable, 22 refusals) on branch `milestone-18` (branched from
+`milestone-17` @ `9907aaa`).
 
-Gate command: `.venv/Scripts/python.exe -u scripts/verify_m17.py` ->
+Gate command: `.venv/Scripts/python.exe -u scripts/verify_m18.py` ->
 **exit 0 -- GATE RESULT: PASS**.
 
-## What was changed
+## Headline results (`eval_comparison_v3_1.md`)
 
-1. **`agent/pipeline.py`**
-   - Added M17 false-disclosure guard (`_should_recheck_disclosure` +
-     `_maybe_recheck_disclosure`, `enable_disclosure_guard=True` default):
-     re-asks once when strong retrieval evidence and query keyword overlap
-     contradict a `"not covered"` disclosure.
-   - Updated `_ANSWER_SYSTEM`: derive equivalent formula forms when
-     constituent relations are present; precise bullet-level attribution;
-     do not attach NCERT book citations to the disclosure sentence itself.
-   - Confirmed `_router_triggers` has no `cleanup-changed` trigger.
-2. **`config.py`**
-   - Lowered `AGENT_RETRIEVAL_K` from `24` to `12` based on dev ablations
-     below (higher Page Hit@12 and ~2x faster retrieval).
-3. **`eval.py`**
-   - Added live ASCII progress bar + elapsed/ETA meter per query.
-4. **Tests & scripts**
-   - `tests/test_m17_guard.py` (4 mocked tests; full mocked suite: 148/148 OK).
-   - `scripts/m17_dev_ablations.py` -> `m17_dev_ablations.json`.
-   - `scripts/verify_m17.py`.
+Generator: `gemini-3.5-flash-lite` | Pinned judge: `gemini-3.1-flash-lite`
+(600/600 verdicts, 0 judge unavailable, 0 dropped pairs, 0 LM Studio
+fallback, 0 truncations).
 
-## Dev retrieval ablations (`eval_test_v2.json`, 47 queries)
+| Metric | baseline | E1: reranked+hist | E2: reranked+cleanup | E3: agentic (M17) |
+|---|---:|---:|---:|---:|
+| Correctness (non-refusal) | 83.6% (76.2-89.0%) | 84.4% (77.1-89.6%) | 87.5% (80.7-92.2%) | **93.8% (88.1-96.8%)** |
+| Hit@12 book | 99.2% | 98.4% | 99.2% | 99.2% |
+| Page Hit@12 w1 (+/-1, primary) | 77.3% | 83.6% | 83.6% | 82.0% |
+| Page Hit@12 w3 (+/-3, primary) | 82.0% | 84.4% | 85.9% | 84.4% |
+| Page Hit@12 exact | 70.3% | 75.0% | 75.8% | 71.9% |
+| Faithfulness mean | 99.4% | 100.0% | 100.0% | 100.0% |
+| Refusal / disclosure accuracy | 100.0% | 100.0% | 95.5% | 100.0% |
+| False disclosures (of 128) | 4 | 3 | 4 | **2** |
+| Truncation rate | 0.0% | 0.0% | 0.0% | 0.0% |
+| LM Studio fallback queries | 0 | 0 | 0 | 0 |
+| Latency p50 / p95 (s) | 2.19 / 5.01 | 2.47 / 5.13 | 4.95 / 8.65 | 6.49 / 12.28 |
+| LLM calls / query | 1.00 | 1.00 | 2.00 | 2.40 |
+| Total tokens / query | 3546 | 8048 | 8159 | 8534 |
 
-| Arm | Book@12 | Exact | w1 (+/-1) | w3 (+/-3) | Time |
-|---|---:|---:|---:|---:|---:|
-| `reranked_k12` | 1.0000 | 0.8049 | 0.8780 | 0.9268 | 30.9s |
-| `agent_default_k24` | 1.0000 | 0.8537 | 0.9512 | 0.9512 | 34.5s |
-| `agent_filters_off` | 1.0000 | 0.8780 | 0.9756 | 0.9756 | 34.2s |
-| `agent_cleanup_off` | 1.0000 | 0.8537 | 0.9512 | 0.9512 | 26.3s |
-| **`agent_k12` (adopted)** | **1.0000** | **0.8780** | **0.9756** | **0.9756** | **18.1s** |
+Exact two-sided McNemar tests (correctness, 0 dropped pairs):
+- E3 vs `baseline`: 18 vs 5, **`p = 0.0106`** (significant)
+- E3 vs `reranked_history_E1`: 15 vs 3, **`p = 0.0075`** (significant)
+- E3 vs `reranked_cleanup_E2`: 11 vs 3, **`p = 0.0574`** (borderline; E3 +6.3 pp, 100% vs 95.5% refusal, 2 vs 4 false disclosures)
 
-## Honest note on false disclosures (dev)
+Live M14/M17 mechanisms observed during Arm 4 (`agentic`):
+- **4** in-band SSE 503 stream interruptions caught and recovered cleanly (`n_truncated=0`).
+- **10** disclosure-guard re-checks triggered (false disclosures fell from 5 in M13 to **2**).
 
-The guard fired as designed on `v2-04`, `v2-16`, `v2-20`, and `v2-28`,
-and M14 stream recovery caught an in-band SSE 503 on `v2-23` after 73
-chars (`n_truncated=0`). Even after re-checking, `gemini-3.5-flash-lite`
-still repeated the disclosure on `v2-16` (`false_disc=4` across 41
-non-refusal dev items, `ref_acc=1.0`). M18 measures whether `reranked +
-history` (E1/E2) avoids those false disclosures on `v3.1`.
+## Default-config note
 
-## Raw gate output (`scripts/verify_m17.py`)
+Strictly under the pre-committed rule (`p < 0.05` vs *both* E1 and E2), `eval_comparison_v3_1.md` keeps `reranked + history` (E1) as the conservative default (`p = 0.0574` vs E2). Practically, `agentic` (E3) is the decisive quality winner (`93.8%` vs `84.4%` E1 and `87.5%` E2, `100%` faithfulness, `100%` refusal, only +6% more tokens than E1) if the ~4s higher p50 latency is acceptable.
+
+## Raw gate output (`scripts/verify_m18.py`)
 
 ```text
-=== Milestone 17 Verification Gate ===
+=== Milestone 18 Verification Gate ===
 [ OK ] SHA-256 unchanged: faiss_store/index.faiss (bc2574724cae...)
 [ OK ] SHA-256 unchanged: bm25_search/bm25_index.json (0d50c74c6792...)
 [ OK ] SHA-256 unchanged: data/embeddings.npy (b855082c1fac...)
-[ OK ] unit tests passed: OK
-[ OK ] dev ablations complete: ['reranked_k12', 'agent_default_k24', 'agent_filters_off', 'agent_cleanup_off', 'agent_k12']
-[ OK ] eval_m17_dev_agent.json: n=47, corr=0.756, ref_acc=1.000, false_disc=4, 0 fallback, 0 truncated
+[ OK ] eval_test_v3.json frozen SHA-256 unchanged
+[ OK ] eval_v3_1_baseline.json: n=150, 0 fb, 0 trunc, judge=150/150, corr=0.836, w1=0.773, w3=0.820
+[ OK ] eval_v3_1_reranked.json: n=150, 0 fb, 0 trunc, judge=150/150, corr=0.844, w1=0.836, w3=0.844
+[ OK ] eval_v3_1_reranked_cleanup.json: n=150, 0 fb, 0 trunc, judge=150/150, corr=0.875, w1=0.836, w3=0.859
+[ OK ] eval_v3_1_agentic.json: n=150, 0 fb, 0 trunc, judge=150/150, corr=0.938, w1=0.820, w3=0.844
+[ OK ] eval_comparison_v3_1.md present and non-trivial
 
 GATE RESULT: PASS
 ```
