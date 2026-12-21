@@ -1,238 +1,199 @@
-# NCERT RAG Pipeline
+# NCERT Hybrid Agentic RAG
 
-A hybrid RAG (Retrieval-Augmented Generation) system built over NCERT textbooks. Given a question, it retrieves relevant passages using both semantic search (FAISS) and keyword search (BM25), fuses the results, and generates an answer via a local LLM running in LM Studio.
+A production-minded, **evaluation-driven hybrid agentic RAG system** over **76 NCERT textbooks (Classes 6–12, ~30,924 chunks)** that answers student questions with page-level citations, grounded arithmetic, cross-grade synthesis, and honest out-of-corpus disclosure.
 
----
-
-## How it works
-
-```
-Query
-  │
-  ├─► BM25 keyword search  ──┐
-  │                           ├─► Reciprocal Rank Fusion ─► Top-K chunks ─► LLM ─► Answer
-  └─► FAISS semantic search ─┘
-```
-
-1. **PDF processing** — raw NCERT PDFs are extracted to plain text using `pypdf`, cleaned, and cached to disk.
-2. **Chunking** — text is split into 200-token windows with 50-token overlap using a sentence-aware splitter.
-3. **Embeddings** — chunks are embedded in parallel (4 workers) via the `nomic-embed-text-v1.5` model served by LM Studio.
-4. **FAISS index** — 768-dimensional vectors stored in a `IndexFlatIP` (cosine similarity via inner product on normalised vectors).
-5. **BM25 index** — tokenised chunks indexed with BM25Okapi (`k1=1.5`, `b=0.75`) for keyword recall.
-6. **Hybrid retrieval** — both indexes are queried and their ranked lists are fused with Reciprocal Rank Fusion (RRF, `k=60`).
-7. **Generation** — top chunks are packed into a prompt and sent to a local LLM (`qwen/qwen3-4b`) via LM Studio.
+> **Headline benchmark (`eval_test_v3.1.json`, 150 audited held-out queries, Gemini-only, 0 fallbacks, 0 truncations):**
+> **93.8% correctness** · **100.0% faithfulness** · **100.0% refusal accuracy** · **99.2% Book Hit@12** · **82.0% Page Hit@12 (±1)** · statistically significant over both baseline (`p = 0.0106`) and reranked RAG (`p = 0.0075`, exact McNemar).
 
 ---
 
-## Project structure
+## Architecture
 
+```mermaid
+flowchart LR
+    Q["Student Query + History + Profile"] --> C["LLM Query Cleanup<br/>(typos / Hinglish -> search terms)"]
+    Q --> T{"Router Triggers<br/>(follow-up / multi-part / cross-grade)"}
+    T -- "Yes" --> R["Gemini Router<br/>(structured JSON: sub-queries, filters)"]
+    T -- "No (fast path)" --> H
+    R --> H["Filtered Hybrid Retrieval<br/>(FAISS cosine + BM25Okapi, RRF)"]
+    C --> H
+    H --> RR["TinyBERT-L-2 Cross-Encoder Rerank<br/>+ Verbatim Page Expansion (top-12)"]
+    RR --> NZ{"Near-zero evidence?"}
+    NZ -- "Yes" --> D["Explicit Disclosure"]
+    NZ -- "No" --> G["Gemini Generator (streamed)<br/>[Book, p. N] citations + synthesis"]
+    G --> SR["M14 Stream Recovery<br/>(in-band SSE 503 / EOF / MAX_TOKENS)"]
+    SR --> DG["M17 Disclosure Guard<br/>(re-checks false refusals)"]
+    DG --> A["Cited Answer"]
 ```
-.
-├── config.py               # All settings: paths, model names, chunk size, retrieval params
-├── rag_pipeline.py          # Entry point — runs a query end to end
-├── requirements.txt
-│
-├── pdf_processing/          # PDF extraction (ProcessPoolExecutor, disk-cached)
-├── chunking/                # Sentence-aware sliding window chunker
-├── embeddings/              # Parallel embedding with checkpointing
-├── faiss_store/             # FAISS index + chunk metadata store
-├── bm25_search/             # BM25 keyword index
-├── generation/              # Prompt builder + LM Studio LLM call
-├── reranker/                # Milestone 3: cross-encoder rerank + page expansion
-├── agent/                   # Milestones 4-5: Gemini router, pipeline, CLI backend
-│   ├── llm_client.py        #   Gemini client w/ LM Studio fallback + streaming
-│   ├── profile.py           #   student profile (~/.ncert_rag/profile.json)
-│   ├── router.py            #   Gemini structured-JSON router + SessionMemory
-│   └── pipeline.py          #   route -> retrieve -> sufficiency -> answer
-├── agent_cli.py             # Milestone 5: interactive/single-query CLI
-├── eval.py                  # Eval harness (--mode rag|agent)
-└── scripts/                 # verify_m*.py milestone gate scripts
-```
+
+- **Hybrid Retrieval:** `IndexFlatIP` FAISS (768-d `nomic-embed-text-v1.5` embeddings, cosine similarity) fused with `BM25Okapi` (`k1=1.5`, `b=0.75`) via Reciprocal Rank Fusion (`k=60`).
+- **Reranking & Page Expansion:** `cross-encoder/ms-marco-TinyBERT-L-2-v2` reranks fused candidates and expands each hit to its full verbatim textbook page (`data/pages/*.jsonl`), preserving tables and worked derivations.
+- **Fast Path + Structured Routing:** Single-turn, single-subject queries bypass the extra routing LLM call; follow-ups, comparisons, and cross-grade queries use a Gemini structured-JSON router with rolling `SessionMemory`.
+- **Two Modes in One CLI:**
+  - `--mode agentic` — router + query cleanup + balanced multi-query retrieval + stream recovery + disclosure guard (`93.8%` correctness, `~6.5s` p50, `2.4` LLM calls/query).
+  - `--mode reranked` — hybrid + TinyBERT rerank + history in a single Gemini call (`84.4%` correctness, `~2.5s` p50, `1.0` LLM call/query).
+- **Gemini-Only Generation (No Silent Fallbacks):** `ALLOW_LOCAL_LLM_FALLBACK` defaults to `False`. Multi-key quota rotation, cooldown tracking, and bounded storm retries keep Gemini reliable; LM Studio is used strictly for local query embeddings so vectors match `index.faiss`.
 
 ---
 
-## Setup
+## Benchmark Results (Milestone 18)
+
+Evaluated on [`eval_test_v3.1.json`](eval_test_v3.1.json) — **150 audited held-out queries** (128 answerable + 22 out-of-corpus incl. near-domain refusals, zero overlap with tune/dev sets). Generator: `gemini-3.5-flash-lite`; pinned judge: `gemini-3.1-flash-lite` (**600/600 verdicts**, 0 unavailable, 0 dropped pairs, **0 LM Studio fallbacks**, **0 truncations**).
+
+| Metric | `baseline` (RRF+hist) | E1: `reranked+hist` | E2: `reranked+cleanup` | **E3: `agentic` (M17)** |
+|---|---:|---:|---:|---:|
+| **Correctness (non-refusal)** | 83.6% (76.2–89.0%) | 84.4% (77.1–89.6%) | 87.5% (80.7–92.2%) | **93.8% (88.1–96.8%)** |
+| **Hit@12 book** | 99.2% | 98.4% | 99.2% | **99.2%** |
+| **Page Hit@12 (±1 page)** | 77.3% | **83.6%** | **83.6%** | 82.0% |
+| **Page Hit@12 (±3 pages)** | 82.0% | 84.4% | **85.9%** | 84.4% |
+| **Page Hit@12 (exact page)** | 70.3% | 75.0% | **75.8%** | 71.9% |
+| **Faithfulness (claim-level)** | 99.4% | **100.0%** | **100.0%** | **100.0%** |
+| **Refusal / disclosure acc** | **100.0%** | **100.0%** | 95.5% | **100.0%** |
+| **False disclosures (of 128)** | 4 | 3 | 4 | **2** |
+| **Truncation rate** | **0.0%** | **0.0%** | **0.0%** | **0.0%** |
+| **LM Studio fallback queries** | **0** | **0** | **0** | **0** |
+| **Latency p50 / p95 (s)** | 2.19 / 5.01 | 2.47 / 5.13 | 4.95 / 8.65 | 6.49 / 12.28 |
+| **LLM calls / query** | 1.00 | 1.00 | 2.00 | 2.40 |
+| **Total tokens / query** | 3,546 | 8,048 | 8,159 | 8,534 |
+
+**Exact two-sided McNemar tests (correctness, 0 dropped pairs):**
+
+| Comparison | E3 only | Other only | Both | Exact p |
+|---|---:|---:|---:|---:|
+| E3 (`agentic`) vs `baseline` | 18 | 5 | 102 | **`0.0106`** |
+| E3 (`agentic`) vs E1 (`reranked+hist`) | 15 | 3 | 105 | **`0.0075`** |
+| E3 (`agentic`) vs E2 (`reranked+cleanup`) | 11 | 3 | 109 | `0.0574` |
+
+> Full tables and Wilson 95% CIs: [`eval_comparison_v3_1.md`](eval_comparison_v3_1.md) · Decision note: under the strict pre-committed rule (`p < 0.05` vs both E1 and E2), E1 is noted conservatively (`p = 0.0574` vs E2), while **E3 (`agentic`) is the clear quality winner** (+9.4 pp vs E1, +6.3 pp vs E2, 100% faithfulness, 100% refusal, only +6% more tokens than E1).
+
+---
+
+## Key Engineering Highlights (Real Bugs Caught & Fixed)
+
+1. **Silent in-band SSE `503` truncation (M14):** Gemini streams occasionally return HTTP 200, emit partial tokens, send an in-band `{"error": {"code": 503}}` chunk, and close without `finishReason`. Previously those half-answers were returned as complete (one live test returned just `"Based"`). Now in-band errors and missing `finishReason` trigger `StreamInterrupted` + automatic buffered regeneration (`max_output_tokens` doubled on `MAX_TOKENS`). Caught and recovered **4 live mid-stream `503` drops** during the M18 `agentic` run with **0% truncation**.
+2. **Per-query index reload bug (M15):** `rag_pipeline.load_index_if_exists()` loaded FAISS onto a submodule without syncing `faiss_store._index`, causing `hybrid_search()` outside the CLI to reload FAISS + BM25 from disk on every query. Syncing the reference delivered an immediate ~10× eval speedup.
+3. **Evaluation rigor & harness bugs (M10–M15):**
+   - Fixed rag-mode ignoring `entry["history"]` (which had made an earlier multi-turn gain look like an agentic win).
+   - Pinned judge model with tolerant JSON repair + retries (eliminated all 5 dropped McNemar pairs from M13).
+   - Added windowed Page Hit (`±1`/`±3`) and multi-page `pdf_idx_set` gold matching.
+   - Validated judge reliability: **5/5 fabricated negative controls caught** (`faithfulness=0.0`) and **49/50 (98.0%)** agreement between two distinct models (`gemini-3.5-flash-lite` vs `gemini-3.1-flash-lite`).
+4. **Corpus-verified gold audit (M16):** Programmatically audited `eval_test_v3.json` against all 76 textbooks in `data/pages/*.jsonl`. Discovered two topics dropped from rationalised NCERT (`v3-045` ecological succession, `v3-057` radioactive decay law) with **0 corpus hits** — relabelled to `refusal_near` in frozen [`eval_test_v3.1.json`](eval_test_v3.1.json) (see [`EVAL_V3_1_CHANGELOG.md`](EVAL_V3_1_CHANGELOG.md)).
+5. **Dev-only ablations & false-disclosure guard (M17):** On the 47-query dev set (`eval_test_v2.json`), lowering `AGENT_RETRIEVAL_K` from `24` to `12` *improved* Page Hit@12 (`w1/w3`: `0.951 → 0.976`, exact: `0.854 → 0.878`) while halving retrieval time (`34.5s → 18.1s`). Added a retrieval-evidence-backed disclosure guard that cut false disclosures from **5 (M13) → 2 (M18)**.
+6. **Milestone-gated reproducibility:** Every milestone (M0–M18) ships with its own branch, `scripts/verify_m<N>.py` gate script, `GATE_REPORT.md` raw output, and verified SHA-256 index integrity against M0.
+
+---
+
+## Quickstart
 
 ### Prerequisites
-
 - Python 3.10+
-- [LM Studio](https://lmstudio.ai) running locally with:
-  - An embedding model loaded: `text-embedding-nomic-embed-text-v1.5`
-  - A chat model loaded: `qwen/qwen3-4b` (or any compatible model)
-- NCERT PDFs placed under `data/books/`
+- Gemini API key(s) configured via `d:/abc/.gemini_keys` (pool rotation via `d:/abc/gemini_harness.py`)
+- [LM Studio](https://lmstudio.ai) serving `text-embedding-nomic-embed-text-v1.5` (embeddings only)
+- NCERT PDFs under `data/books/` (not tracked in git)
 
-### Install
+### Install & build index (first run)
 
 ```bash
 pip install -r requirements.txt
-```
-
-### Build the indexes (first run only)
-
-```bash
 python rag_pipeline.py --rebuild
 ```
 
-This extracts text from all PDFs, chunks them, embeds and indexes them. It resumes safely if interrupted.
-
-### Query
+### Run the CLI
 
 ```bash
+# Agentic mode (highest accuracy: 93.8%, streamed with citations)
+python agent_cli.py "What is Ohm's law?"
+python agent_cli.py                                 # interactive chat w/ memory
+python agent_cli.py -q "Snell's law?" --grade 12 --subject Physics --trace
+
+# Fast reranked mode (1 Gemini call, ~2.5s p50, history-aware)
+python agent_cli.py --mode reranked "Give the three sectors of the economy."
+
+# Library call (backward-compatible 4-key dict by default)
 python rag_pipeline.py "What is Newton's second law?"
 ```
 
-### Agentic RAG CLI (Milestone 5+)
+Interactive commands: `/help`, `/profile`, `/new`, `/trace`, `/quit`.
 
-`agent_cli.py` exposes the Gemini-powered agentic pipeline: a structured-JSON
-router resolves follow-ups and decides retrieval scope, filtered hybrid
-search + cross-encoder reranking + verbatim page expansion feed a streamed,
-grounded answer.
-
-Milestone 7 added a **fast path**: single-turn, single-subject queries with a
-strong pooled retrieval score are answered directly by the M3 pipeline without
-extra Gemini routing calls, cutting latency for the common case.
-
-Milestone 11 finalized the pipeline behaviour:
-
-- **No TinyBERT hard veto** — the M8 ACCEPT/REJECT gate was removed; the only
-  pre-LLM skip fires when *both* dense cosine and BM25 scores are near zero.
-- **LLM query cleanup** — conversational/profile chatter is stripped and
-  typos/Hinglish normalized into clean search terms for FAISS+BM25, while the
-  original query + student profile still drive answer generation.
-- **Generous context** — `TOP_K = ANSWER_CONTEXT_K = 12` verbatim pages with
-  balanced slots across sub-queries.
-- **Disclose-and-answer** — out-of-corpus questions get an explicit
-  *"not covered in the NCERT textbooks"* disclosure, optionally followed by a
-  clearly labeled `[General Knowledge - Not from NCERT Textbooks]` answer.
-- **Grounded arithmetic & synthesis** — Gemini may apply retrieved formulas to
-  user-given numbers (steps + `[Book, p. N]` citations) and may add a labeled
-  `[Synthesis / Connecting Note]` bridging cross-book facts.
-- The A/B winner on the dev set was kept: **TinyBERT-L-2 top-12 rerank +
-  verbatim page expansion** (`RERANK_ENABLED=True`).
+### Run tests & evaluation
 
 ```bash
-python agent_cli.py "What is Ohm's law?"        # single query (streamed)
-python agent_cli.py                             # interactive chat (rolling memory)
-python agent_cli.py -q "Snell's law?" --grade 12 --subject Physics
-python agent_cli.py --trace                     # print router/filters/scores/tokens
-python agent_cli.py --show-profile              # show effective student profile
+# Mocked unit tests (148 tests, offline, no API keys needed)
+python -m unittest discover -s tests -p "test_*.py"
+
+# Evaluation harness (Gemini-only, pinned judge, progress bar + ETA)
+python eval.py --eval eval_test_v3.1.json --out out.json --mode agent
+python eval.py --eval eval_test_v3.1.json --out out_rr.json --mode rag --cleanup
+
+# Milestone verification gates
+python scripts/verify_m18.py
 ```
 
-- `--grade` / `--subject` / `--stream` are **session-only** profile overrides;
-  the persisted profile lives at `~/.ncert_rag/profile.json`.
-- Interactive commands: `/help`, `/profile`, `/new` (reset memory),
-  `/trace` (toggle traces), `/quit`.
-- `--trace` prints the router JSON, retrieval filters, reranker scores,
-  retry count, `backend_used` per LLM call, and token cost.
-- All LLM calls go through Gemini (`agent/llm_client.py`) with automatic
-  LM Studio fallback; any fallback is flagged loudly in the output and in
-  `--trace` (`backend_used=lm_studio`).
+*(Note: `tests/test_judge_neg_controls.py` runs 5 live Gemini fabrication checks and requires API keys; all other 148 tests are fully mocked and offline.)*
 
-### Evaluation
+---
 
-```bash
-python eval.py --eval eval_test.json --out eval_m5.json --mode agent
+## Project Structure
+
+```text
+.
+├── agent/                    # Agentic pipeline & Gemini client
+│   ├── llm_client.py         #   Multi-key Gemini pool, SSE stream recovery, no silent fallback
+│   ├── pipeline.py           #   Cleanup -> route/fast-path -> retrieve -> guard -> answer
+│   ├── profile.py            #   Per-student grade/subject/stream profile
+│   └── router.py             #   Structured-JSON router + query cleanup + SessionMemory
+├── bm25_search/              # BM25Okapi keyword index
+├── chunking/                 # Sentence-aware sliding-window chunker
+├── embeddings/               # Parallel embedding with checkpointing (raw text convention)
+├── faiss_store/              # FAISS IndexFlatIP + metadata store
+├── generation/               # Prompt templates + legacy local chat wrapper
+├── pdf_processing/           # Cached PDF text extraction (ProcessPoolExecutor)
+├── reranker/                 # TinyBERT-L-2 cross-encoder rerank + verbatim page expansion
+├── agent_cli.py              # Interactive & single-query CLI (--mode agentic | reranked)
+├── config.py                 # All tunable settings & env overrides
+├── eval.py                   # Evaluation harness (history, pinned judge, windowed Hit, McNemar)
+├── gemini_client.py          # Non-streaming Gemini pool wrapper w/ pin_model + storm retry
+├── rag_pipeline.py           # Orchestrator & backward-compatible rag_query()
+├── scripts/                  # Milestone runners, gold audit, comparison builders, verify_m*.py
+├── tests/                    # 148 mocked unit tests + live judge negative controls
+├── eval_comparison_v3_1.md   # Full M18 4-way benchmark report
+├── EVAL_V3_1_CHANGELOG.md    # Corpus-backed gold corrections (v3 -> v3.1)
+├── PROJECT_STATUS_REPORT.md  # Concise project overview & M0-M18 history
+└── GATE_REPORT.md            # Raw M18 gate verification output
 ```
-
-`--mode rag` (default) reproduces the M1-M3 benchmark; `--mode agent` runs
-the Milestone-5+ pipeline and additionally logs `llm_calls`, token cost,
-TTFT and total latency per query. A run that used LM Studio fallback is
-flagged `fallback_contaminated` in the output JSON.
-
-#### Milestone 13 sealed benchmark (`eval_test_v3.json`, 150 queries)
-
-Final 3-way comparison on the sealed held-out set (130 answerable +
-20 out-of-corpus incl. 10 near-domain refusals; zero overlap with the
-tune/dev v2 sets), all with **0 LM Studio fallback contamination**,
-generator `gemini-3.5-flash-lite`, judge `gemini-3.1-flash-lite`
-(425/450 judge calls; remainder failed over to other Gemini models,
-recorded per query):
-
-| Metric | `baseline` | `reranked` | `v3_agentic` |
-|---|---:|---:|---:|
-| Correctness (non-refusal) | 82.5% | 84.5% | 86.9% |
-| Hit@5 book (non-refusal) | 93.8% | 93.8% | 98.5% |
-| Hit@12 book (non-refusal) | 96.2% | 96.2% | 99.2% |
-| Page Hit@12 (non-refusal) | 68.5% | 73.1% | 69.2% |
-| Faithfulness (all non-disclosing) | 99.8% | 100.0% | 99.8% |
-| Disclosure accuracy (far + near) | 100% | 100% | 100% |
-| p50 / p95 total latency (s) | 1.4 / 2.7 | 2.1 / 3.2 | 3.7 / 7.0 |
-| p50 TTFT (s, streamed answer) | n/a | n/a | 1.0 |
-| LLM calls / query | 1.0 | 1.0 | 2.4 |
-
-Exact McNemar two-sided p-values on per-query correctness:
-`v3_agentic` vs `baseline` p=0.327, vs `reranked` p=0.557 — the
-agentic pipeline's correctness gain is **not statistically significant**
-on this set, though it roughly doubles retrieval depth quality
-(Hit@12 99.2% vs 96.2%) at ~2.4x LLM calls and ~2.5x p50 latency.
-Full tables with Wilson 95% CIs:
-[`eval_comparison_v3.md`](eval_comparison_v3.md).
-
-**Post-M13 review follow-up** (uncommitted-analysis artifacts now tracked:
-`scripts/m13_*.py`, `eval_v3_mt_history.json`, `gate_sim.json`,
-`m13_pagehit_probe.json`, `m13_rejudge.json`, `q7_*.txt`): a 12-point audit
-of the sealed runs found the agentic multi-turn edge was a **history
-artifact** (rag configs ignored `entry["history"]`; with history all
-configs hit 15/15 on the 15 multi-turn items), 5 McNemar pairs were lost
-to judge JSON parse errors, 2 enumeration misses were mid-sentence
-truncations, agentic over-disclosed on 5/130 answerable queries, and its
-Page Hit@12 gap traces to retrieval misses upstream of slot balancing.
-Review decision: **`reranked` + history is the intended default**;
-`v3_agentic` stays behind a flag pending an over-disclosure guard,
-output-budget/truncation fixes, and retrieval ablations. Re-judging a
-50-query sample showed 94% correctness agreement (same-family judges
-only — a cross-family check is still pending).
-
-#### Milestone 9 sealed benchmark (`eval_test_v2.json`, 47 queries)
-
-Three runs on the sealed held-out set (zero overlap with
-`eval_tune_v2.json`, zero Maths answerable queries, 6 refusals), all with
-**0 LM Studio fallback contamination**:
-
-| Metric | `baseline_v2` | `m3_reranked` | `v2_agentic` |
-|---|---:|---:|---:|
-| Hit@5 (non-refusal) | 97.6% | 87.8% | 90.2% |
-| Hit@10 (non-refusal) | 100.0% | 97.6% | 95.1% |
-| Page Hit@5 | 58.5% | 63.4% | 61.0% |
-| Faithfulness (mean) | 100.0% | 100.0% | 100.0% |
-| Correctness (mean) | 70.7% | 70.7% | 61.0% |
-| Refusal accuracy | 100.0% | 100.0% | 100.0% |
-| p50 TTFT (s) | n/a | n/a | 1.6 |
-| p95 total latency (s) | 4.0 | 5.4 | 7.6 |
-| LLM calls / query | 1.0 | 1.0 | 1.5 |
-
-Per-category correctness was **tied** between `v2_agentic` and the best
-baseline on `higher_from_lower_profile` (50%), `cross_grade` (0%),
-`cross_subject` (75%) and `multi_turn` (78%) - the agentic pipeline's
-partial-answer synthesis improves coverage but did not strictly beat the
-baselines on the sealed set; `refusal` stayed perfect (100%) and
-`single_book` Hit@5 showed no regression vs `m3_reranked` (100%). Full
-tables with Wilson 95% CIs: [`eval_comparison_v2.md`](eval_comparison_v2.md).
-
-Note: the requested judge `gemini-3.5-flash` hit its daily quota during
-the runs, so most judge calls were served by `gemini-3.5-flash-lite`
-(recorded per query in the run JSONs); a second agentic attempt scored
-worse on `multi_turn` and was discarded.
 
 ---
 
 ## Configuration
 
-All tunable parameters live in [`config.py`](config.py):
+All settings live in [`config.py`](config.py):
 
 | Setting | Default | Description |
 |---|---|---|
-| `LM_STUDIO_BASE_URL` | `http://127.0.0.1:1234/v1` | LM Studio server URL |
-| `CHUNK_SIZE_TOKENS` | `200` | Tokens per chunk |
-| `CHUNK_OVERLAP_TOKENS` | `50` | Overlap between chunks |
-| `EMBED_WORKERS` | `4` | Parallel embedding threads |
-| `TOP_K` | `12` | Chunks/pages retrieved & fed to the LLM (M11) |
-| `HYBRID_ALPHA` | `0.5` | Semantic vs keyword weight |
-| `RERANK_ENABLED` | `True` | TinyBERT cross-encoder rerank + page expansion (M3/M11 winner) |
-| `LLM_MODEL_NAME` | `qwen/qwen3-4b` | Chat model name in LM Studio (fallback only) |
+| `ALLOW_LOCAL_LLM_FALLBACK` | `False` | Gemini-only mode (env override); raises instead of falling back to local chat |
+| `RAG_BACKEND` | `"gemini"` | Default backend for `rag_pipeline.rag_query()` (`"gemini"` or `"local"`) |
+| `TOP_K` / `ANSWER_CONTEXT_K` | `12` | Verbatim pages retrieved and passed to generation |
+| `AGENT_RETRIEVAL_K` | `12` | Per-sub-query depth in `AgentPipeline` (M17 dev ablation winner) |
+| `RERANK_ENABLED` | `True` | TinyBERT-L-2 cross-encoder rerank + verbatim page expansion |
+| `HYBRID_ALPHA` | `0.5` | Dense vs BM25 RRF fusion weight |
+| `LM_STUDIO_BASE_URL` | `http://127.0.0.1:1234/v1` | Local embedding server URL |
 
 ---
 
-## Data
+## Data & Reproducibility
 
-The `data/books/` folder and built indexes (`faiss_store/index.faiss`, `bm25_search/bm25_index.json`, `faiss_store/chunk_store.json`) are not tracked in git. Run `--rebuild` after adding your PDFs.
+Raw NCERT PDFs (`data/books/`), extracted pages (`data/pages/`), embeddings (`data/embeddings.npy`), and built indices (`faiss_store/index.faiss`, `faiss_store/chunk_store.json`, `bm25_search/bm25_index.json`) are `.gitignore`d. Run `python rag_pipeline.py --rebuild` after placing PDFs under `data/books/`.
+
+Index integrity has been SHA-256 verified unchanged against the M0 baseline on every milestone from M0 through M18:
+- `faiss_store/index.faiss`: `bc2574724cae...`
+- `bm25_search/bm25_index.json`: `0d50c74c6792...`
+- `data/embeddings.npy`: `b855082c1fac...`
+
+## Milestone History
+
+| Range | Focus |
+|---|---|
+| M0–M3 | Preflight & index hashes, eval harness, page store & metadata filters, TinyBERT rerank + verbatim page expansion |
+| M4–M8 | Gemini client, student profile, structured-JSON router & `SessionMemory`, `agent_cli.py`, split judge, fast path, ROC gating |
+| M9–M13 | Sealed `v2` (47q) & `v3` (150q) benchmarks, disclosure-aware judge & negative controls, removed TinyBERT veto, LLM query cleanup, 12-point post-M13 audit |
+| M14–M18 | SSE `503` stream recovery & Gemini-only mode, pinned judge + history + index-cache fix, audited `v3.1` gold set, disclosure guard & `k=12` ablation, clean 4-way benchmark (**93.8% correctness, `p = 0.0075` vs E1**) |

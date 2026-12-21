@@ -24,3 +24,9 @@ bm25_search/bm25_index.json
 *.tmp
 *.log
 .env
+
+# --- Local scratch / internal notes ---
+*_FOR_CLAUDE.md
+delegation_v*.md
+fastapi_learn/
+
