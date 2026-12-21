@@ -267,7 +267,7 @@ class JudgeNegativeControlTests(unittest.TestCase):
                            expected_answer="(fabrication control)")
             try:
                 v = eval.judge_answer(entry, [chunk], answer,
-                                      "gemini-3.5-flash", page_store={})
+                                      eval.DEFAULT_JUDGE, page_store={})
             except Exception as exc:  # noqa: BLE001
                 cls.results.append((label, "ERROR", str(exc)[:120]))
                 continue

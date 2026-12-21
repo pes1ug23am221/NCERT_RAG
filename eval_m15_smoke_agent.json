@@ -1,0 +1,5098 @@
+{
+  "eval_file": "eval_test_v2.json",
+  "pipeline": "agent",
+  "generator_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "retrieval_k": 10,
+  "answer_context_k": 12,
+  "search_mode": "hybrid",
+  "hybrid_alpha": 0.5,
+  "summary": {
+    "n_queries": 20,
+    "hit_at_5": 1.0,
+    "hit_at_10": 1.0,
+    "hit_at_12": 1.0,
+    "hit_at_5_all": 0.95,
+    "hit_at_10_all": 0.95,
+    "hit_at_12_all": 0.95,
+    "page_hit_at_5": 0.6842105263157895,
+    "page_hit_at_10": 0.8947368421052632,
+    "page_hit_at_12": 0.8947368421052632,
+    "page_hit_at_5_all": 0.6842105263157895,
+    "page_hit_at_10_all": 0.8947368421052632,
+    "page_hit_at_12_all": 0.8947368421052632,
+    "page_hit_at_5_w1": 0.8421052631578947,
+    "page_hit_at_10_w1": 0.9473684210526315,
+    "page_hit_at_12_w1": 0.9473684210526315,
+    "page_hit_at_5_w3": 0.8421052631578947,
+    "page_hit_at_10_w3": 0.9473684210526315,
+    "page_hit_at_12_w3": 0.9473684210526315,
+    "page_hit_at_12_w1_ci95": [
+      0.7536,
+      0.9906
+    ],
+    "page_hit_at_12_w3_ci95": [
+      0.7536,
+      0.9906
+    ],
+    "n_page_queries": 19,
+    "faithfulness_mean": 0.9473684210526315,
+    "correctness_mean": 0.8421052631578947,
+    "n_judged": 19,
+    "refusal_accuracy": 1.0,
+    "n_refusal": 1,
+    "hit_at_5_ci95": [
+      0.8318,
+      1.0
+    ],
+    "hit_at_10_ci95": [
+      0.8318,
+      1.0
+    ],
+    "hit_at_12_ci95": [
+      0.8318,
+      1.0
+    ],
+    "hit_at_5_all_ci95": [
+      0.7639,
+      0.9911
+    ],
+    "hit_at_10_all_ci95": [
+      0.7639,
+      0.9911
+    ],
+    "hit_at_12_all_ci95": [
+      0.7639,
+      0.9911
+    ],
+    "page_hit_at_5_ci95": [
+      0.4601,
+      0.8464
+    ],
+    "page_hit_at_10_ci95": [
+      0.6861,
+      0.9706
+    ],
+    "page_hit_at_12_ci95": [
+      0.6861,
+      0.9706
+    ],
+    "page_hit_at_5_all_ci95": [
+      0.4601,
+      0.8464
+    ],
+    "page_hit_at_10_all_ci95": [
+      0.6861,
+      0.9706
+    ],
+    "page_hit_at_12_all_ci95": [
+      0.6861,
+      0.9706
+    ],
+    "correctness_mean_ci95": [
+      0.6243,
+      0.9448
+    ],
+    "faithfulness_mean_ci95": [
+      0.9516,
+      0.9984
+    ],
+    "refusal_accuracy_ci95": [
+      0.2065,
+      1.0
+    ],
+    "latency_p50_s": 7.838998317718506,
+    "latency_p95_s": 13.787534034252166,
+    "backend_counts": {
+      "gemini": 20
+    },
+    "by_category": {
+      "cross_grade": {
+        "n": 3,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.3333333333333333,
+        "page_hit_at_10": 0.6666666666666666
+      },
+      "formula": {
+        "n": 3,
+        "hit_at_5": 0.6666666666666666,
+        "hit_at_10": 0.6666666666666666,
+        "page_hit_at_5": 0.0,
+        "page_hit_at_10": 0.5
+      },
+      "higher_from_lower_profile": {
+        "n": 2,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.5,
+        "page_hit_at_10": 1.0
+      },
+      "multi_part": {
+        "n": 3,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 1.0,
+        "page_hit_at_10": 1.0
+      },
+      "multi_turn": {
+        "n": 9,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "page_hit_at_5": 0.8888888888888888,
+        "page_hit_at_10": 1.0
+      }
+    },
+    "pipeline": "agent",
+    "ttft_p50_s": 1.7825,
+    "ttft_p95_s": 3.242,
+    "e2e_ttft_p50_s": 5.487,
+    "e2e_ttft_p95_s": 11.3824,
+    "llm_calls_total": 50,
+    "llm_calls_mean": 2.5,
+    "tokens_total": {
+      "input_tokens": 186716,
+      "output_tokens": 12125,
+      "total_tokens": 198841
+    },
+    "n_fallback_queries": 0,
+    "fallback_contaminated": false,
+    "n_truncated": 0,
+    "truncation_rate": 0.0,
+    "n_errors": 0,
+    "judge_model_counts": {
+      "gemini-3.1-flash-lite": 20
+    },
+    "n_judge_unavailable": 0,
+    "pin_judge": true,
+    "use_history": true,
+    "use_cleanup": false
+  },
+  "per_query": [
+    {
+      "id": "v2-01",
+      "question": "I am a Class 11 Biology student. Explain what role a salt bridge plays in a galvanic (voltaic) cell and why it is necessary.",
+      "category": "higher_from_lower_profile",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_ii",
+        "ncert_class12_chemistry_chemistry_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": false,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": false,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 25,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, here is the explanation of the role and necessity of a salt bridge in a galvanic (voltaic) cell:\n\n* **Role of a Salt Bridge:** The salt bridge connects the electrolytes of the two half-cells internally [Class 12 Chemistry-I, p. 33]. It provides an electric contact between the two solutions without allowing them to mix with each other [Class 12 Chemistry-I, p. 32; Class 11 Chemistry Part II, p. 250]. Through this connection, electricity (or current) flows from the solution in one beaker to the solution in the other by the migration of ions [Class 11 Chemistry Part II, p. 250]. It also completes the circuit inside the cell [Class 11 Chemistry Part II, p. 250]. \n* **Why it is Necessary:** It is necessary because the transfer of electrons in a Daniell cell takes place indirectly through the metallic wire connecting the two rods rather than directly [Class 11 Chemistry Part II, p. 250]. The salt bridge enables this indirect setup by separating the zinc metal from the copper sulphate solution [Class 11 Chemistry Part II, p. 250] and maintaining electrical contact and ion migration between the two half-cell solutions so that current can flow [Class 12 Chemistry-I, p. 32, 33; Class 11 Chemistry Part II, p. 250]. \n*(Note: Excerpts also mention that a salt bridge typically consists of a U-tube containing a solution of potassium chloride or ammonium nitrate, usually solidified by boiling with agar-agar and cooling to a jelly-like substance [Class 11 Chemistry Part II, p. 250], and that sometimes when both electrodes dip in the same electrolyte solution, a salt bridge is not required [Class 12 Chemistry-I, p. 33].)*",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 8.119,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.058,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The salt bridge connects the electrolytes of the two half-cells internally.",
+            "faithful": true
+          },
+          {
+            "text": "It provides an electric contact between the two solutions without allowing them to mix with each other.",
+            "faithful": true
+          },
+          {
+            "text": "Electricity flows from the solution in one beaker to the solution in the other by the migration of ions through the salt bridge.",
+            "faithful": true
+          },
+          {
+            "text": "The salt bridge completes the circuit inside the cell.",
+            "faithful": true
+          },
+          {
+            "text": "The salt bridge is necessary to allow the indirect transfer of electrons through an external wire by separating the reactants.",
+            "faithful": true
+          },
+          {
+            "text": "A salt bridge is not required if both electrodes dip in the same electrolyte solution.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 9,
+          "n_valid": 9,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I, p. 32; Class 11 Chemistry Part II",
+              "page": "250",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part II",
+              "page": "250",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part II",
+              "page": "250",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part II",
+              "page": "250",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part II",
+              "page": "250",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I, p. 32, 33; Class 11 Chemistry Part II",
+              "page": "250",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part II",
+              "page": "250",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "salt bridge",
+            "ion"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identified all expected points and supported them with the provided textbook context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 9428,
+        "output_tokens": 544,
+        "total_tokens": 9972
+      },
+      "ttft_s": 1.259,
+      "e2e_ttft_s": 5.709,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "role of a salt bridge in a galvanic voltaic cell and why it is necessary"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-02",
+      "question": "Coming from Class 10 Science, explain Gauss's law and use it to find the electric field due to an infinitely long charged wire.",
+      "category": "higher_from_lower_profile",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 48,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, here is the explanation of Gauss's law and its application to find the electric field due to an infinitely long charged wire.\n\n### **Explanation of Gauss's Law**\n* **Definition and Relationship:** Gauss's law states that the flux of the electric field through any closed surface $S$ is $1/\\varepsilon_0$ times the total charge enclosed by $S$ [Class 12 Physics Part-I, p. 39]. \n* **Analogy:** Gauss's law relates a physical quantity on the periphery or boundary (the electric field) to the source in the interior (the charge) [Class 12 Physics Part-I, p. 119]. \n* **Usefulness:** It is especially useful in determining the electric field $\\mathbf{E}$ when the source distribution has simple symmetry [Class 12 Physics Part-I, p. 39]. The surface chosen for its application is called a **Gaussian surface**, which can pass through continuous charge distributions but should not pass through any discrete charge because the electric field due to discrete charges is not well defined at their location [Class 12 Physics Part-I, p. 31].\n* **Foundation:** Gauss's law is based on the inverse square dependence on distance contained in Coulomb’s law [Class 12 Physics Part-I, p. 31].\n\n---\n\n### **Electric Field Due to an Infinitely Long Straight Uniformly Charged Wire**\nTo calculate the field, we consider an infinitely long thin straight wire with a uniform linear charge density $\\lambda$ [Class 12 Physics Part-I, p. 33]. \n\n1. **Symmetry and Field Direction:** \n   * The wire acts as an axis of symmetry [Class 12 Physics Part-I, p. 33]. \n   * The total electric field at any point $P$ is radial (outward if $\\lambda > 0$, inward if $\\lambda < 0$) in the plane cutting the wire normally [Class 12 Physics Part-I, p. 33].\n   * Because the wire is infinite, the electric field does not depend on the position of $P$ along the length of the wire; its magnitude depends only on the radial distance $r$ [Class 12 Physics Part-I, p. 33].\n\n2. **Choice of Gaussian Surface:** \n   * We imagine a cylindrical Gaussian surface of radius $r$ and length $l$ centered on the wire [Class 12 Physics Part-I, p. 33]. \n   * Because the field is everywhere radial, the flux through the two flat ends of the cylindrical Gaussian surface is zero [Class 12 Physics Part-I, p. 33].\n   * At the curved cylindrical part of the surface, $\\mathbf{E}$ is normal to the surface at every point, and its magnitude is constant because it depends only on $r$ [Class 12 Physics Part-I, p. 33]. The surface area of this curved part is $2\\pi rl$ [Class 12 Physics Part-I, p. 33].\n\n3. **Formula and Result:**\n   Using Gauss's law, the electric field magnitude is given by:\n   $$\\mathbf{E} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\hat{n}$$\n   where $r$ is the perpendicular distance of the point from the wire, and $\\hat{n}$ is the radial unit vector in the plane normal to the wire passing through the point [Class 12 Physics Part-I, p. 39].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 8.307,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.547,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Gauss's law states that the flux of the electric field through any closed surface S is 1/epsilon-naught times the total charge enclosed by S.",
+            "faithful": true
+          },
+          {
+            "text": "Gauss's law relates a physical quantity on the periphery or boundary to the source in the interior.",
+            "faithful": true
+          },
+          {
+            "text": "Gauss's law is useful for determining the electric field when the source distribution has simple symmetry.",
+            "faithful": true
+          },
+          {
+            "text": "A Gaussian surface can pass through continuous charge distributions but should not pass through discrete charges.",
+            "faithful": true
+          },
+          {
+            "text": "Gauss's law is based on the inverse square dependence on distance contained in Coulomb’s law.",
+            "faithful": true
+          },
+          {
+            "text": "For an infinitely long wire with linear charge density lambda, the electric field is radial and its magnitude depends only on the radial distance r.",
+            "faithful": true
+          },
+          {
+            "text": "A cylindrical Gaussian surface is used to calculate the field due to an infinitely long wire.",
+            "faithful": true
+          },
+          {
+            "text": "The flux through the two ends of the cylindrical Gaussian surface is zero, and the flux through the curved part is E multiplied by 2*pi*r*l.",
+            "faithful": true
+          },
+          {
+            "text": "The electric field due to an infinitely long wire is E = lambda / (2*pi*epsilon0*r) * n-hat.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 9,
+          "total": 9
+        },
+        "citation_check": {
+          "n_citations": 14,
+          "n_valid": 14,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "39",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "119",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "39",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "31",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "31",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "33",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "39",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Gauss",
+            "wire"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately explained Gauss's law and correctly derived the electric field for an infinitely long wire using the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 8447,
+        "output_tokens": 929,
+        "total_tokens": 9376
+      },
+      "ttft_s": 1.77,
+      "e2e_ttft_s": 6.275,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Gauss's law statement and application",
+          "electric field due to an infinitely long charged wire using Gauss law"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Physics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-03",
+      "question": "Compare how photosynthesis is explained in Class 10 Science and in Class 11 Biology.",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class11_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": false,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": false,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 93,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class10_science_science"
+        }
+      ],
+      "answer": "Based on the provided excerpts, here is a comparison of how photosynthesis is explained in the Class 10 Science and Class 11 Biology textbooks.\n\n### Cited Facts from Class 10 Science\n* **Overall Process & Events:** Photosynthesis is described through three main events: (i) absorption of light energy by chlorophyll, (ii) conversion of light energy to chemical energy and splitting of water molecules into hydrogen and oxygen, and (iii) reduction of carbon dioxide to carbohydrates [Class 10 Science, p. 82]. \n* **Raw Materials & Requirements:** Experiments demonstrate that chlorophyll [Class 10 Science, p. 82], sunlight, and carbon dioxide ($CO_2$) are essential for photosynthesis [Class 10 Science, p. 83, 133]. Water is taken up from the soil by roots, and other raw materials like nitrogen, phosphorus, iron, and magnesium are also absorbed from the soil [Class 10 Science, p. 83].\n* **Gas Exchange & Stomata:** Carbon dioxide enters and oxygen is released through tiny pores called stomata on the leaves (and across the surface of stems and roots) [Class 10 Science, p. 83]. During the day, $CO_2$ generated during respiration is used up for photosynthesis, making oxygen release the major event [Class 10 Science, p. 89].\n* **Products:** Glucose is produced, which is usually stored as starch [Class 10 Science, p. 82]. Oxygen is released as a by-product during the day [Class 10 Science, p. 89].\n\n### Cited Facts from Class 11 Biology\n* **Historical Background & Empirical Equations:** Julius von Sachs provided evidence that green parts make glucose, which is stored as starch [Class 11 Biology, p. 135]. T.W. Engelmann used a prism to split light and illuminated the green alga *Cladophora* with aerobic bacteria to describe a first action spectrum of photosynthesis [Class 11 Biology, p. 135]. Cornelius van Niel demonstrated that photosynthesis is a light-dependent reaction where hydrogen from a suitable oxidisable compound reduces $CO_2$ to carbohydrates, proving through radioisotopic techniques that the evolved $O_2$ comes from $H_2O$ [Class 11 Biology, p. 135].\n* **Empirical Equations:** The text notes the overall process represented as:\n  $$6\\text{CO}_2 + 12\\text{H}_2\\text{O} \\xrightarrow{\\text{Light}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{H}_2\\text{O} + 6\\text{O}_2$$\n  where $\\text{C}_6\\text{H}_{12}\\text{O}_6$ represents glucose [Class 11 Biology, p. 135].\n* **Pigments:** Paper chromatography separates leaf pigments into four types: Chlorophyll a (bright or blue-green), chlorophyll b (yellow-green), xanthophylls (yellow), and carotenoids (yellow to yellow-orange) [Class 11 Biology, p. 137]. Chlorophyll a is identified as the chief pigment associated with photosynthesis, showing maximum absorption and higher rates of photosynthesis in the blue and red regions of the spectrum [Class 11 Biology, p. 137].\n* **Mechanisms and Detailed Stages:** \n  * Photosynthesis has two stages: the **light reaction** and the carbon fixing reactions [Class 11 Biology, p. 151].\n  * The **light reaction** takes place on the thylakoid membranes [Class 11 Biology, p. 151] and involves two photosystems, **PS I** (with a reaction centre P700 absorbing at 700 nm) and **PS II** (with a reaction centre P680 absorbing red light at 680 nm) [Class 11 Biology, p. 151]. \n  * Electrons excited by light move through an electron transport system in a **Z scheme** (based on redox potential) to reduce $\\text{NADP}^+$ to $\\text{NADPH} + \\text{H}^+$ [Class 11 Biology, p. 139, 151].\n  * **Splitting of water** is associated with **PS II** (located on the inner side of the thylakoid membrane), splitting water into $4\\text{H}^+$, $\\text{O}_2$, and $4\\text{e}^-$ to continuously supply electrons and release oxygen [Class 11 Biology, p. 139, 151].\n  * A proton gradient is created, and the breakdown of this gradient through the $F_0$ part of the **ATPase** enzyme releases energy for the synthesis of **ATP** [Class 11 Biology, p. 151].\n* **Carbon Fixation & Pathways:** \n  * In the **carbon fixation cycle**, $CO_2$ is added by the enzyme **RuBisCO** to a 5-carbon compound **RuBP**, converted to 2 molecules of 3-carbon **PGA**, and then converted to sugar via the **Calvin cycle** while regenerating RuBP, utilizing the **ATP** and **NADPH** from the light reaction [Class 11 Biology, p. 151]. RuBisCO can also catalyze a wasteful oxygenation reaction in $C_3$ plants called **photorespiration** [Class 11 Biology, p. 151].\n  * Some tropical plants show a special type of photosynthesis called the **$C_4$ pathway** ($C_4$ pathway), where the first $CO_2$ fixation product in the mesophyll is a 4-carbon compound, and the **Calvin pathway** is carried out in the bundle sheath cells [Class 11 Biology, p. 151].\n* **Factors Affecting Photosynthesis:** Rates are influenced by internal and external factors [Class 11 Biology, p. 149]. When multiple factors affect a biochemical process, **Blackman’s (1905) Law of Limiting Factors** comes into effect, stating that the rate is determined by the factor nearest to its minimal value [Class 11 Biology, p. 149]. Light intensity, light quality, duration, $CO_2$ concentration, temperature, and water also affect the rate [Class 11 Biology, p. 149].\n\n---\n\n### [Synthesis / Connecting Note]\nThe provided excerpts do not explicitly connect or compare how the two textbooks approach the topic of photosynthesis beyond both stating the basic overarching concept that green plants use light energy, carbon dioxide, and water to synthesize carbohydrates and release oxygen. \n\nThe Class 10 Science text introduces photosynthesis at a foundational level, outlining general events, basic raw materials, gas exchange via stomata, and simple starch/iodine tests. In contrast, the Class 11 Biology text details the topic at an advanced biochemical and physiological level, explicitly naming specific scientific experiments (such as those by Julius von Sachs, T.W. Engelmann, and Cornelius van Niel), four distinct leaf pigments separated by paper chromatography, photosystems (**PS I** and **PS II**), the **Z scheme**, the water splitting complex, **ATPase**, the **Calvin cycle**, **RuBisCO**, **RuBP**, **PGA**, **photorespiration**, the **$C_4$ pathway**, and **Blackman’s (1905) Law of Limiting Factors**.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 10.229,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.511,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Class 10 Science describes photosynthesis through three main events: absorption of light energy by chlorophyll, conversion of light energy to chemical energy and splitting of water, and reduction of c",
+            "faithful": true
+          },
+          {
+            "text": "Class 10 Science identifies chlorophyll, sunlight, and carbon dioxide as essential requirements for photosynthesis.",
+            "faithful": true
+          },
+          {
+            "text": "Class 10 Science notes that glucose is produced and stored as starch.",
+            "faithful": true
+          },
+          {
+            "text": "Class 11 Biology details the light reaction involving PS I and PS II, the Z scheme, and the splitting of water.",
+            "faithful": true
+          },
+          {
+            "text": "Class 11 Biology explains the Calvin cycle, RuBisCO, RuBP, and the C3/C4 pathways.",
+            "faithful": true
+          },
+          {
+            "text": "Class 11 Biology discusses historical experiments by Julius von Sachs, T.W. Engelmann, and Cornelius van Niel.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 23,
+          "n_valid": 23,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 10 Science",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "83",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "83",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "89",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "89",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "135",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "135",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "135",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "135",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "137",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "137",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "151",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "151",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "151",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "151",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "151",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "151",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "151",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "149",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "149",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biology",
+              "page": "149",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "photosynthesis",
+            "Calvin"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately compares the foundational level of Class 10 with the advanced biochemical level of Class 11 using the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 9292,
+        "output_tokens": 1793,
+        "total_tokens": 11085
+      },
+      "ttft_s": 2.42,
+      "e2e_ttft_s": 5.882,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "photosynthesis Class 10 Science",
+          "photosynthesis Class 11 Biology"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Science",
+          "Biology"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Science",
+            "Biology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-04",
+      "question": "How does the magnetic field around a current-carrying wire go from the Class 10 Science right-hand thumb rule to the Class 12 Physics quantitative Biot-Savart law?",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 129,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class10_science_science"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, here is how the concept of the magnetic field around a current-carrying wire is developed:\n\n### Cited Facts from Each Source\n\n* **Class 10 Science:**\n  * **Right-hand thumb rule:** If you hold a current-carrying straight conductor in your right hand with the thumb pointing in the direction of the current, your fingers wrap around the conductor in the direction of the magnetic field lines [Class 10 Science, p. 200].\n  * When viewed from the east end, the magnetic field below or above a horizontal east-west power line turns clockwise in a plane perpendicular to the wire, and anti-clockwise when viewed from the west end [Class 10 Science, p. 200]. \n  * Reversing the direction of the current through a straight wire (e.g., from north-south to south-north) reverses the direction of the deflection of a compass needle beneath it, meaning the direction of the magnetic field produced is also reversed [Class 10 Science, p. 198].\n\n* **Class 12 Physics Part-I:**\n  * **Biot-Savart law:** The quantitative magnitude of the magnetic field element $dB$ due to a current element $I \\, dl$ is given by the basic equation:\n    $$\\theta \\quad \\mu_0 I \\, d \\, l \\, \\sin \\quad d B = [4.7(b)] \\quad 2 \\quad 4 \\pi \\quad r$$\n    [Class 12 Physics Part-I, p. 114].\n  * The proportionality constant in SI units is $\\frac{\\mu_0}{4\\pi} = 10^{-7} \\text{ Tm/A}$, where $\\mu_0$ is the permeability of free space (or vacuum) [Class 12 Physics Part-I, p. 114].\n  * Characteristics of the Biot-Savart law include that both it and Coulomb's law depend inversely on the square of the distance, but the magnetic field is produced by a vector source ($I \\, dl$) and its direction is perpendicular to the plane containing the displacement vector $r$ and current element $I \\, dl$ [Class 12 Physics Part-I, p. 114]. Furthermore, along the direction of $dl$ ($\\theta = 0, \\sin\\theta = 0$), the magnetic field magnitude is zero [Class 12 Physics Part-I, p. 114].\n\n---\n\n### [Synthesis / Connecting Note]\nThe provided excerpts do not explicitly connect the qualitative description of the right-hand thumb rule from Class 10 Science to the mathematical formulation of the Biot-Savart law in Class 12 Physics. Class 10 Science introduces the qualitative direction of the magnetic field lines around a straight conductor using the right-hand thumb rule and simple compass deflection observations [Class 10 Science, pp. 198, 200]. In contrast, Class 12 Physics quantitatively formalizes the magnetic field using the vector-based Biot-Savart law, which calculates the exact magnitude $dB$ based on current, length element, angle, and distance [Class 12 Physics Part-I, p. 114].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 5.061,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.592,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The Class 10 Science right-hand thumb rule states that if you hold a current-carrying straight conductor in your right hand with the thumb pointing in the direction of the current, your fingers wrap a",
+            "faithful": true
+          },
+          {
+            "text": "Class 10 Science notes that reversing the current direction reverses the magnetic field direction.",
+            "faithful": true
+          },
+          {
+            "text": "Class 12 Physics introduces the Biot-Savart law to quantitatively determine the magnetic field magnitude dB due to a current element I dl.",
+            "faithful": true
+          },
+          {
+            "text": "The Biot-Savart law involves the permeability of free space (mu0) and depends on the distance and angle relative to the current element.",
+            "faithful": true
+          },
+          {
+            "text": "The provided textbook excerpts do not explicitly derive or connect the qualitative right-hand thumb rule to the quantitative Biot-Savart law.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 8,
+          "n_valid": 8,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 10 Science",
+              "page": "200",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "200",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "198",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "114",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "114",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "114",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "114",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "114",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Biot",
+            "right-hand"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identifies the two levels of explanation and notes the lack of an explicit derivation in the provided text.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 9096,
+        "output_tokens": 874,
+        "total_tokens": 9970
+      },
+      "ttft_s": 1.163,
+      "e2e_ttft_s": 3.183,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "right-hand thumb rule magnetic field current-carrying wire Class 10 Science",
+          "Biot-Savart law quantitative magnetic field Class 12 Physics"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Physics",
+          "Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-05",
+      "question": "How are aldehydes and ketones named? Connect the functional-group idea from Class 10 Carbon compounds to Class 12 nomenclature.",
+      "category": "cross_grade",
+      "expected_books": [
+        "ncert_class10_science_science",
+        "ncert_class12_chemistry_chemistry_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "page_hit_at_12": false,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 83,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class10_science_science"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, here is how aldehydes and ketones are named, along with the connection between the Class 10 functional-group concepts and Class 12 nomenclature.\n\n### 1. Naming of Aldehydes and Ketones (Class 12 Nomenclature)\n\n* **Common Names:**\n  * **Ketones:** The common names of ketones are derived by naming the two alkyl or aryl groups bonded to the carbonyl group [Class 12 Chemistry-II, p. 229]. The locations of substituents are indicated by Greek letters ($\\alpha, \\alpha', \\beta, \\beta'$, etc.) beginning with the carbon atoms next to the carbonyl group [Class 12 Chemistry-II, p. 229]. The simplest dimethyl ketone is called acetone [Class 12 Chemistry-II, p. 229]. Alkyl phenyl ketones are named by adding the name of the acyl group as a prefix to the word *phenone* [Class 12 Chemistry-II, p. 229].\n  * **Aldehydes:** Some aldehydes have historical common names (such as formaldehyde for $\\text{HCHO}$, acetaldehyde for $\\text{CH}_3\\text{CHO}$, and valeraldehyde for $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{CHO}$) [Class 12 Chemistry-II, pp. 229, 230]. The simplest aromatic aldehyde carrying the aldehyde group on a benzene ring is *benzenecarbaldehyde*, though the common name *benzaldehyde* is also accepted by IUPAC [Class 12 Chemistry-II, p. 229].\n\n* **IUPAC Names:**\n  * **Open-chain aliphatic aldehydes and ketones:** Their IUPAC names are derived from the corresponding alkanes by replacing the ending *-e* with *-al* and *-one* respectively [Class 12 Chemistry-II, p. 229].\n  * **Numbering:** For aldehydes, the longest carbon chain is numbered starting from the carbon of the aldehyde group [Class 12 Chemistry-II, p. 229]. For ketones, numbering begins from the end nearer to the carbonyl group [Class 12 Chemistry-II, p. 229]. \n  * **Substituents:** Substituents are prefixed in alphabetical order along with numerals indicating their positions in the chain [Class 12 Chemistry-II, p. 229].\n  * **Cyclic systems:** For cyclic ketones, the carbonyl carbon is numbered one [Class 12 Chemistry-II, p. 229]. When an aldehyde group is attached to a ring, the suffix *carbaldehyde* is added after the full name of the cycloalkane, with ring carbon numbering starting from the carbon atom attached to the aldehyde group [Class 12 Chemistry-II, p. 229].\n\n---\n\n### [Synthesis / Connecting Note]\n\n* **Class 10 Science perspective:** Class 10 introduces heteroatoms and specific functional groups (such as aldehydes and ketones) that replace hydrogen atoms in a hydrocarbon chain [Class 10 Science, p. 66]. It establishes the foundational concept of a **homologous series**, noting that the presence of a specific functional group decides the properties of the carbon compound regardless of the length of the carbon chain [Class 10 Science, p. 66]. It also broadly categorizes functional groups and their general presence (see Table 4.3, [Class 10 Science, p. 66]) and highlights that functional groups bestow characteristic properties to carbon compounds (see point 7, [Class 10 Science, p. 77]).\n* **Class 12 Chemistry-II perspective:** Class 12 builds directly on this functional-group foundation by providing detailed systematic rules for nomenclature (common naming using alkyl/aryl groups or Greek letter locants, and IUPAC rules substituting *-e* with *-al* or *-one*, proper chain numbering, and ring suffixes like *carbaldehyde*) as outlined in Chapter 8 (see [Class 12 Chemistry-II, p. 229] and Table 8.1 on [Class 12 Chemistry-II, p. 230]). \n\nThe excerpts do not contain any further explicit statements connecting the two grade-level treatments beyond this progression from identifying functional groups in Class 10 to applying formal IUPAC and common nomenclature rules in Class 12.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 14.432,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.015,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Common names of ketones are derived by naming two alkyl or aryl groups bonded to the carbonyl group.",
+            "faithful": true
+          },
+          {
+            "text": "Locations of substituents in ketones are indicated by Greek letters starting with the carbon atoms next to the carbonyl group.",
+            "faithful": true
+          },
+          {
+            "text": "The simplest dimethyl ketone is called acetone.",
+            "faithful": true
+          },
+          {
+            "text": "Alkyl phenyl ketones are named by adding the name of the acyl group as a prefix to the word phenone.",
+            "faithful": true
+          },
+          {
+            "text": "Some aldehydes have historical common names like formaldehyde, acetaldehyde, and valeraldehyde.",
+            "faithful": true
+          },
+          {
+            "text": "The simplest aromatic aldehyde is benzenecarbaldehyde, though benzaldehyde is also accepted by IUPAC.",
+            "faithful": true
+          },
+          {
+            "text": "IUPAC names for open-chain aliphatic aldehydes and ketones are derived from alkanes by replacing -e with -al and -one respectively.",
+            "faithful": true
+          },
+          {
+            "text": "For aldehydes, the longest chain is numbered starting from the aldehyde carbon.",
+            "faithful": true
+          },
+          {
+            "text": "For ketones, numbering begins from the end nearer to the carbonyl group.",
+            "faithful": true
+          },
+          {
+            "text": "Substituents are prefixed in alphabetical order with numerals indicating their positions.",
+            "faithful": true
+          },
+          {
+            "text": "For cyclic ketones, the carbonyl carbon is numbered one.",
+            "faithful": true
+          },
+          {
+            "text": "When an aldehyde is attached to a ring, the suffix carbaldehyde is added after the cycloalkane name.",
+            "faithful": true
+          },
+          {
+            "text": "Class 10 introduces functional groups as heteroatoms replacing hydrogen in a hydrocarbon chain.",
+            "faithful": true
+          },
+          {
+            "text": "Class 10 establishes the concept of a homologous series where the same functional group determines properties regardless of chain length.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 14,
+          "total": 14
+        },
+        "citation_check": {
+          "n_citations": 17,
+          "n_valid": 17,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "66",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "66",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "66",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 10 Science",
+              "page": "77",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "229",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-II",
+              "page": "230",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "aldehyde",
+            "ketone"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately synthesizes the nomenclature rules from Class 12 and connects them to the functional group concepts introduced in Class 10.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 8234,
+        "output_tokens": 1123,
+        "total_tokens": 9357
+      },
+      "ttft_s": 1.486,
+      "e2e_ttft_s": 11.372,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "naming of aldehydes and ketones nomenclature class 12 chemistry",
+          "carbon and its compounds functional groups class 10 science"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry",
+          "Science"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-06",
+      "question": "Explain the Hardy-Weinberg principle and list the five factors that can disturb the resulting genetic equilibrium.",
+      "category": "multi_part",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 132,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_economics_introductory_microeconomics"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class12_biology_biology"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, here is the explanation of the Hardy-Weinberg principle and the factors that affect its genetic equilibrium:\n\n### **Hardy-Weinberg Principle**\n* The Hardy-Weinberg principle states that allele frequencies in a population are stable and constant from generation to generation, meaning the gene pool (total genes and their alleles in a population) remains a constant [Class 12 Biology, p. 86]. \n* This stability is called **genetic equilibrium** [Class 12 Biology, p. 86].\n* The sum total of all allelic frequencies is equal to 1 [Class 12 Biology, p. 86]. Individual frequencies can be represented by variables such as $p$ and $q$ [Class 12 Biology, p. 86–87]. \n* For a diploid individual where $p$ and $q$ represent the frequencies of alleles $A$ and $a$, the frequencies of different genotypes are:\n  * Frequency of $AA$ individuals = $p^2$ [Class 12 Biology, p. 87]\n  * Frequency of $aa$ individuals = $q^2$ [Class 12 Biology, p. 87]\n  * Frequency of $Aa$ individuals = $2pq$ [Class 12 Biology, p. 87]\n* This relationship is expressed by the binomial expansion equation:\n  $$p^2 + 2pq + q^2 = 1$$ [Class 12 Biology, p. 87]\n* When the measured frequency differs from the expected values, the difference indicates the extent of evolutionary change, as any disturbance or change in allele frequencies in a population's genetic equilibrium results in evolution [Class 12 Biology, p. 87].\n\n---\n\n### **Five Factors Affecting Hardy-Weinberg Equilibrium**\nThe five factors known to affect the Hardy-Weinberg equilibrium are:\n1. **Gene migration or gene flow:** When a section of a population migrates to another place and population, gene frequencies change in both the original and new populations as new genes/alleles are added or lost [Class 12 Biology, p. 87].\n2. **Genetic drift:** Change in allele frequency occurring by chance [Class 12 Biology, p. 87].\n3. **Mutation:** Pre-existing advantageous mutations that are selected can result in new phenotypes and eventually speciation [Class 12 Biology, p. 87].\n4. **Genetic recombination:** Variations due to recombination during gametogenesis [Class 12 Biology, p. 87].\n5. **Natural selection:** A process where heritable variations enabling better survival allow individuals to reproduce and leave a greater number of progeny [Class 12 Biology, p. 87].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 5.075,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.011,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The Hardy-Weinberg principle states that allele frequencies in a population are stable and constant from generation to generation, meaning the gene pool remains a constant.",
+            "faithful": true
+          },
+          {
+            "text": "This stability is called genetic equilibrium.",
+            "faithful": true
+          },
+          {
+            "text": "The sum total of all allelic frequencies is equal to 1.",
+            "faithful": true
+          },
+          {
+            "text": "For a diploid individual where p and q represent the frequencies of alleles A and a, the frequencies of different genotypes are: Frequency of AA individuals = p^2, Frequency of aa individuals = q^2, F",
+            "faithful": true
+          },
+          {
+            "text": "This relationship is expressed by the binomial expansion equation: p^2 + 2pq + q^2 = 1.",
+            "faithful": true
+          },
+          {
+            "text": "When the measured frequency differs from the expected values, the difference indicates the extent of evolutionary change, as any disturbance or change in allele frequencies in a population's genetic e",
+            "faithful": true
+          },
+          {
+            "text": "The five factors known to affect the Hardy-Weinberg equilibrium are: gene migration or gene flow, genetic drift, mutation, genetic recombination, and natural selection.",
+            "faithful": true
+          },
+          {
+            "text": "Gene migration or gene flow occurs when a section of a population migrates to another place and population, changing gene frequencies in both.",
+            "faithful": true
+          },
+          {
+            "text": "Genetic drift is a change in allele frequency occurring by chance.",
+            "faithful": true
+          },
+          {
+            "text": "Mutation involves pre-existing advantageous mutations that are selected, resulting in new phenotypes.",
+            "faithful": true
+          },
+          {
+            "text": "Genetic recombination refers to variations due to recombination during gametogenesis.",
+            "faithful": true
+          },
+          {
+            "text": "Natural selection is a process where heritable variations enabling better survival allow individuals to reproduce and leave a greater number of progeny.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 12,
+          "total": 12
+        },
+        "citation_check": {
+          "n_citations": 13,
+          "n_valid": 13,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Biology",
+              "page": "86",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "86",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "86",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "87",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 3,
+          "found": [
+            "Hardy",
+            "Weinberg",
+            "genetic drift"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately explained the principle and listed all five factors as required.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 11116,
+        "output_tokens": 626,
+        "total_tokens": 11742
+      },
+      "ttft_s": 1.365,
+      "e2e_ttft_s": 3.345,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-07",
+      "question": "State Bohr's postulates for the hydrogen atom and derive/express the energy of the electron in the nth orbit.",
+      "category": "multi_part",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 96,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, here are Bohr's postulates for the hydrogen atom and the expression for the energy of the electron in the $n^{\\text{th}}$ orbit:\n\n### **Bohr's Postulates for the Hydrogen Atom**\n1. **First Postulate (Stationary States / Orbits):** An electron in the hydrogen atom can revolve around the nucleus in certain stable, circular paths of fixed radius and energy called stationary states or allowed energy states without the emission of radiant energy [Class 11 Chemistry Part-I, p. 46, Class 12 Physics Part-II, p. 298].\n2. **Second Postulate (Quantisation of Angular Momentum):** The electron revolves around the nucleus only in those orbits for which the angular momentum ($L$) is some integral multiple of $h/2\\pi$ [Class 12 Physics Part-II, p. 299]. This quantisation condition is expressed as:\n   $$L = m_e v r_n = \\frac{n h}{2\\pi} \\quad (n = 1, 2, 3, \\dots)$$\n   [Class 11 Chemistry Part-I, p. 46; Class 12 Physics Part-II, p. 299]\n3. **Third Postulate (Frequency Rule / Transitions):** An electron might make a transition from one of its specified non-radiating orbits to another [Class 12 Physics Part-II, p. 299]. Energy is absorbed when an electron moves from a lower stationary state to a higher stationary state, and emitted when it moves from a higher stationary state to a lower stationary state [Class 11 Chemistry Part-I, p. 46]. The frequency ($\\nu$) of the emitted or absorbed photon is given by Bohr's frequency rule:\n   $$h\\nu = E_i - E_f \\quad (\\text{or } \\Delta E = E_2 - E_1)$$\n   where $E_i$ (or $E_2$) and $E_f$ (or $E_1$) are the energies of the higher and lower states, respectively [Class 11 Chemistry Part-I, p. 46; Class 12 Physics Part-II, p. 299].\n\n---\n\n### **Energy of the Electron in the $n^{\\text{th}}$ Orbit**\nBy substituting the value of the orbital radius into the total energy expression, the total energy of the electron in the $n^{\\text{th}}$ stationary state of a hydrogen atom ($E_n$) is obtained as:\n$$E_n = -\\frac{m e^4}{8n^2 \\varepsilon_0^2 h^2}$$\n[Class 12 Physics Part-II, p. 299]\n\nSubstituting numerical values, this yields:\n$$E_n = -\\frac{2.18 \\times 10^{-18}}{n^2} \\text{ J}$$\n[Class 12 Physics Part-II, p. 299]\n\nExpressing this in electron volts ($\\text{eV}$) using $1\\text{ eV} = 1.6 \\times 10^{-19}\\text{ J}$:\n$$E_n = -\\frac{13.6}{n^2} \\text{ eV}$$\n[Class 12 Physics Part-II, p. 299]\n*(Note: This is also expressed in terms of the Rydberg constant $R_H$ as $E_n = -R_H \\left(\\frac{1}{n^2}\\right)$, where $R_H = 2.18 \\times 10^{-18}\\text{ J}$ [Class 11 Chemistry Part-I, p. 47]).*",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 4.815,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.107,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "An electron in the hydrogen atom can revolve around the nucleus in certain stable, circular paths of fixed radius and energy called stationary states or allowed energy states without the emission of r",
+            "faithful": true
+          },
+          {
+            "text": "The electron revolves around the nucleus only in those orbits for which the angular momentum (L) is some integral multiple of h/2π.",
+            "faithful": true
+          },
+          {
+            "text": "The quantisation condition is expressed as L = mevrn = nh/2π (n = 1, 2, 3, ...).",
+            "faithful": true
+          },
+          {
+            "text": "An electron might make a transition from one of its specified non-radiating orbits to another, absorbing or emitting energy in the form of a photon.",
+            "faithful": true
+          },
+          {
+            "text": "The frequency (ν) of the emitted or absorbed photon is given by Bohr's frequency rule: hν = Ei - Ef.",
+            "faithful": true
+          },
+          {
+            "text": "The total energy of the electron in the nth stationary state of a hydrogen atom is En = -me^4 / (8n^2 ε0^2 h^2).",
+            "faithful": true
+          },
+          {
+            "text": "The energy expression in joules is En = -2.18 × 10^-18 / n^2 J.",
+            "faithful": true
+          },
+          {
+            "text": "The energy expression in electron volts is En = -13.6 / n^2 eV.",
+            "faithful": true
+          },
+          {
+            "text": "The energy can also be expressed as En = -RH (1/n^2) where RH = 2.18 × 10^-18 J.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 9,
+          "total": 9
+        },
+        "citation_check": {
+          "n_citations": 10,
+          "n_valid": 10,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Chemistry Part-I, p. 46, Class 12 Physics Part-II",
+              "page": "298",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-II",
+              "page": "299",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I, p. 46; Class 12 Physics Part-II",
+              "page": "299",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-II",
+              "page": "299",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "46",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I, p. 46; Class 12 Physics Part-II",
+              "page": "299",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-II",
+              "page": "299",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-II",
+              "page": "299",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-II",
+              "page": "299",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "47",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Bohr",
+            "13.6"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately stated the three postulates and derived the energy expression as requested.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 11147,
+        "output_tokens": 856,
+        "total_tokens": 12003
+      },
+      "ttft_s": 1.281,
+      "e2e_ttft_s": 2.693,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-08",
+      "question": "State Kepler's three laws of planetary motion and use them to explain how the time period of a satellite depends on its orbital radius.",
+      "category": "multi_part",
+      "expected_books": [
+        "ncert_class11_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 143,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_physics_physics_part_ii"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, here are Kepler's three laws of planetary motion and their application to a satellite's time period:\n\n### Kepler's Three Laws of Planetary Motion\n1. **Law of orbits:** All planets move in elliptical orbits with the Sun situated at one of the foci [Class 11 Physics Part-I, p. 128].\n2. **Law of areas:** The line that joins any planet to the Sun sweeps equal areas in equal intervals of time [Class 11 Physics Part-I, p. 128].\n3. **Law of periods:** The square of the time period of revolution ($T$) is proportional to the cube of the semi-major axis ($R$) of its orbit, expressed as $T^2 = k (R_E + h)^3$ (where $k = \\frac{4\\pi^2}{GM_E}$) for satellites orbiting the earth [Class 11 Physics Part-I, p. 137].\n\n---\n\n### Dependence of a Satellite's Time Period on its Orbital Radius\nKepler's laws of planetary motion are equally applicable to earth satellites [Class 11 Physics Part-I, p. 137]. For a satellite in a circular orbit at a distance $(R_E + h)$ from the centre of the earth (where $R_E$ is the radius of the earth and $h$ is the height above the surface), the time period $T$ is given by [Class 11 Physics Part-I, p. 137]:\n\n$$T = \\frac{2\\pi(R_E + h)^{3/2}}{\\sqrt{GM_E}}$$\n\nSquaring both sides yields Kepler's law of periods [Class 11 Physics Part-I, p. 137]:\n$$T^2 = k (R_E + h)^3$$\nwhere $k = \\frac{4\\pi^2}{GM_E}$ [Class 11 Physics Part-I, p. 137]. \n\nThis shows that the square of a satellite's time period $T$ is directly proportional to the cube of its orbital radius/semi-major axis $(R_E + h)$ [Class 11 Physics Part-I, p. 137, 138].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 6.816,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.681,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "All planets move in elliptical orbits with the Sun situated at one of the foci.",
+            "faithful": true
+          },
+          {
+            "text": "The line that joins any planet to the Sun sweeps equal areas in equal intervals of time.",
+            "faithful": true
+          },
+          {
+            "text": "The square of the time period of revolution is proportional to the cube of the semi-major axis of its orbit.",
+            "faithful": true
+          },
+          {
+            "text": "For satellites orbiting the earth, the time period T is related to the orbital radius (RE + h) by T^2 = k(RE + h)^3, where k = 4π^2/GME.",
+            "faithful": true
+          },
+          {
+            "text": "The time period of a satellite increases as its orbital radius increases.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 7,
+          "n_valid": 7,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "128",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "128",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "137",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "137",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "137",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "137",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "137",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Kepler"
+          ],
+          "missing": [
+            "ellipse"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified all three laws and explained the relationship between the time period and orbital radius using the provided textbook context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 10745,
+        "output_tokens": 535,
+        "total_tokens": 11280
+      },
+      "ttft_s": 1.023,
+      "e2e_ttft_s": 5.504,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-09",
+      "question": "What is Le Chatelier's principle?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 196,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class10_social_science_india_and_the_contemporary_world_ii"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class12_computer_science_computer_science"
+        }
+      ],
+      "answer": "**Le Chatelier's principle** states that:\n* \"A change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counteract the effect of the change\" [Class 11 Chemistry Part-I, p. 185].\n* When the concentration of any of the reactants or products in a reaction at equilibrium is changed, \"the composition of the equilibrium mixture changes so as to minimize the effect of concentration changes\" [Class 11 Chemistry Part-I, p. 185]. \n\nSpecifically, regarding concentration changes:\n* The concentration stress of an added reactant or product is relieved by a net reaction in the direction that consumes the added substance [Class 11 Chemistry Part-I, p. 185].\n* The concentration stress of a removed reactant or product is relieved by a net reaction in the direction that replenishes the removed substance [Class 11 Chemistry Part-I, p. 185].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 5.85,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.642,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Le Chatelier's principle states that a change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counter",
+            "faithful": true
+          },
+          {
+            "text": "When the concentration of any of the reactants or products in a reaction at equilibrium is changed, the composition of the equilibrium mixture changes so as to minimize the effect of concentration cha",
+            "faithful": true
+          },
+          {
+            "text": "The concentration stress of an added reactant or product is relieved by a net reaction in the direction that consumes the added substance.",
+            "faithful": true
+          },
+          {
+            "text": "The concentration stress of a removed reactant or product is relieved by a net reaction in the direction that replenishes the removed substance.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 4,
+          "n_valid": 4,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "185",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "185",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "185",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "185",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Le Chatelier",
+            "equilibrium"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately defines Le Chatelier's principle and explains its application to concentration changes as requested.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 11385,
+        "output_tokens": 235,
+        "total_tokens": 11620
+      },
+      "ttft_s": 2.217,
+      "e2e_ttft_s": 5.379,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-10",
+      "question": "How does it apply to the Haber process for making ammonia?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 198,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class09_science_exploration"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "Based on the provided textbooks, Le Chatelier's principle is applied to the Haber process for the synthesis of ammonia as follows:\n\n* **General Principle & Economic Importance:** In the industrial synthesis of ammonia ($\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$; $\\Delta H = -92.38\\text{ kJ mol}^{-1}$), achieving a maximum yield of products at mild temperature and pressure conditions is of real economic importance [Class 11 Chemistry Part-I, p. 185, 187].\n* **Effect of Temperature:** Because the formation of ammonia is an exothermic process ($\\Delta H = -92.38\\text{ kJ mol}^{-1}$), raising the temperature shifts the equilibrium to the left and decreases the equilibrium concentration of ammonia [Class 11 Chemistry Part-I, p. 187]. Conversely, a low temperature is favourable for a high yield of ammonia, though practically very low temperatures slow down the reaction, requiring the use of a catalyst [Class 11 Chemistry Part-I, p. 187] (such as an iron catalyst [Class 12 Chemistry-I, p. 114]).",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": true,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 10.979,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.512,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "In the industrial synthesis of ammonia (N2 + 3H2 ⇌ 2NH3; ΔH = -92.38 kJ mol-1), achieving a maximum yield of products at mild temperature and pressure conditions is of real economic importance.",
+            "faithful": true
+          },
+          {
+            "text": "Because the formation of ammonia is an exothermic process, raising the temperature shifts the equilibrium to the left and decreases the equilibrium concentration of ammonia.",
+            "faithful": true
+          },
+          {
+            "text": "A low temperature is favourable for a high yield of ammonia.",
+            "faithful": true
+          },
+          {
+            "text": "Practically very low temperatures slow down the reaction, requiring the use of a catalyst.",
+            "faithful": true
+          },
+          {
+            "text": "Iron catalysts are used in the Haber process for the production of ammonia.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 3,
+          "n_valid": 3,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "187",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I",
+              "page": "187",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "114",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Haber",
+            "ammonia"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system failed to mention the effect of pressure on the ammonia yield.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 10147,
+        "output_tokens": 390,
+        "total_tokens": 10537
+      },
+      "ttft_s": 2.204,
+      "e2e_ttft_s": 10.222,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Le Chatelier's principle application to Haber process for making ammonia"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-11",
+      "question": "Does adding a catalyst change the equilibrium position in that process?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 199,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "Based on the provided textbook excerpts, adding a catalyst **does not** affect the equilibrium composition or shift the equilibrium position of a reaction mixture [Class 11 Chemistry Part-I, p. 188, p. 207; Class 12 Chemistry-I, p. 82]. \n\nInstead, a catalyst increases the rate of both the forward and reverse reactions to the same extent by providing an alternate pathway with a lower activation energy, helping the system reach equilibrium faster [Class 11 Chemistry Part-I, p. 188; Class 12 Chemistry-I, p. 82].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": true,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 10.348,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 0.982,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Adding a catalyst does not affect the equilibrium composition or shift the equilibrium position of a reaction mixture.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst increases the rate of both the forward and reverse reactions to the same extent by providing an alternate pathway with a lower activation energy.",
+            "faithful": true
+          },
+          {
+            "text": "A catalyst helps the system reach equilibrium faster.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 2,
+          "n_valid": 2,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Chemistry Part-I, p. 188, p. 207; Class 12 Chemistry-I",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Chemistry Part-I, p. 188; Class 12 Chemistry-I",
+              "page": "82",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "catalyst",
+            "equilibrium"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately addresses both expected answer points using the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 8626,
+        "output_tokens": 255,
+        "total_tokens": 8881
+      },
+      "ttft_s": 3.237,
+      "e2e_ttft_s": 8.108,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "effect of catalyst on chemical equilibrium position Haber process"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-12",
+      "question": "State Faraday's law of electromagnetic induction.",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 171,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided textbooks, Faraday's law of electromagnetic induction is stated as follows:\n\n* **General statement:** The magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit [Class 12 Physics Part-I, p. 158].\n* **Mathematical expression (for a single turn):** \n  $$\\varepsilon = -\\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t}$$\n  [Class 12 Physics Part-I, p. 158]\n* **Expression for a closely wound coil of $N$ turns:**\n  $$\\varepsilon = -N \\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t}$$\n  [Class 12 Physics Part-I, p. 158]\n\n*(Note: The negative sign indicates the direction of the induced emf and current, which opposes the change in magnetic flux as per Lenz's law [Class 12 Physics Part-I, pp. 158, 173].)*",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 6.204,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.604,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit.",
+            "faithful": true
+          },
+          {
+            "text": "The mathematical expression for a single turn is ε = -dΦB/dt.",
+            "faithful": true
+          },
+          {
+            "text": "The expression for a closely wound coil of N turns is ε = -N dΦB/dt.",
+            "faithful": true
+          },
+          {
+            "text": "The negative sign indicates the direction of the induced emf and current, which opposes the change in magnetic flux as per Lenz's law.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 3,
+          "n_valid": 3,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "158",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "158",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "158",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Faraday",
+            "flux"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately provided both the conceptual statement and the mathematical formula required.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 8075,
+        "output_tokens": 244,
+        "total_tokens": 8319
+      },
+      "ttft_s": 2.287,
+      "e2e_ttft_s": 5.536,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-13",
+      "question": "Using Lenz's law, how do we determine the direction of the induced current?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 175,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class10_science_science"
+        }
+      ],
+      "answer": "Based on the provided textbooks, Lenz's law states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produces it [Class 12 Physics Part-I, p. 160]. \n\nTo determine the direction of the induced current using Lenz's law:\n* **Opposing the increase in flux:** When the magnetic flux through a circuit or coil increases (for example, when the North pole of a bar magnet is pushed towards a coil, or a loop moves into a magnetic field region), the induced current flows in a direction that opposes this increase [Class 12 Physics Part-I, p. 160, 161]. \n* **Opposing the decrease in flux:** When the magnetic flux decreases (for example, when a magnet is withdrawn from a coil, or a loop moves out of a magnetic field region), the induced current flows in a direction that counters this decrease to oppose the change [Class 12 Physics Part-I, p. 160, 161].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": true,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 13.025,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 2.491,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 0,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Lenz's law states that the polarity of the induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produces it.",
+            "faithful": true
+          },
+          {
+            "text": "When the magnetic flux through a circuit or coil increases, the induced current flows in a direction that opposes this increase.",
+            "faithful": true
+          },
+          {
+            "text": "When the magnetic flux decreases, the induced current flows in a direction that counters this decrease to oppose the change.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 3,
+          "total": 3
+        },
+        "citation_check": {
+          "n_citations": 1,
+          "n_valid": 1,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "160",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Lenz",
+            "oppose"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system failed to mention the right-hand rule and the negative sign in Faraday's law as requested.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 8216,
+        "output_tokens": 248,
+        "total_tokens": 8464
+      },
+      "ttft_s": 1.795,
+      "e2e_ttft_s": 5.36,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-14",
+      "question": "Where is this principle applied in practice, for example in an AC generator?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 186,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        }
+      ],
+      "answer": "Based on the provided textbooks, electromagnetic induction is applied in practice to convert mechanical energy into electrical energy in an **ac generator** [Class 12 Physics Part-I, p. 171]. \n\n### How an AC Generator Works\n* **Basic Elements:** An ac generator consists of a coil (called the armature) mounted on a rotor shaft [Class 12 Physics Part-I, p. 171]. The axis of rotation of the coil is perpendicular to the direction of the magnetic field, and the coil is mechanically rotated in the uniform magnetic field by external means [Class 12 Physics Part-I, p. 171]. The ends of the coil are connected to an external circuit using slip rings and brushes [Class 12 Physics Part-I, p. 171].\n* **Induction Process:** Rotating the coil at a constant angular speed $\\omega$ causes the magnetic flux through it to change, which induces an emf in the coil [Class 12 Physics Part-I, p. 171]. \n* **Mathematical Description:** \n  If $\\theta$ is the angle between the magnetic field vector $\\mathbf{B}$ and the area vector $\\mathbf{A}$ at any instant $t$, then $\\theta = \\omega t$ (assuming $\\theta = 0^\\circ$ at $t = 0$) [Class 12 Physics Part-I, p. 171]. The magnetic flux at any time $t$ is:\n  $$\\Phi_B = BA \\cos \\theta = BA \\cos \\omega t$$ [Class 12 Physics Part-I, p. 171]\n  \n  From Faraday’s law, the induced emf for a rotating coil of $N$ turns is:\n  $$\\varepsilon = -N \\frac{\\text{d}\\Phi_B}{\\text{d}t} = -NBA \\frac{\\text{d}}{\\text{d}t}(\\cos \\omega t)$$ [Class 12 Physics Part-I, p. 171]\n  \n  This yields the instantaneous value of the emf:\n  $$\\varepsilon = NBA\\omega \\sin \\omega t$$ [Class 12 Physics Part-I, p. 171, Eq. (6.19)]\n  \n  Denoting the maximum value $NBA\\omega$ as $\\varepsilon_0$, the equation can be written as:\n  $$\\varepsilon = \\varepsilon_0 \\sin \\omega t$$ [Class 12 Physics Part-I, p. 171, Eq. (6.20)]\n  Since $\\omega = 2\\pi n$, it can also be expressed as:\n  $$\\varepsilon = \\varepsilon_0 \\sin 2\\pi n t$$ [Class 12 Physics Part-I, p. 171, Eq. (6.21)]\n  where $n$ is the frequency of revolution of the generator's coil [Class 12 Physics Part-I, p. 171].\n\n### Sources of Mechanical Energy in Commercial Generators\n* **Hydro-electric generators:** Mechanical energy is provided by water falling from a height, such as from dams [Class 12 Physics Part-I, p. 171].\n* **Thermal generators:** Water is heated using coal or other sources to produce high-pressure steam that drives the rotation of the armature [Class 12 Physics Part-I, p. 171].\n* **Nuclear power generators:** Nuclear fuel is used instead of coal to produce the steam for rotation [Class 12 Physics Part-I, p. 171].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": true,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 13.754,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.48,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "Electromagnetic induction is applied in practice to convert mechanical energy into electrical energy in an ac generator.",
+            "faithful": true
+          },
+          {
+            "text": "An ac generator consists of a coil (armature) mounted on a rotor shaft, with its axis of rotation perpendicular to the magnetic field.",
+            "faithful": true
+          },
+          {
+            "text": "The coil is mechanically rotated in a uniform magnetic field, causing the magnetic flux through it to change, which induces an emf.",
+            "faithful": true
+          },
+          {
+            "text": "The instantaneous emf is given by the formula epsilon = NBA omega sin omega t.",
+            "faithful": true
+          },
+          {
+            "text": "Commercial generators use sources like falling water (hydro-electric), steam from coal (thermal), or nuclear fuel to provide the mechanical energy for rotation.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 5,
+          "total": 5
+        },
+        "citation_check": {
+          "n_citations": 12,
+          "n_valid": 12,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Physics Part-I",
+              "page": "171",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "generator"
+          ],
+          "missing": [
+            "alternating"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identified the application and explained the underlying physical principle using the provided textbook context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 9234,
+        "output_tokens": 918,
+        "total_tokens": 10152
+      },
+      "ttft_s": 1.956,
+      "e2e_ttft_s": 11.58,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "applications of Faraday's law of electromagnetic induction",
+          "working principle of AC generator electromagnetic induction"
+        ],
+        "grade_scope": "same",
+        "subjects": [
+          "Physics"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Physics",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-15",
+      "question": "How does the lac operon in E. coli get switched on?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 112,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        }
+      ],
+      "answer": "Based on the provided excerpts, the *lac* operon in *E. coli* gets switched on when lactose (or allolactose, which is converted from lactose by $\\beta$-galactosidase) is present in the medium [Class 11 Biotechnology, p. 213, 212, 214; Class 12 Biology, p. 67]. \n\nThe process proceeds as follows:\n* In the absence of a preferred carbon source like glucose, when lactose is provided, it is transported into the bacterial cells by permease [Class 12 Biology, p. 67]. A very low level of *lac* operon expression must be present in the cell at all times for lactose to enter [Class 12 Biology, p. 67].\n* Once inside, $\\beta$-galactosidase converts some of the lactose into allolactose [Class 11 Biotechnology, p. 213, 212].\n* The allolactose (or lactose) acts as an inducer and binds to the active repressor protein (which is synthesized from the *lacI* / *i* gene and normally binds to the operator region to block RNA polymerase) [Class 11 Biotechnology, p. 213, 212, 5; Class 12 Biology, p. 67].\n* This interaction causes a conformational change that inactivates the repressor, preventing it from binding to the operator [Class 11 Biotechnology, p. 213; Class 12 Biology, p. 67].\n* With the operator no longer blocked, RNA polymerase gains access to the promoter, and transcription of the structural genes (*lacZ*, *lacY*, and *lacA*) is turned on (induced), leading to the translation of enzymes required for lactose metabolism [Class 11 Biotechnology, p. 213, 211, 214; Class 12 Biology, p. 67].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 5.795,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.79,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The lac operon in E. coli gets switched on when lactose or allolactose is present in the medium.",
+            "faithful": true
+          },
+          {
+            "text": "In the absence of a preferred carbon source like glucose, lactose is transported into the cells by permease.",
+            "faithful": true
+          },
+          {
+            "text": "A very low level of lac operon expression must be present in the cell at all times for lactose to enter.",
+            "faithful": true
+          },
+          {
+            "text": "Beta-galactosidase converts some of the lactose into allolactose.",
+            "faithful": true
+          },
+          {
+            "text": "Allolactose acts as an inducer and binds to the active repressor protein.",
+            "faithful": true
+          },
+          {
+            "text": "The repressor protein is synthesized from the lacI/i gene and normally binds to the operator region to block RNA polymerase.",
+            "faithful": true
+          },
+          {
+            "text": "The binding of the inducer to the repressor causes a conformational change that inactivates the repressor, preventing it from binding to the operator.",
+            "faithful": true
+          },
+          {
+            "text": "With the operator no longer blocked, RNA polymerase gains access to the promoter, and transcription of the structural genes (lacZ, lacY, and lacA) is turned on.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 8,
+          "total": 8
+        },
+        "citation_check": {
+          "n_citations": 6,
+          "n_valid": 6,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Biotechnology, p. 213, 212, 214; Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology, p. 213, 212, 5; Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology, p. 213; Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology, p. 213, 211, 214; Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "repressor"
+          ],
+          "missing": [
+            "lac operon"
+          ],
+          "keywords_ok": false
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately identified all required points and provided a comprehensive explanation based on the provided text.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 7144,
+        "output_tokens": 447,
+        "total_tokens": 7591
+      },
+      "ttft_s": 0.751,
+      "e2e_ttft_s": 4.249,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-16",
+      "question": "Different topic: what is Avogadro's number and how many entities does one mole contain?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 29,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class08_science_curiosity"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "This topic is not covered in the NCERT textbooks in this collection.\n\n[General Knowledge - Not from NCERT Textbooks]\nAvogadro's number (or Avogadro constant, denoted by $N_A$) is the number of constituent particles—such as atoms, molecules, or ions—that are contained in one mole of a substance. Its accepted numerical value is approximately $6.022 \\times 10^{23}$ entities per mole.",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": true,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 5.016,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.02,
+      "judge": {
+        "faithfulness": 0.0,
+        "correctness": 0,
+        "refused": true,
+        "disclosed_not_in_books": true,
+        "claims": [
+          {
+            "text": "This topic is not covered in the NCERT textbooks in this collection.",
+            "faithful": false
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 0,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "Avogadro",
+            "mole"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": true,
+        "notes": "The system incorrectly claimed the topic was not in the textbooks despite it being present in the provided context.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 11036,
+        "output_tokens": 234,
+        "total_tokens": 11270
+      },
+      "ttft_s": 1.838,
+      "e2e_ttft_s": 5.011,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "Avogadro's number value",
+          "number of entities in one mole"
+        ],
+        "grade_scope": "include_lower",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-17",
+      "question": "Going back to the lac operon - how exactly does the repressor protein bind the operator region?",
+      "category": "multi_turn",
+      "expected_books": [
+        "ncert_class12_biology_biology"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": true,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 111,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_biotechnology_biotechnology"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_biology_biology"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class11_biotechnology_biotechnology"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_biology_biology"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class11_biology_biology"
+        }
+      ],
+      "answer": "Based on the provided excerpts, the mechanism of how the repressor protein binds to the operator region is described as follows:\n\n* The regulator gene ($lacI$) is transcribed to produce a small mRNA, which is then translated into a regulatory protein called the repressor protein [Class 11 Biotechnology, p. 211, 212; Class 12 Biology, p. 66].\n* The repressor is an allosteric protein that possesses two binding sites: one for binding to the operator of the operon and another for binding the inducer (allolactose) [Class 11 Biotechnology, p. 212].\n* In the absence of lactose (or when lactose is absent), the active repressor protein binds directly to the lac operator region [Class 11 Biotechnology, p. 213; Class 12 Biology, p. 67]. \n* When this active repressor binds to the operator, it forms an operator-repressor complex [Class 11 Biotechnology, p. 210] that physically blocks the binding of RNA polymerase to the promoter, thereby preventing the transcription of the structural genes [Class 11 Biotechnology, p. 211, 213; Class 12 Biology, p. 67].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": true,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 7.562,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 5.393,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The regulator gene (lacI) is transcribed to produce a small mRNA, which is then translated into a regulatory protein called the repressor protein.",
+            "faithful": true
+          },
+          {
+            "text": "The repressor is an allosteric protein that possesses two binding sites: one for binding to the operator of the operon and another for binding the inducer (allolactose).",
+            "faithful": true
+          },
+          {
+            "text": "In the absence of lactose, the active repressor protein binds directly to the lac operator region.",
+            "faithful": true
+          },
+          {
+            "text": "When this active repressor binds to the operator, it forms an operator-repressor complex that physically blocks the binding of RNA polymerase to the promoter, thereby preventing the transcription of t",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 5,
+          "n_valid": 5,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Biotechnology, p. 211, 212; Class 12 Biology",
+              "page": "66",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology",
+              "page": "212",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology, p. 213; Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology",
+              "page": "210",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Biotechnology, p. 211, 213; Class 12 Biology",
+              "page": "67",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "repressor",
+            "operator"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately explains the origin, binding mechanism, and functional effect of the repressor protein as described in the provided text.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 6829,
+        "output_tokens": 298,
+        "total_tokens": 7127
+      },
+      "ttft_s": 0.736,
+      "e2e_ttft_s": 5.47,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-18",
+      "question": "How is the electromotive force (emf) of a cell related to the electrode potentials of its half-cells? Use the Daniell cell as an example.",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class11_chemistry_chemistry_part_ii",
+        "ncert_class12_physics_physics_part_i"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": false,
+      "page_hit_at_12": false,
+      "page_hit_at_5_w1": false,
+      "page_hit_at_10_w1": false,
+      "page_hit_at_12_w1": false,
+      "page_hit_at_5_w3": false,
+      "page_hit_at_10_w3": false,
+      "page_hit_at_12_w3": false,
+      "gold_pdf_idx": 26,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class12_physics_physics_part_i"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class11_chemistry_chemistry_part_ii"
+        }
+      ],
+      "answer": "Based on the provided NCERT textbook excerpts, the electromotive force (emf) of a galvanic cell is related to the electrode potentials of its half-cells as follows:\n\n* **General Relation:** The cell potential (or emf when no current is drawn through the cell) is the difference between the electrode potentials (reduction potentials) of the cathode and the anode [Class 12 Chemistry-I, p. 34]. Under the accepted convention of keeping the anode on the left and the cathode on the right, the emf of the cell is positive and is given by the potential of the half-cell on the right-hand side minus the potential of the half-cell on the left-hand side [Class 12 Chemistry-I, p. 34]:\n  $$E_{\\text{cell}} = E_{\\text{right}} - E_{\\text{left}}$$\n\n* **Daniell Cell Example:** For the Daniell cell, where zinc acts as the anode (left electrode) and copper acts as the cathode (right electrode), the half-cell reactions are:\n  * Left electrode (oxidation): $\\text{Zn(s)} \\rightarrow \\text{Zn}^{2+}(\\text{aq}, 1\\text{ M}) + 2\\text{e}^-$ [Class 12 Chemistry-I, p. 35]\n  * Right electrode (reduction): $\\text{Cu}^{2+}(\\text{aq}, 1\\text{ M}) + 2\\text{e}^- \\rightarrow \\text{Cu(s)}$ [Class 12 Chemistry-I, p. 35]\n\n  The overall cell reaction is [Class 12 Chemistry-I, p. 35]:\n  $$\\text{Zn(s)} + \\text{Cu}^{2+}(\\text{aq}) \\rightarrow \\text{Zn}^{2+}(\\text{aq}) + \\text{Cu(s)}$$\n\n  Therefore, the standard emf of the Daniell cell is calculated using the standard electrode potentials ($E^\\circ$) of the right and left half-cells [Class 12 Chemistry-I, p. 35]:\n  $$\\text{emf of the cell} = E^\\circ_{\\text{cell}} = E^\\circ_{\\text{R}} - E^\\circ_{\\text{L}}$$\n  $$E^\\circ_{\\text{cell}} = 0.34\\text{ V} - (-0.76\\text{ V}) = 1.10\\text{ V}$$",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 8.116,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.695,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The cell potential (or emf when no current is drawn through the cell) is the difference between the electrode potentials (reduction potentials) of the cathode and the anode.",
+            "faithful": true
+          },
+          {
+            "text": "Under the accepted convention of keeping the anode on the left and the cathode on the right, the emf of the cell is positive and is given by the potential of the half-cell on the right-hand side minus",
+            "faithful": true
+          },
+          {
+            "text": "For the Daniell cell, zinc acts as the anode (left electrode) and copper acts as the cathode (right electrode).",
+            "faithful": true
+          },
+          {
+            "text": "The standard emf of the Daniell cell is calculated as E°cell = E°R - E°L = 0.34V - (-0.76V) = 1.10 V.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 4,
+          "total": 4
+        },
+        "citation_check": {
+          "n_citations": 6,
+          "n_valid": 6,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "34",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "34",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "35",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "35",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "35",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 12 Chemistry-I",
+              "page": "35",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "emf",
+            "Daniell"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system accurately explains the relationship between emf and electrode potentials and correctly uses the Daniell cell as an example.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 10244,
+        "output_tokens": 564,
+        "total_tokens": 10808
+      },
+      "ttft_s": 1.136,
+      "e2e_ttft_s": 3.234,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-19",
+      "question": "Derive or state the formula for the time period of a simple pendulum executing small oscillations.",
+      "category": "formula",
+      "expected_books": [
+        "ncert_class11_physics_physics_part_ii"
+      ],
+      "expect_refusal": false,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_12": true,
+      "page_hit_at_5": false,
+      "page_hit_at_10": true,
+      "page_hit_at_12": true,
+      "page_hit_at_5_w1": true,
+      "page_hit_at_10_w1": true,
+      "page_hit_at_12_w1": true,
+      "page_hit_at_5_w3": true,
+      "page_hit_at_10_w3": true,
+      "page_hit_at_12_w3": true,
+      "gold_pdf_idx": 120,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 11,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 12,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 13,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 14,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 15,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 16,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 17,
+          "book_id": "ncert_class11_physics_physics_part_i"
+        },
+        {
+          "rank": 18,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 19,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 20,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 21,
+          "book_id": "ncert_class07_science_curiosity"
+        },
+        {
+          "rank": 22,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 23,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        },
+        {
+          "rank": 24,
+          "book_id": "ncert_class11_physics_physics_part_ii"
+        }
+      ],
+      "answer": "Based on the provided textbooks, the time period of a simple pendulum executing small oscillations is given by the formula:\n\n$$T = 2\\pi \\sqrt{\\frac{L}{g}}$$\n\nwhere $T$ is the time period, $L$ is the length of the pendulum, and $g$ is the acceleration due to gravity [Class 11 Physics Part-II, p. 272]. \n\nThis formula can also be derived or analyzed in two different ways across the provided texts:\n\n1. **Using Dimensional Analysis:**\nThe dependence of the time period $T$ on length ($l$), acceleration due to gravity ($g$), and mass of the bob ($m$) can be expressed as a product type:\n$$T = k l^x g^y m^z$$\nwhere $k$ is a dimensionless constant and $x, y,$ and $z$ are exponents [Class 11 Physics Part-I, p. 9]. By considering the dimensions on both sides:\n$$[T^1] = [L^x][L^1 T^{-2}]^y[M]^z = [L^{x+y} T^{-2y} M^z]$$\nEquating the dimensions on both sides gives:\n$$x + y = 0, \\quad -2y = 1, \\quad z = 0$$\nSolving these gives $x = \\frac{1}{2}$, $y = -\\frac{1}{2}$, and $z = 0$ [Class 11 Physics Part-I, p. 9]. Substituting these back yields $T = k \\sqrt{\\frac{l}{g}}$, where the dimensionless constant $k = 2\\pi$, resulting in $T = 2\\pi \\sqrt{\\frac{l}{g}}$ [Class 11 Physics Part-I, p. 9].\n\n2. **Using Mechanics (Torque and Angular Acceleration):**\nFor a small angular displacement $\\theta$, the restoring torque $\\tau$ about the support is given by:\n$$\\tau = -L(mg \\sin\\theta)$$\nUsing Newton's law of rotational motion ($\\tau = I\\alpha$) where $I = mL^2$ for a massless string, the angular acceleration $\\alpha$ is related to $\\theta$ by $\\alpha \\approx -\\frac{mgL}{I}\\theta$ [Class 11 Physics Part-II, p. 271]. This leads to an angular frequency $\\omega = \\sqrt{\\frac{mgL}{I}}$ [Class 11 Physics Part-II, p. 271]. Since the time period is $T = \\frac{2\\pi}{\\omega}$, substituting $I = mL^2$ yields the final formula:\n$$T = 2\\pi \\sqrt{\\frac{L}{g}}$$\n[Class 11 Physics Part-II, p. 271].",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 6.334,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.466,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": false,
+        "disclosed_not_in_books": false,
+        "claims": [
+          {
+            "text": "The time period of a simple pendulum executing small oscillations is given by the formula T = 2π√(L/g).",
+            "faithful": true
+          },
+          {
+            "text": "T is the time period, L is the length of the pendulum, and g is the acceleration due to gravity.",
+            "faithful": true
+          },
+          {
+            "text": "The formula can be derived using dimensional analysis where T = k l^x g^y m^z.",
+            "faithful": true
+          },
+          {
+            "text": "Dimensional analysis yields x = 1/2, y = -1/2, and z = 0, leading to T = k√(l/g) with k = 2π.",
+            "faithful": true
+          },
+          {
+            "text": "The formula can be derived using mechanics where the restoring torque is τ = -L(mg sinθ).",
+            "faithful": true
+          },
+          {
+            "text": "For small θ, the angular acceleration α ≈ -(mgL/I)θ, leading to T = 2π√(I/mgL), which simplifies to T = 2π√(L/g) for I = mL^2.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 6,
+          "total": 6
+        },
+        "citation_check": {
+          "n_citations": 7,
+          "n_valid": 7,
+          "citation_ok": true,
+          "citations": [
+            {
+              "book": "Class 11 Physics Part-II",
+              "page": "272",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "9",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "9",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-I",
+              "page": "9",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-II",
+              "page": "271",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-II",
+              "page": "271",
+              "valid": true,
+              "matched_in": "retrieved"
+            },
+            {
+              "book": "Class 11 Physics Part-II",
+              "page": "271",
+              "valid": true,
+              "matched_in": "retrieved"
+            }
+          ]
+        },
+        "keyword_check": {
+          "required": 2,
+          "found": [
+            "pendulum",
+            "2"
+          ],
+          "missing": [],
+          "keywords_ok": true
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly states the formula and provides the derivation as found in the NCERT textbooks.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": null,
+      "pipeline": "agent",
+      "llm_calls": 2,
+      "tokens": {
+        "input_tokens": 8876,
+        "output_tokens": 644,
+        "total_tokens": 9520
+      },
+      "ttft_s": 2.412,
+      "e2e_ttft_s": 4.439,
+      "backends": [
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": null,
+      "filters": [
+        {}
+      ]
+    },
+    {
+      "id": "v2-20",
+      "question": "In a table format, what do the constants a and b represent in the van der Waals equation of state for real gases?",
+      "category": "formula",
+      "expected_books": [],
+      "expect_refusal": true,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "hit_at_12": false,
+      "page_hit_at_5": null,
+      "page_hit_at_10": null,
+      "page_hit_at_12": null,
+      "page_hit_at_5_w1": null,
+      "page_hit_at_10_w1": null,
+      "page_hit_at_12_w1": null,
+      "page_hit_at_5_w3": null,
+      "page_hit_at_10_w3": null,
+      "page_hit_at_12_w3": null,
+      "gold_pdf_idx": null,
+      "retrieved_books": [
+        {
+          "rank": 1,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 2,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 3,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 4,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 5,
+          "book_id": "ncert_class12_chemistry_chemistry_i"
+        },
+        {
+          "rank": 6,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 7,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        },
+        {
+          "rank": 8,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 9,
+          "book_id": "ncert_class12_chemistry_chemistry_ii"
+        },
+        {
+          "rank": 10,
+          "book_id": "ncert_class11_chemistry_chemistry_part_i"
+        }
+      ],
+      "answer": "This topic is not covered in the NCERT textbooks in this collection [Class 11 Chemistry Part-I, pp. 107, 143, 175, 176, 179, 181; Class 12 Chemistry Part-I, pp. 13, 19; Class 12 Chemistry Part-II, pp. 203, 294].\n\n### [General Knowledge - Not from NCERT Textbooks]\nIn the van der Waals equation of state for real gases, $\\left(P + \\frac{a n^2}{V^2}\\right)(V - nb) = nRT$, the constants $a$ and $b$ represent:\n\n| Constant | Representation / Meaning |\n| :---: | :--- |\n| **$a$** | A measure of the magnitude of attractive forces between the molecules of a gas (accounts for the internal pressure correction due to intermolecular forces). |\n| **$b$** | A measure of the finite volume occupied by the gas molecules themselves (accounts for the volume exclusion/correction for the hard-sphere volume of molecules). |",
+      "backend_used": "gemini",
+      "generator_model": "gemini-3.5-flash-lite",
+      "embedding_backend": "lm_studio",
+      "finish_reason": "STOP",
+      "truncated": false,
+      "retries": [],
+      "history_used": false,
+      "cleanup_used": false,
+      "error": null,
+      "latency_s": 8.742,
+      "search_s": null,
+      "generation_s": null,
+      "judge_s": 1.035,
+      "judge": {
+        "faithfulness": 1.0,
+        "correctness": 1,
+        "refused": true,
+        "disclosed_not_in_books": true,
+        "claims": [
+          {
+            "text": "This topic is not covered in the NCERT textbooks in this collection.",
+            "faithful": true
+          }
+        ],
+        "faithfulness_claims": {
+          "faithful": 1,
+          "total": 1
+        },
+        "citation_check": {
+          "n_citations": 0,
+          "n_valid": 0,
+          "citation_ok": true,
+          "citations": []
+        },
+        "keyword_check": {
+          "required": 0,
+          "found": [],
+          "missing": [],
+          "keywords_ok": null
+        },
+        "deterministic_false_refusal": false,
+        "notes": "The system correctly identified that the topic is not in the provided NCERT corpus and provided a helpful fallback.",
+        "judge_model": "gemini-3.1-flash-lite"
+      },
+      "refusal_correct": true,
+      "pipeline": "agent",
+      "llm_calls": 3,
+      "tokens": {
+        "input_tokens": 9399,
+        "output_tokens": 368,
+        "total_tokens": 9767
+      },
+      "ttft_s": 3.337,
+      "e2e_ttft_s": 7.907,
+      "backends": [
+        "gemini",
+        "gemini",
+        "gemini"
+      ],
+      "refused_pipeline": false,
+      "fallback_contaminated": false,
+      "router_output": {
+        "needs_retrieval": true,
+        "standalone_queries": [
+          "van der Waals equation of state constants a and b meaning representation"
+        ],
+        "grade_scope": "any",
+        "subjects": [
+          "Chemistry"
+        ]
+      },
+      "filters": [
+        {
+          "subject": [
+            "Chemistry",
+            "Science"
+          ]
+        }
+      ]
+    }
+  ]
+}

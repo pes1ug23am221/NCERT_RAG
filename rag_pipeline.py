@@ -160,6 +160,11 @@ def load_index_if_exists() -> bool:
 
     _print("[INDEX] Loading existing FAISS semantic index...")
     vector_store.load(config.INDEX_PATH, config.METADATA_PATH)
+    # Sync submodule _index onto package so hybrid_search() does not reload
+    # FAISS + BM25 from disk on every single query.
+    import faiss_store.vector_store as _fsvs
+    if getattr(vector_store, "_index", None) is None:
+        vector_store._index = getattr(_fsvs, "_index", None)
     _print("  FAISS index loaded.")
 
     chunks = vector_store.get_chunks()

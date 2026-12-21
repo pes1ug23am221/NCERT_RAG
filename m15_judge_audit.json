@@ -1,0 +1,470 @@
+{
+  "dropped_rejudge": [
+    {
+      "run": "eval_v3_baseline.json",
+      "id": "v3-032",
+      "ok": true,
+      "correctness": 1,
+      "faithfulness": 1.0,
+      "refused": false,
+      "judge_model": "gemini-3.1-flash-lite",
+      "notes": "The system answer accurately captures both expected points and is fully supported by the provided text."
+    },
+    {
+      "run": "eval_v3_baseline.json",
+      "id": "v3-092",
+      "ok": true,
+      "correctness": 1,
+      "faithfulness": 1.0,
+      "refused": false,
+      "judge_model": "gemini-3.1-flash-lite",
+      "notes": "The answer accurately links Mendel's laws to the Chromosomal Theory of Inheritance using the provided context."
+    },
+    {
+      "run": "eval_v3_baseline.json",
+      "id": "v3-096",
+      "ok": true,
+      "correctness": 0,
+      "faithfulness": 1.0,
+      "refused": false,
+      "judge_model": "gemini-3.1-flash-lite",
+      "notes": "The system failed to mention the division of powers and the three lists, which were the expected answer points."
+    },
+    {
+      "run": "eval_v3_baseline.json",
+      "id": "v3-109",
+      "ok": true,
+      "correctness": 1,
+      "faithfulness": 1.0,
+      "refused": false,
+      "judge_model": "gemini-3.1-flash-lite",
+      "notes": "The system accurately synthesizes the role of RNA polymerase as described in the provided NCERT textbook excerpts."
+    },
+    {
+      "run": "eval_v3_reranked.json",
+      "id": "v3-007",
+      "ok": true,
+      "correctness": 1,
+      "faithfulness": 1.0,
+      "refused": false,
+      "judge_model": "gemini-3.1-flash-lite",
+      "notes": "The system correctly identifies that the region is devoid of mobile carriers and mentions the junction potential barrier."
+    }
+  ],
+  "dropped_ok": 5,
+  "tier_check": {
+    "primary_judge": "gemini-3.1-flash-lite",
+    "higher_tier_judge": "gemini-3.5-flash-lite",
+    "compared": 50,
+    "agree": 49,
+    "agreement_pct": 98.0,
+    "confusion": {
+      "lite1_flash1": 44,
+      "lite1_flash0": 0,
+      "lite0_flash1": 1,
+      "lite0_flash0": 5
+    },
+    "rows": [
+      {
+        "id": "v3-029",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer accurately captures both expected points (small group of poor, mostly women; pooled savings and loans) using the provided context."
+      },
+      {
+        "id": "v3-007",
+        "lite_corr": 0,
+        "flash_corr": 0,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identifies that the depletion region is devoid of mobile carriers, but it fails to mention the built-in potential barrier."
+      },
+      {
+        "id": "v3-071",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified all the expected phases of the cell cycle (G1, S, G2, M) from the NCERT text."
+      },
+      {
+        "id": "v3-032",
+        "lite_corr": 0,
+        "flash_corr": 0,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system's answer is incomplete and cuts off mid-sentence, failing to cover the expected points fully."
+      },
+      {
+        "id": "v3-130",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system successfully identified HCl and its role in digestion based on the context, though it also included external references."
+      },
+      {
+        "id": "v3-018",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer accurately captures both expected points (final goods and services, within domestic territory/country in a year) using the provided NCERT textbook excerpts."
+      },
+      {
+        "id": "v3-095",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer comprehensively covers both expected points (CNS/PNS and neuron structure) using fully faithful facts from the provided NCERT context."
+      },
+      {
+        "id": "v3-014",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately and comprehensively answers the question using all expected points and supporting details from the context."
+      },
+      {
+        "id": "v3-087",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer accurately captures both expected points (d10 configuration and fully filled d orbitals) and is fully supported by the text."
+      },
+      {
+        "id": "v3-124",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly retrieves the formula, uses the given values, and derives the expected time period of about 2 seconds based on the textbook context."
+      },
+      {
+        "id": "v3-115",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system successfully identifies the three lists (Union, State, Concurrent) referenced in the textbook contexts and covers all expected answer points."
+      },
+      {
+        "id": "v3-070",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly lists all five expected layers of the atmosphere in order from the surface upward."
+      },
+      {
+        "id": "v3-012",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer accurately captures all expected points and is fully supported by the retrieved NCERT context."
+      },
+      {
+        "id": "v3-076",
+        "lite_corr": 0,
+        "flash_corr": 1,
+        "agree": false,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identifies the three sectors and provides valid examples based on the text (though truncated at the end, the key expected points are present)."
+      },
+      {
+        "id": "v3-055",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly states the lens formula and its definition, matching all expected points and supported by the retrieved context."
+      },
+      {
+        "id": "v3-005",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer accurately captures both expected points (independent states pool sovereignty and large country devolves power) and is fully supported by the retrieved text."
+      },
+      {
+        "id": "v3-004",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified both expected answer points (aerobic respiration/oxygen usage and ATP production) supported by the context."
+      },
+      {
+        "id": "v3-118",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified the LIFO principle used by a stack for insertion and removal."
+      },
+      {
+        "id": "v3-028",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately extracts both expected points from the provided context."
+      },
+      {
+        "id": "v3-030",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately identifies both prudential and moral reasons as supported by the provided textbook context."
+      },
+      {
+        "id": "v3-065",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly states the efficiency of a Carnot engine as derived from the text."
+      },
+      {
+        "id": "v3-078",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified all five kingdoms from Whittaker's classification as present in the textbook context."
+      },
+      {
+        "id": "v3-114",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified the rotating coil, changing flux, and induced emf as requested."
+      },
+      {
+        "id": "v3-072",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified all expected answer points based on the provided NCERT textbook context."
+      },
+      {
+        "id": "v3-026",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately captured both expected answer points (sown with monsoon and harvested Sept-Oct) along with supportive context from the texts."
+      },
+      {
+        "id": "v3-092",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly captures Mendel ratios and the relationship between genes, chromosomes, and inheritance."
+      },
+      {
+        "id": "v3-084",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately identifies and explains all expected exceptions to the octet rule using the provided textbook context."
+      },
+      {
+        "id": "v3-090",
+        "lite_corr": 0,
+        "flash_corr": 0,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer is cut off mid-sentence and fails to complete the explanation connecting drift to Ohm's law (V proportional to I)."
+      },
+      {
+        "id": "v3-119",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer correctly addresses the user question and mentions the expected 'append' point supported by the text."
+      },
+      {
+        "id": "v3-054",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer correctly provides the expected formula and matches the retrieved context."
+      },
+      {
+        "id": "v3-126",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer comprehensively covers all expected points (four chambers, atria receive, ventricles pump) with fully faithful context citations."
+      },
+      {
+        "id": "v3-058",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately provided the Nernst equation covering all expected answer points based on the textbook."
+      },
+      {
+        "id": "v3-117",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer correctly identifies that residuary subjects go to the Union (Union Government), matching the expected answer point."
+      },
+      {
+        "id": "v3-036",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately and comprehensively answers the question based on the retrieved context."
+      },
+      {
+        "id": "v3-001",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer successfully covers both expected points: completing the inner circuit and ion migration for electrical contact/neutrality."
+      },
+      {
+        "id": "v3-021",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identifies the mitochondrial matrix as the site of the Krebs cycle based on the text."
+      },
+      {
+        "id": "v3-103",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer comprehensively covers the relationship between Five Year Plans and the planning model using the retrieved textbook context, mentioning both the Planning Commission and the Five Year Plans."
+      },
+      {
+        "id": "v3-116",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer covers the expected point that the Union law prevails on the Concurrent List, although it cites a textbook page not present in the provided context."
+      },
+      {
+        "id": "v3-044",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system answer accurately captures both expected points (similar features evolving independently and analogous structures) based on the retrieved textbook context."
+      },
+      {
+        "id": "v3-097",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly covers the expected concepts of halogen replacement and IUPAC naming, though some specific details come from unfaithful citations."
+      },
+      {
+        "id": "v3-020",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately identifies that light reactions occur in the thylakoid membranes of the chloroplast, matching the expected answer points and supported by the text."
+      },
+      {
+        "id": "v3-112",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": ""
+      },
+      {
+        "id": "v3-105",
+        "lite_corr": 0,
+        "flash_corr": 0,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified that the topic is not covered in the NCERT textbooks and provided a proper disclosure."
+      },
+      {
+        "id": "v3-123",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly used the formula from the text and calculated the efficiency as 25%."
+      },
+      {
+        "id": "v3-113",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified Lenz's law and its opposition to the change as the answer."
+      },
+      {
+        "id": "v3-049",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The student answer successfully states both expected points (energy conservation and the mathematical relation dQ = dU + W) and all claims are fully supported by the retrieved NCERT textbook excerpts."
+      },
+      {
+        "id": "v3-013",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly and faithfully states Hess's law covering all expected points based on the NCERT textbook context."
+      },
+      {
+        "id": "v3-046",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately identifies and states the work-energy theorem based on both Grade 9 and Class 11 NCERT textbooks, matching the expected point."
+      },
+      {
+        "id": "v3-045",
+        "lite_corr": 0,
+        "flash_corr": 0,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system correctly identified that the topic is not covered in the provided NCERT texts and provided a labeled out-of-scope fallback."
+      },
+      {
+        "id": "v3-109",
+        "lite_corr": 1,
+        "flash_corr": 1,
+        "agree": true,
+        "judge_model": "gemini-3.5-flash-lite",
+        "notes": "The system accurately extracts comprehensive and faithful details regarding the role of RNA polymerase from the provided NCERT contexts, covering the expected answer point and additional relevant functions."
+      }
+    ]
+  }
+}

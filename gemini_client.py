@@ -139,19 +139,23 @@ def gemini_generate(prompt: str, preferred_model: str,
                     temperature: float = 0.2,
                     max_output_tokens: int = 1024,
                     json_mode: bool = False,
-                    max_rotations: int = 24) -> dict:
+                    max_rotations: int = 24,
+                    pin_model: bool = False) -> dict:
     """Generate text via the Gemini pool with a custom prompt.
 
     Returns dict: {"text", "model", "tokens", "finish_reason"}.
     M14: when every model fails, waits STORM_BACKOFF_S and retries the
     whole model list once before raising RuntimeError.
+    M15: when ``pin_model=True``, ONLY ``preferred_model`` is attempted
+    (still rotating across keys + storm retry); never silently fails over
+    to a different model.
     """
     last_exc = None
     for rnd in range(STORM_RETRY_ROUNDS + 1):
         try:
             return _gemini_generate_once(
                 prompt, preferred_model, temperature, max_output_tokens,
-                json_mode, max_rotations)
+                json_mode, max_rotations, pin_model=pin_model)
         except RuntimeError as exc:
             last_exc = exc
             if rnd < STORM_RETRY_ROUNDS:
@@ -166,7 +170,8 @@ def _gemini_generate_once(prompt: str, preferred_model: str,
                           temperature: float = 0.2,
                           max_output_tokens: int = 1024,
                           json_mode: bool = False,
-                          max_rotations: int = 24) -> dict:
+                          max_rotations: int = 24,
+                          pin_model: bool = False) -> dict:
     """Generate text via the Gemini pool with a custom prompt.
 
     Tries ``preferred_model`` first, then the remaining MODELS in order as
@@ -179,7 +184,8 @@ def _gemini_generate_once(prompt: str, preferred_model: str,
     """
     gh = _load_harness()
     pool = _pool
-    models = _model_order(preferred_model, gh.MODELS)
+    models = ([preferred_model] if pin_model
+              else _model_order(preferred_model, gh.MODELS))
     last_exc = None
     est_tokens = len(prompt) // 4 + max_output_tokens + 256
     failover_deadline = time.monotonic() + FAILOVER_WAIT_BUDGET_S

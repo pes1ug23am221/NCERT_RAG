@@ -347,7 +347,7 @@ def generate_answer_gemini(prompt, model):
     """Answer via Gemini custom payload.
     Returns (answer, model_used, total_tokens)."""
     res = gemini_client.gemini_generate(
-        prompt, model, temperature=0.2, max_output_tokens=1024,
+        prompt, model, temperature=0.2, max_output_tokens=2048,
     )
     return res["text"], res["model"], int(res.get("tokens") or 0)
 
@@ -372,8 +372,106 @@ def generate_answer_with_fallback(prompt, model):
                 "local", 0)
 
 
+def generate_answer_with_fallback_meta(prompt, model):
+    """M15: like generate_answer_with_fallback() but also reports
+    ``finish_reason`` and ``retries``, retrying once with doubled
+    max_output_tokens on ``finishReason == 'MAX_TOKENS'``.
+
+    Returns dict: {"answer", "backend", "model", "tokens",
+                   "finish_reason", "retries"}.
+    """
+    max_out = int(getattr(config, "RAG_MAX_OUTPUT_TOKENS", 2048))
+    retries = 0
+    try:
+        res = gemini_client.gemini_generate(
+            prompt, model, temperature=0.2, max_output_tokens=max_out,
+        )
+        text = (res.get("text") or "").strip()
+        finish = res.get("finish_reason")
+        tokens = int(res.get("tokens") or 0)
+        if finish == "MAX_TOKENS" or not text:
+            retries += 1
+            res2 = gemini_client.gemini_generate(
+                prompt, model, temperature=0.2, max_output_tokens=max_out * 2,
+            )
+            text2 = (res2.get("text") or "").strip()
+            if text2:
+                res = res2
+                text = text2
+                finish = res2.get("finish_reason")
+                tokens += int(res2.get("tokens") or 0)
+        if text:
+            return {
+                "answer": text,
+                "backend": "gemini",
+                "model": res.get("model"),
+                "tokens": tokens,
+                "finish_reason": finish,
+                "retries": retries,
+            }
+        raise RuntimeError(f"empty Gemini response (finishReason={finish})")
+    except Exception as exc:
+        if not getattr(config, "ALLOW_LOCAL_LLM_FALLBACK", False):
+            raise RuntimeError(
+                f"Gemini generation failed and local fallback is "
+                f"disabled: {exc}") from exc
+        _warn(f"Gemini generation failed ({exc}); falling back to LM Studio")
+        return {
+            "answer": generate.generate_answer(prompt),
+            "backend": "lm_studio_fallback",
+            "model": "local",
+            "tokens": 0,
+            "finish_reason": None,
+            "retries": retries,
+        }
+
+
+def _parse_judge_json(raw_text):
+    """M15: tolerant judge JSON parser with fallback truncation repair."""
+    gh = gemini_client._load_harness()
+    data = None
+    try:
+        data = gh._parse_json_response(raw_text)
+    except Exception:
+        data = None
+    if isinstance(data, dict) and any(
+            k in data for k in ("correctness", "claims", "faithfulness")):
+        out = dict(data)
+    else:
+        out = {}
+        try:
+            from agent.llm_client import _parse_json_object
+            d2 = _parse_json_object(raw_text or "")
+            if isinstance(d2, dict):
+                out.update(d2)
+        except Exception:
+            pass
+    # Regex recovery for any missing verdict fields (e.g. truncated JSON
+    # whose outer brace was cut off before "correctness").
+    text = raw_text or ""
+    if "correctness" not in out:
+        m_corr = re.search(r'"correctness"\s*:\s*([01]|true|false)', text, re.I)
+        if m_corr:
+            out["correctness"] = (
+                1 if m_corr.group(1).lower() in {"1", "true"} else 0)
+    if "refused" not in out:
+        m_ref = re.search(r'"refused"\s*:\s*(true|false)', text, re.I)
+        if m_ref:
+            out["refused"] = m_ref.group(1).lower() == "true"
+    if "faithfulness" not in out:
+        m_faith = re.search(
+            r'"faithfulness"\s*:\s*(true|false|0|1|0?\.\d+)', text, re.I)
+        if m_faith:
+            fv = m_faith.group(1).lower()
+            out["faithfulness"] = (1.0 if fv in {"1", "true"}
+                                   else 0.0 if fv in {"0", "false"}
+                                   else float(fv))
+    return out
+
+
 def judge_answer(entry, context_chunks, answer, judge_model,
-                 pipeline_refused=False, page_store=None):
+                 pipeline_refused=False, page_store=None,
+                 pin_judge=True, max_retries=2):
     """Score faithfulness/correctness/refusal with the separate judge model.
 
     Milestone 6 changes:
@@ -427,12 +525,47 @@ def judge_answer(entry, context_chunks, answer, judge_model,
         "'claims' ONLY the claims the system attributes to the NCERT "
         "textbooks; never mark the labeled non-book fallback as unfaithful."
     )
-    res = gemini_client.gemini_generate(
-        prompt, judge_model, temperature=0.0, max_output_tokens=800,
-        json_mode=True,
-    )
-    gh = gemini_client._load_harness()
-    data = gh._parse_json_response(res["text"]) or {}
+    last_err = None
+    res = None
+    data = {}
+    attempts = 0
+    for attempt in range(max_retries + 1):
+        attempts += 1
+        call_kwargs = {
+            "temperature": 0.0,
+            "max_output_tokens": 1024 if attempt == 0 else 1536,
+            "json_mode": True,
+        }
+        if pin_judge:
+            call_kwargs["pin_model"] = True
+        try:
+            res = gemini_client.gemini_generate(prompt, judge_model, **call_kwargs)
+        except TypeError:
+            # Backward compatibility for mocked gemini_generate stubs that
+            # don't accept pin_model.
+            call_kwargs.pop("pin_model", None)
+            res = gemini_client.gemini_generate(prompt, judge_model, **call_kwargs)
+        except Exception as exc:
+            last_err = exc
+            if attempt < max_retries:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+        finish = res.get("finish_reason")
+        data = _parse_judge_json(res.get("text", ""))
+        has_verdict = (
+            isinstance(data, dict)
+            and any(k in data for k in ("correctness", "claims", "faithfulness"))
+        )
+        if has_verdict and (finish is None or finish == "STOP"):
+            break
+        last_err = RuntimeError(
+            f"unparseable/incomplete judge response (finish={finish})")
+        if attempt < max_retries:
+            time.sleep(1.0)
+            continue
+        if not has_verdict or (finish is not None and finish != "STOP"):
+            raise last_err
 
     # Claim-level faithfulness: fraction of atomic claims supported by the
     # retrieved context. Falls back to a scalar 'faithfulness' field.
@@ -592,6 +725,10 @@ def run_agent_entry(pipe, entry):
         "e2e_ttft_s": (round(ttft["t"] - t0, 3)
                        if ttft["t"] is not None else None),
         "fallback_contaminated": any(b != "gemini" for b in backends),
+        "finish_reason": next(
+            (c.get("finish_reason") for c in reversed(llm_calls)
+             if c.get("tag") == "answer"), None),
+        "retries": sum(1 for c in llm_calls if c.get("retried")),
     }
 
 
@@ -599,7 +736,8 @@ def run_agent_entry(pipe, entry):
 
 def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
              judge=DEFAULT_JUDGE, retrieval_k=EVAL_RETRIEVAL_K,
-             mode="rag"):
+             mode="rag", pin_judge=True, use_history=True,
+             use_cleanup=False):
     with open(eval_path, encoding="utf-8") as f:
         entries = json.load(f)
     if limit:
@@ -649,6 +787,10 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         agent_error = None
         gen_llm_calls = 0
         gen_tok = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+        finish_reason = None
+        gen_retries = 0
+        history_used = False
+        cleanup_used = False
         if mode == "agent":
             # 1+2. AgentPipeline: route -> filtered retrieve -> sufficiency
             # (<=1 retry) -> streamed grounded answer / strict refusal.
@@ -665,11 +807,15 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
                      "backend_used": err_backend or "error",
                      "llm_calls": 0, "tokens": {}, "latency_s": 0.0,
                      "ttft_s": None, "e2e_ttft_s": None,
+                     "finish_reason": None, "retries": 0,
                      "fallback_contaminated":
                          err_backend is not None and err_backend != "gemini"}
             results = a["results"]
             answer = a["answer"]
             latency = a["latency_s"]
+            finish_reason = a.get("finish_reason")
+            gen_retries = int(a.get("retries") or 0)
+            history_used = bool(entry.get("history"))
             latencies.append(latency)
             t_search = None
             t_gen = None
@@ -693,8 +839,21 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             }
         else:
             # 1. retrieval (embedding via LM Studio; FAISS+BM25 hybrid)
+            retr_prefix = prompt_prefix = ""
+            if use_history and entry.get("history"):
+                retr_prefix, prompt_prefix = rag_pipeline._history_parts(
+                    entry.get("history"))
+                history_used = bool(retr_prefix or prompt_prefix)
+            retr_query = retr_prefix + question
+            if use_cleanup:
+                from agent import router as _router_mod
+                cleaned = _router_mod.cleanup_search_query(retr_query)
+                if cleaned:
+                    retr_query = cleaned
+                cleanup_used = True
+                gen_llm_calls += 1
             results = rag_pipeline.hybrid_search(
-                question, k=retrieval_k,
+                retr_query, k=retrieval_k,
                 mode=config.DEFAULT_SEARCH_MODE)
             t_search = time.time() - t0
 
@@ -711,47 +870,77 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         hit10 = hit_at(min(10, len(ranked_books)))
         hit12 = hit_at(min(12, len(ranked_books)))
 
-        # Page-level hit: gold page is entry["source"]["pdf_idx"] (0-based).
-        # A hit requires an expected book AND a chunk starting on that page.
+        # Page-level hit: gold page(s) from entry["source"]["pdf_idx"] or
+        # optional M16 multi-page gold entry["source"]["pdf_idx_set"].
         gold_page = None
+        gold_pages = set()
         src = entry.get("source") or {}
-        if src.get("pdf_idx") is not None and expected:
+        if src.get("pdf_idx_set"):
+            gold_pages = {int(p) for p in src["pdf_idx_set"]}
+            gold_page = min(gold_pages)
+        elif src.get("pdf_idx") is not None and expected:
             gold_page = int(src["pdf_idx"])
+            gold_pages = {gold_page}
 
-        def page_hit_at(k):
-            if gold_page is None:
+        def page_hit_at(k, window=0):
+            if not gold_pages or not expected:
                 return None
             for rank, res in enumerate(results[:k], start=1):
                 bid = chunk_book_id(res, res.get("doc_idx", -1),
                                     rel_map, fn_map)
-                if bid in expected and res.get("pdf_idx") == gold_page:
-                    return True
+                rp = res.get("pdf_idx")
+                if bid in expected and rp is not None:
+                    rp_i = int(rp)
+                    if any(abs(rp_i - gp) <= window for gp in gold_pages):
+                        return True
             return False
 
-        page_hit5 = page_hit_at(5)
-        page_hit10 = page_hit_at(min(10, len(results)))
-        page_hit12 = page_hit_at(min(12, len(results)))
+        page_hit5 = page_hit_at(5, 0)
+        page_hit10 = page_hit_at(min(10, len(results)), 0)
+        page_hit12 = page_hit_at(min(12, len(results)), 0)
+        page_hit5_w1 = page_hit_at(5, 1)
+        page_hit10_w1 = page_hit_at(min(10, len(results)), 1)
+        page_hit12_w1 = page_hit_at(min(12, len(results)), 1)
+        page_hit5_w3 = page_hit_at(5, 3)
+        page_hit10_w3 = page_hit_at(min(10, len(results)), 3)
+        page_hit12_w3 = page_hit_at(min(12, len(results)), 3)
 
         if mode != "agent":
-            # 2. answer generation (Gemini preferred; LM Studio fallback
-            #    flagged). In agent mode the pipeline already produced the
-            #    answer above.
+            # 2. answer generation (Gemini-only by default; M15 tracks
+            #    finish_reason + retries).
             prompt = prompt_template.build_prompt(
-                question, results[:ANSWER_CONTEXT_K])
+                prompt_prefix + question, results[:ANSWER_CONTEXT_K])
             t_gen0 = time.time()
-            answer, backend, gen_model, gen_tokens = \
-                generate_answer_with_fallback(prompt, generator)
-            gen_llm_calls = 1
+            try:
+                gm = generate_answer_with_fallback_meta(prompt, generator)
+                answer = gm["answer"]
+                backend = gm["backend"]
+                gen_model = gm["model"]
+                gen_tokens = gm["tokens"]
+                finish_reason = gm["finish_reason"]
+                gen_retries += int(gm["retries"] or 0)
+            except Exception as exc:  # noqa: BLE001 - record loud error
+                agent_error = f"{type(exc).__name__}: {exc}"[:300]
+                _warn(f"{qid}: rag generation failed: {agent_error}")
+                answer = ""
+                backend = "error"
+                gen_model = "error"
+                gen_tokens = 0
+                finish_reason = None
+            gen_llm_calls += 1
             gen_tok = {"input_tokens": 0, "output_tokens": 0,
                        "total_tokens": gen_tokens}
             t_gen = time.time() - t_gen0
             latency = time.time() - t0  # retrieval + generation (excludes judge)
             latencies.append(latency)
 
-        # 3. judge scoring (separate model). The judge sees the EXACT
-        #    context given to the generator: in agent mode that is
-        #    ``sources`` (the context_k slice); in rag mode it is the top
-        #    ANSWER_CONTEXT_K chunks. Full chunk_text, no clipping.
+        truncated = bool(
+            (finish_reason is not None and finish_reason != "STOP")
+            or (not answer.strip() and not agent_error
+                and not (mode == "agent" and a.get("refused_pipeline")))
+        )
+
+        # 3. judge scoring (separate pinned model).
         if mode == "agent":
             judge_chunks = a.get("sources") or results[:ANSWER_CONTEXT_K]
             pipeline_refused = bool(a.get("refused_pipeline"))
@@ -761,12 +950,13 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         t_j0 = time.time()
         try:
             verdict = judge_answer(entry, judge_chunks, answer, judge,
-                                   pipeline_refused=pipeline_refused)
+                                   pipeline_refused=pipeline_refused,
+                                   pin_judge=pin_judge)
         except Exception as exc:
             _warn(f"{qid}: judge failed: {exc}")
             verdict = {"faithfulness": None, "correctness": None,
                        "refused": None, "notes": f"judge_error: {exc}",
-                       "judge_model": "error"}
+                       "judge_model": "judge_unavailable" if pin_judge else "error"}
         t_judge = time.time() - t_j0
 
         refusal_ok = None
@@ -789,12 +979,24 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             "page_hit_at_5": page_hit5,
             "page_hit_at_10": page_hit10,
             "page_hit_at_12": page_hit12,
+            "page_hit_at_5_w1": page_hit5_w1,
+            "page_hit_at_10_w1": page_hit10_w1,
+            "page_hit_at_12_w1": page_hit12_w1,
+            "page_hit_at_5_w3": page_hit5_w3,
+            "page_hit_at_10_w3": page_hit10_w3,
+            "page_hit_at_12_w3": page_hit12_w3,
             "gold_pdf_idx": gold_page,
             "retrieved_books": ranked_books,
             "answer": answer,
             "backend_used": backend,
             "generator_model": gen_model,
             "embedding_backend": "lm_studio",
+            "finish_reason": finish_reason,
+            "truncated": truncated,
+            "retries": gen_retries,
+            "history_used": history_used,
+            "cleanup_used": cleanup_used,
+            "error": agent_error,
             "latency_s": round(latency, 3),
             "search_s": (round(t_search, 3)
                          if t_search is not None else None),
@@ -839,6 +1041,12 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             return None
         return sum(1 for v in vals if v) / len(vals)
 
+    def agg_field(key, subset):
+        vals = [r[key] for r in subset if r.get(key) is not None]
+        if not vals:
+            return None
+        return sum(1 for v in vals if v) / len(vals)
+
     faith = [r["judge"].get("faithfulness") for r in scored
              if r["judge"].get("faithfulness") is not None]
     corr = [r["judge"].get("correctness") for r in scored
@@ -871,6 +1079,16 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         "page_hit_at_5_all": agg_page_hit(5, per_query),
         "page_hit_at_10_all": agg_page_hit(10, per_query),
         "page_hit_at_12_all": agg_page_hit(12, per_query),
+        "page_hit_at_5_w1": agg_field("page_hit_at_5_w1", scored),
+        "page_hit_at_10_w1": agg_field("page_hit_at_10_w1", scored),
+        "page_hit_at_12_w1": agg_field("page_hit_at_12_w1", scored),
+        "page_hit_at_5_w3": agg_field("page_hit_at_5_w3", scored),
+        "page_hit_at_10_w3": agg_field("page_hit_at_10_w3", scored),
+        "page_hit_at_12_w3": agg_field("page_hit_at_12_w3", scored),
+        "page_hit_at_12_w1_ci95": _ci_for_binary(
+            [r["page_hit_at_12_w1"] for r in scored]),
+        "page_hit_at_12_w3_ci95": _ci_for_binary(
+            [r["page_hit_at_12_w3"] for r in scored]),
         "n_page_queries": sum(
             1 for r in per_query
             if r.get("page_hit_at_5") is not None),
@@ -932,6 +1150,19 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         1 for r in per_query if r.get("fallback_contaminated"))
     summary["fallback_contaminated"] = bool(
         summary["n_fallback_queries"])
+    summary["n_truncated"] = sum(1 for r in per_query if r.get("truncated"))
+    summary["truncation_rate"] = (
+        summary["n_truncated"] / len(per_query) if per_query else 0.0)
+    summary["n_errors"] = sum(1 for r in per_query if r.get("error"))
+    j_counts = {}
+    for r in per_query:
+        jm = str((r.get("judge") or {}).get("judge_model") or "unknown")
+        j_counts[jm] = j_counts.get(jm, 0) + 1
+    summary["judge_model_counts"] = j_counts
+    summary["n_judge_unavailable"] = j_counts.get("judge_unavailable", 0)
+    summary["pin_judge"] = bool(pin_judge)
+    summary["use_history"] = bool(use_history)
+    summary["use_cleanup"] = bool(use_cleanup)
     for r in per_query:
         summary["backend_counts"][r["backend_used"]] = \
             summary["backend_counts"].get(r["backend_used"], 0) + 1
@@ -988,6 +1219,12 @@ def main():
     ap.add_argument("--mode", choices=["rag", "agent"], default="rag",
                     help="'rag' = M1-M3 pipeline; 'agent' = Milestone-5 "
                          "AgentPipeline (router + sufficiency + streaming)")
+    ap.add_argument("--no-pin-judge", action="store_true",
+                    help="allow judge model failover (default: pinned)")
+    ap.add_argument("--no-history", action="store_true",
+                    help="ignore entry['history'] in rag mode (default: on)")
+    ap.add_argument("--cleanup", action="store_true",
+                    help="run LLM query cleanup before retrieval in rag mode")
     args = ap.parse_args()
 
     if args.generator == args.judge:
@@ -1006,11 +1243,19 @@ def main():
     print("=" * 62)
     out = run_eval(eval_path, out_path, limit=args.limit,
                    generator=args.generator, judge=args.judge,
-                   retrieval_k=args.k, mode=args.mode)
+                   retrieval_k=args.k, mode=args.mode,
+                   pin_judge=not args.no_pin_judge,
+                   use_history=not args.no_history,
+                   use_cleanup=args.cleanup)
     if out["summary"].get("fallback_contaminated"):
         print("\n[FAIL] eval run contaminated by LM Studio fallback; "
               "results must not be used for milestone gates.", flush=True)
         sys.exit(2)
+    if out["summary"].get("n_truncated", 0) > 0:
+        print(f"\n[FAIL] eval run has {out['summary']['n_truncated']} "
+              f"truncated answer(s); results must not be used for gates.",
+              flush=True)
+        sys.exit(3)
 
 
 if __name__ == "__main__":
