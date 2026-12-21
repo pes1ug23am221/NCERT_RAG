@@ -1,50 +1,63 @@
-# GATE_REPORT.md -- Milestone 16
+# GATE_REPORT.md -- Milestone 17
 
-Eval data corrections (`eval_test_v3.1.json`) on branch `milestone-16`
-(branched from `milestone-15` @ `c03a072`). `eval_test_v3.json` remains
-frozen and untouched.
+Agentic quality fixes and dev-set retrieval ablations on branch
+`milestone-17` (branched from `milestone-16` @ `5771672`). All tuning and
+ablations ran on `eval_test_v2.json` (dev) only; `eval_test_v3.json` and
+`eval_test_v3.1.json` were untouched.
 
-Gate command: `.venv/Scripts/python.exe scripts/verify_m16.py` ->
+Gate command: `.venv/Scripts/python.exe -u scripts/verify_m17.py` ->
 **exit 0 -- GATE RESULT: PASS**.
 
-## Summary of changes
+## What was changed
 
-- **`scripts/audit_gold_v3.py`** -- reusable deterministic gold audit
-  against `data/pages/*.jsonl` (book existence, multi-page `pdf_idx_set`
-  +/-3 windows, cross-book keyword presence, tune/dev overlap).
-- **`scripts/build_eval_v3_1.py`** -> `eval_test_v3.1.json` +
-  `EVAL_V3_1_CHANGELOG.md` (8 evidence-backed updates):
-  - `v3-045` (ecological succession) -> `refusal_near` (`0` corpus hits).
-  - `v3-057` (radioactive decay law / half-life) -> `refusal_near` (`0` corpus hits in Physics).
-  - `v3-040` (SEBI) -> `pdf_idx: 26` (was `13`).
-  - `v3-047` (Kepler's 3rd law) -> `pdf_idx_set: [148, 152]`.
-  - `v3-062` (escape velocity) -> `pdf_idx_set: [150, 151]` + equivalent formula note.
-  - `v3-107` (Le Chatelier pressure) -> loosened phrasing.
-  - `v3-126` (heart chambers) -> `pdf_idx_set: [103]` + clarified wording.
-  - `v3-130` (stomach acid) -> `pdf_idx_set: [38, 96]` + loosened Ch.2/Ch.5 point.
-- **`eval_test_v3.json` SHA-256:** `21619b86fd0f7728797af1f283d0eccf85b51c0494534f5fc2e29dae5edce66a` (unchanged).
+1. **`agent/pipeline.py`**
+   - Added M17 false-disclosure guard (`_should_recheck_disclosure` +
+     `_maybe_recheck_disclosure`, `enable_disclosure_guard=True` default):
+     re-asks once when strong retrieval evidence and query keyword overlap
+     contradict a `"not covered"` disclosure.
+   - Updated `_ANSWER_SYSTEM`: derive equivalent formula forms when
+     constituent relations are present; precise bullet-level attribution;
+     do not attach NCERT book citations to the disclosure sentence itself.
+   - Confirmed `_router_triggers` has no `cleanup-changed` trigger.
+2. **`config.py`**
+   - Lowered `AGENT_RETRIEVAL_K` from `24` to `12` based on dev ablations
+     below (higher Page Hit@12 and ~2x faster retrieval).
+3. **`eval.py`**
+   - Added live ASCII progress bar + elapsed/ETA meter per query.
+4. **Tests & scripts**
+   - `tests/test_m17_guard.py` (4 mocked tests; full mocked suite: 148/148 OK).
+   - `scripts/m17_dev_ablations.py` -> `m17_dev_ablations.json`.
+   - `scripts/verify_m17.py`.
 
-## Raw gate output (`scripts/verify_m16.py`)
+## Dev retrieval ablations (`eval_test_v2.json`, 47 queries)
+
+| Arm | Book@12 | Exact | w1 (+/-1) | w3 (+/-3) | Time |
+|---|---:|---:|---:|---:|---:|
+| `reranked_k12` | 1.0000 | 0.8049 | 0.8780 | 0.9268 | 30.9s |
+| `agent_default_k24` | 1.0000 | 0.8537 | 0.9512 | 0.9512 | 34.5s |
+| `agent_filters_off` | 1.0000 | 0.8780 | 0.9756 | 0.9756 | 34.2s |
+| `agent_cleanup_off` | 1.0000 | 0.8537 | 0.9512 | 0.9512 | 26.3s |
+| **`agent_k12` (adopted)** | **1.0000** | **0.8780** | **0.9756** | **0.9756** | **18.1s** |
+
+## Honest note on false disclosures (dev)
+
+The guard fired as designed on `v2-04`, `v2-16`, `v2-20`, and `v2-28`,
+and M14 stream recovery caught an in-band SSE 503 on `v2-23` after 73
+chars (`n_truncated=0`). Even after re-checking, `gemini-3.5-flash-lite`
+still repeated the disclosure on `v2-16` (`false_disc=4` across 41
+non-refusal dev items, `ref_acc=1.0`). M18 measures whether `reranked +
+history` (E1/E2) avoids those false disclosures on `v3.1`.
+
+## Raw gate output (`scripts/verify_m17.py`)
 
 ```text
-=== Milestone 16 Verification Gate ===
+=== Milestone 17 Verification Gate ===
 [ OK ] SHA-256 unchanged: faiss_store/index.faiss (bc2574724cae...)
 [ OK ] SHA-256 unchanged: bm25_search/bm25_index.json (0d50c74c6792...)
 [ OK ] SHA-256 unchanged: data/embeddings.npy (b855082c1fac...)
-{
-  "eval_file": "eval_test_v3.1.json",
-  "n_total": 150,
-  "n_answerable": 128,
-  "n_refusal": 22,
-  "missing_expected_books": [],
-  "unexpected_missing_keywords_all_books": [],
-  "unexpected_missing_keywords_src_w3": [],
-  "overlaps_with_tune_dev": []
-}
-[ OK ] counts match: 150 total (128 answerable, 22 refusal)
-[ OK ] all expected books exist in data/pages/
-[ OK ] 0 unexpected missing required_keywords across expected_books
-[ OK ] 0 overlap with tune/dev sets
+[ OK ] unit tests passed: OK
+[ OK ] dev ablations complete: ['reranked_k12', 'agent_default_k24', 'agent_filters_off', 'agent_cleanup_off', 'agent_k12']
+[ OK ] eval_m17_dev_agent.json: n=47, corr=0.756, ref_acc=1.000, false_disc=4, 0 fallback, 0 truncated
 
 GATE RESULT: PASS
 ```

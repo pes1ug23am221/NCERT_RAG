@@ -777,6 +777,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
     per_query = []
     latencies = []
+    run_t0 = time.time()
     for i, entry in enumerate(entries, start=1):
         qid = entry.get("id", str(i))
         question = entry["question"]
@@ -1014,14 +1015,19 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         else:
             rec["fallback_contaminated"] = backend != "gemini"
         per_query.append(rec)
-        _info(f"[{i}/{len(entries)}] {qid} {entry.get('category','?'):13s} "
-              f"hit5={int(hit5)} hit10={int(hit10)} "
+        n_tot = len(entries)
+        pct = 100.0 * i / max(n_tot, 1)
+        filled = int(12 * i / max(n_tot, 1))
+        bar = "#" * filled + "-" * (12 - filled)
+        elapsed = time.time() - run_t0
+        eta = elapsed * (n_tot - i) / max(i, 1)
+        _info(f"[{bar}] {i:3d}/{n_tot} ({pct:5.1f}%) eta={eta:4.0f}s "
+              f"{qid} {entry.get('category','?'):13s} "
+              f"hit12={int(hit12)} w1={int(bool(page_hit12_w1))} "
               f"faith={verdict.get('faithfulness')} corr={verdict.get('correctness')} "
-              f"ref={verdict.get('refused')} backend={backend} "
+              f"ref={verdict.get('refused')} fin={finish_reason} "
               f"lat={latency:.1f}s"
-              + (f" ttft={rec.get('ttft_s'):.1f}s "
-                 f"e2e={rec.get('e2e_ttft_s'):.1f}s "
-                 f"calls={rec.get('llm_calls')}"
+              + (f" ttft={rec.get('ttft_s'):.1f}s calls={rec.get('llm_calls')}"
                  if mode == "agent" and rec.get("ttft_s") is not None
                  else ""))
 

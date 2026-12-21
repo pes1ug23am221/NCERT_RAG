@@ -92,7 +92,9 @@ NEAR_ZERO_DENSE_SCORE    = 0.05   # max semantic (cosine) score considered ~0
 NEAR_ZERO_BM25_SCORE     = 0.5    # max keyword (BM25) score considered ~0
 ANSWER_CONTEXT_K         = 12     # page-level excerpts fed to the answer LLM
 ANSWER_TOKEN_BUDGET      = 40000  # 12 verbatim pages need >8k prompt tokens
-AGENT_RETRIEVAL_K        = 24      # hybrid_search k per standalone query
+# M17 dev ablation (eval_test_v2.json): k=12 beat k=24 on Page Hit@12
+# (exact 0.878 vs 0.854, w1/w3 0.976 vs 0.951) and cut retrieval time ~2x.
+AGENT_RETRIEVAL_K        = 12      # hybrid_search k per standalone query
 
 # ---- Keyword Search (BM25) ----
 BM25_K1 = 1.5

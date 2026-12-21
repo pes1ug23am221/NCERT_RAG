@@ -1,0 +1,45 @@
+{
+  "eval_file": "eval_test_v2.json",
+  "arms": {
+    "reranked_k12": {
+      "n_scored": 41,
+      "hit_at_12_book": 1.0,
+      "page_hit_at_12_exact": 0.8049,
+      "page_hit_at_12_w1": 0.878,
+      "page_hit_at_12_w3": 0.9268,
+      "seconds": 30.9
+    },
+    "agent_default_k24": {
+      "n_scored": 41,
+      "hit_at_12_book": 1.0,
+      "page_hit_at_12_exact": 0.8537,
+      "page_hit_at_12_w1": 0.9512,
+      "page_hit_at_12_w3": 0.9512,
+      "seconds": 34.5
+    },
+    "agent_filters_off": {
+      "n_scored": 41,
+      "hit_at_12_book": 1.0,
+      "page_hit_at_12_exact": 0.878,
+      "page_hit_at_12_w1": 0.9756,
+      "page_hit_at_12_w3": 0.9756,
+      "seconds": 34.2
+    },
+    "agent_cleanup_off": {
+      "n_scored": 41,
+      "hit_at_12_book": 1.0,
+      "page_hit_at_12_exact": 0.8537,
+      "page_hit_at_12_w1": 0.9512,
+      "page_hit_at_12_w3": 0.9512,
+      "seconds": 26.3
+    },
+    "agent_k12": {
+      "n_scored": 41,
+      "hit_at_12_book": 1.0,
+      "page_hit_at_12_exact": 0.878,
+      "page_hit_at_12_w1": 0.9756,
+      "page_hit_at_12_w3": 0.9756,
+      "seconds": 18.1
+    }
+  }
+}

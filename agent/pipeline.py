@@ -502,7 +502,12 @@ excerpt mentions a figure (e.g. "Fig. 3.2"), refer to it as \
 worked relation and the student supplies numerical values, APPLY the \
 textbook formula to those values. Show the substitution and working \
 step by step, then state the result, and cite the formula's source as \
-[Book Title, p. N].
+[Book Title, p. N]. If the excerpts give constituent equations (for \
+example, a formula in terms of G, M, R alongside g = GM/R^2), derive \
+and show the equivalent form asked for and cite both equations.
+- PRECISE ATTRIBUTION: attribute each definition, example or fact \
+ONLY to the specific item, sector or concept the excerpt attaches it \
+to; never move a shared summary statement into a single bullet.
 - CROSS-GRADE / CROSS-SUBJECT: when the excerpts come from different \
 books, classes or subjects, present the cited facts from each source \
 separately first. Then add a short section labelled \
@@ -519,7 +524,8 @@ rather than a generic paraphrase (e.g. if the text describes the \
 Calvin cycle, say "Calvin cycle").
 - OUT-OF-CORPUS FALLBACK: if the excerpts do not cover the question (or \
 cover only unrelated material), FIRST state exactly: "This topic is not \
-covered in the NCERT textbooks in this collection." THEN provide a \
+covered in the NCERT textbooks in this collection." (do NOT attach \
+book citations to that disclosure sentence itself). THEN provide a \
 helpful answer under a heading labelled \
 [General Knowledge - Not from NCERT Textbooks]. Never present \
 non-textbook information as if it came from the books.
@@ -580,6 +586,63 @@ def _build_answer_prompt(query: str, context_results: list[dict],
     )
 
 
+# ── Milestone 17: false-disclosure guard ────────────────────────────────────
+
+_DISCLOSURE_GUARD_STOPWORDS = frozenset({
+    "what", "when", "where", "which", "whose", "whom", "with", "from",
+    "that", "this", "these", "those", "have", "does", "into", "about",
+    "explain", "give", "list", "name", "state", "define", "describe",
+    "tell", "show", "find", "many", "much", "also", "different", "topic",
+    "ncert", "textbook", "textbooks", "class", "grade", "between", "terms",
+    "how", "why", "who", "are", "the", "and", "for", "your", "does",
+})
+
+
+def _answer_discloses_not_covered(answer: str) -> bool:
+    low = (answer or "").lower()
+    return ("not covered in the ncert textbooks" in low
+            or "not covered in the provided" in low
+            or "not covered in this collection" in low)
+
+
+def _should_recheck_disclosure(query: str, context: list[dict],
+                               answer: str, evidence: dict | None
+                               ) -> tuple[bool, dict]:
+    """M17: guard against false 'not covered' disclosures when retrieval
+    evidence is actually strong and query content terms appear in context."""
+    info = {"triggered": False, "matched_terms": [], "reason": None}
+    if not _answer_discloses_not_covered(answer):
+        info["reason"] = "no_disclosure"
+        return False, info
+    ev = evidence or {}
+    best_dense = ev.get("best_dense")
+    best_bm25 = ev.get("best_bm25")
+    strong_ev = (
+        (isinstance(best_dense, (int, float)) and best_dense >= 0.60)
+        or (isinstance(best_bm25, (int, float)) and best_bm25 >= 10.0)
+    )
+    if not strong_ev:
+        info["reason"] = "weak_evidence"
+        return False, info
+    words = []
+    for w in re.findall(r"[a-z0-9]+", (query or "").lower()):
+        if len(w) >= 4 and w not in _DISCLOSURE_GUARD_STOPWORDS and w not in words:
+            words.append(w)
+    if not words:
+        info["reason"] = "no_content_terms"
+        return False, info
+    ctx_text = " ".join(str(c.get("chunk_text", "")) for c in context).lower()
+    matched = [w for w in words if w in ctx_text]
+    info["matched_terms"] = matched
+    needed = 1 if len(words) == 1 else 2
+    if len(matched) < needed:
+        info["reason"] = "insufficient_term_overlap"
+        return False, info
+    info["triggered"] = True
+    info["reason"] = "strong_evidence_term_overlap"
+    return True, info
+
+
 # ── pipeline ─────────────────────────────────────────────────────────────────
 
 class AgentPipeline:
@@ -601,12 +664,14 @@ class AgentPipeline:
                  max_retries: int | None = None,
                  retrieval_k: int | None = None,
                  context_k: int | None = None,
-                 enable_fast_path: bool = True):
+                 enable_fast_path: bool = True,
+                 enable_disclosure_guard: bool = True):
         if llm is None:
             from . import llm_client as llm
         self.llm = llm
         self.search_fn = search_fn
         self.enable_fast_path = bool(enable_fast_path)
+        self.enable_disclosure_guard = bool(enable_disclosure_guard)
         # Deprecated M8 kwargs: accepted, ignored (TinyBERT veto removed).
         self.threshold = None
         self.accept_threshold = None
@@ -863,6 +928,47 @@ class AgentPipeline:
 
     # -- public API ----------------------------------------------------------
 
+    def _maybe_recheck_disclosure(self, query: str, context: list[dict],
+                                  prompt: str, answer: str, trace: dict,
+                                  on_delta=None) -> str:
+        """M17: re-ask ONCE when strong retrieval evidence contradicts a
+        'not covered' disclosure."""
+        if not self.enable_disclosure_guard:
+            return answer
+        fire, info = _should_recheck_disclosure(
+            query, context, answer, trace.get("evidence"))
+        if fire:
+            recheck_prompt = (
+                prompt
+                + "\n\nIMPORTANT RE-CHECK: You previously stated this topic "
+                "is not covered, but strong keyword matches "
+                f"({', '.join(info['matched_terms'][:6])}) appear inside the "
+                "provided excerpts. Re-read EVERY excerpt carefully "
+                "(including tables, summaries, and equations split across "
+                "lines). If the excerpts answer the question directly OR "
+                "allow deriving an equivalent formula from constituent "
+                "relations, answer using [Book Title, p. N] citations "
+                "instead. Repeat the 'not covered' disclosure ONLY if the "
+                "topic is genuinely absent from all excerpts."
+            )
+            print(f"  [guard] re-checking disclosure "
+                  f"(matched={info['matched_terms'][:5]})", flush=True)
+            try:
+                re_ans, _re_done = self._collect_stream(
+                    recheck_prompt, _ANSWER_SYSTEM, trace,
+                    "answer_recheck", on_delta=None)
+            except Exception as exc:  # noqa: BLE001
+                info["error"] = str(exc)[:160]
+                re_ans = ""
+            if re_ans.strip():
+                confirmed = _answer_discloses_not_covered(re_ans)
+                info["confirmed_disclosure"] = confirmed
+                answer = re_ans
+                if on_delta and not confirmed:
+                    on_delta("\n\n[corrected after re-check]\n\n" + answer)
+        trace["disclosure_guard"] = info
+        return answer
+
     def ask(self, query: str, *, profile: dict | None = None,
             memory: router_mod.SessionMemory | None = None,
             on_delta=None) -> dict:
@@ -947,6 +1053,8 @@ class AgentPipeline:
                                           profile=profile)
             answer, _done = self._collect_stream(
                 prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
+            answer = self._maybe_recheck_disclosure(
+                query, context, prompt, answer, trace, on_delta=on_delta)
             memory.add_turn(query, answer)
             return {"answer": answer, "sources": context,
                     "refused": False, "retrieved": results,
@@ -993,6 +1101,8 @@ class AgentPipeline:
                                       profile=profile)
         answer, _done = self._collect_stream(
             prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
+        answer = self._maybe_recheck_disclosure(
+            query, context, prompt, answer, trace, on_delta=on_delta)
         memory.add_turn(query, answer)
         return {"answer": answer, "sources": context, "refused": False,
                 "retrieved": merged, "trace": trace}
