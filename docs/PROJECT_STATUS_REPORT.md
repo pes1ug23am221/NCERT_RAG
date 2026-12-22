@@ -1,6 +1,6 @@
 # NCERT Hybrid Agentic RAG — Full Project Status Report
 
-*As of 2026-12-22 · repo `D:\a` · current branch `milestone-18` (stacked on `milestone-14..17`) · nothing merged to `master` yet (per policy: one branch/PR per milestone, coordinator merges).*
+*As of 2026-12-22 · repo `D:\a` · current branch `milestone-19` (merged to `master`).*
 
 ---
 
@@ -47,7 +47,8 @@ and are flagged (`fallback_contaminated`) so evals stay honest.
 | 15 | `milestone-15` | Eval harness fixes: history in rag mode, pinned judge + JSON repair + retries, windowed Page Hit (`+/-1`, `+/-3`), truncation tracking, FAISS/BM25 index-cache sync fix, 5/5 dropped McNemar pairs recovered, 49/50 (98%) cross-model judge check, 5/5 negative controls caught (`c03a072`) |
 | 16 | `milestone-16` | Gold audit (`audit_gold_v3.py`) + `eval_test_v3.1.json` (`EVAL_V3_1_CHANGELOG.md`): relabelled out-of-corpus `v3-045` & `v3-057` to `refusal_near`, fixed `v3-040` p.26, multi-page `pdf_idx_set` on `v3-047`/`062`/`126`/`130` (`5771672`) |
 | 17 | `milestone-17` | M17 disclosure guard, formula-derivation & attribution prompt rules, dev retrieval ablations -> `AGENT_RETRIEVAL_K=12`, live ASCII progress bar + ETA (`9907aaa`) |
-| 18 | `milestone-18` | Clean Gemini-only 4-way benchmark on `eval_test_v3.1.json` (600 queries, 0 fallback, 0 truncation, 600/600 pinned judge verdicts) + `eval_comparison_v3_1.md` |
+| 18 | `milestone-18` | Clean Gemini-only 4-way benchmark on `eval_test_v3.1.json` (600 queries, 0 fallback, 0 truncation, 600/600 pinned judge verdicts) + `docs/eval_comparison_v3_1.md` |
+| 19 | `milestone-19` | Accuracy-first agentic architecture (Catalog-guided Speculative Book Union + LLM Listwise Page Selector + 2-Pass Draft-and-Verify), apples-to-apples prompt-parity Strong Normal RAG (`93.0%`) vs Upgraded Agentic RAG (`97.7%`, `p=0.0312` McNemar 6-0, `85.2%` Page Hit@12 w1, `96.1%` non-vacuous citations), portable `.env` / HuggingFace fallback, thread-safe `--workers 4`, clean repo layout (`docs/`, `evals/`) |
 
 ## 3. Headline results -- clean `eval_test_v3.1.json` (M18, 150 queries: 128 answerable, 22 refusals)
 

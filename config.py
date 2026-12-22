@@ -52,8 +52,9 @@ CHUNK_OVERLAP_TOKENS = 50
 TOKENIZER_NAME       = "simple"
 
 # ---- Embedding model ----
-EMBEDDING_PROVIDER   = "local"
+EMBEDDING_PROVIDER   = os.getenv("EMBEDDING_PROVIDER", "auto").strip().lower()
 EMBEDDING_MODEL_NAME = os.getenv("LM_STUDIO_EMBED_MODEL", "text-embedding-nomic-embed-text-v1.5")
+HF_EMBEDDING_MODEL   = os.getenv("HF_EMBED_MODEL", "nomic-ai/nomic-embed-text-v1.5")
 EMBEDDING_DIM        = 768
 EMBED_BATCH_SIZE     = 32
 
@@ -95,6 +96,9 @@ ANSWER_TOKEN_BUDGET      = 40000  # 12 verbatim pages need >8k prompt tokens
 # M17 dev ablation (eval_test_v2.json): k=12 beat k=24 on Page Hit@12
 # (exact 0.878 vs 0.854, w1/w3 0.976 vs 0.951) and cut retrieval time ~2x.
 AGENT_RETRIEVAL_K        = 12      # hybrid_search k per standalone query
+# M19 accuracy-first agentic loop (Speculative Book Union + Reranked Union
+# + 2-Pass Draft-and-Verify generation, ignoring latency/token cost).
+AGENT_ACCURACY_FIRST     = True
 
 # ---- Keyword Search (BM25) ----
 BM25_K1 = 1.5

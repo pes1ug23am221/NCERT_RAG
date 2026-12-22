@@ -77,24 +77,15 @@ def _failover_backoff(attempt: int) -> float:
 
 
 def _load_harness():
-    """Import gemini_harness and initialise the key pool (keys never printed)."""
+    """Initialise the Gemini key pool (.env/GEMINI_API_KEY or optional local
+    gemini_harness). Thread-safe; keys are never printed."""
     global _pool, _harness
-    if _harness is not None:
+    from agent import env_keys
+    with env_keys.POOL_LOCK:
+        if _harness is not None:
+            return _harness
+        _harness, _pool = env_keys.load_harness_and_pool()
         return _harness
-    if HARNESS_DIR not in sys.path:
-        sys.path.insert(0, HARNESS_DIR)
-    import gemini_harness  # noqa: E402
-
-    if not os.path.isfile(KEYS_PATH):
-        raise RuntimeError(f"Gemini keys file not found: {KEYS_PATH}")
-    with open(KEYS_PATH, "r", encoding="utf-8") as f:
-        keys = [ln.strip() for ln in f if ln.strip()]
-    if not keys:
-        raise RuntimeError("No Gemini API keys found.")
-    gemini_harness.init_pool(keys)
-    _harness = gemini_harness
-    _pool = gemini_harness._get_pool()
-    return gemini_harness
 
 
 def _call_model(api_key: str, model: str, prompt: str,
@@ -195,7 +186,9 @@ def _gemini_generate_once(prompt: str, preferred_model: str,
         genuine_attempts = 0
         while genuine_attempts < gh.MAX_RETRIES and rotations < max_rotations:
             try:
-                lim, wait = pool.pick(model, est_tokens)
+                from agent.env_keys import POOL_LOCK as _POOL_LOCK
+                with _POOL_LOCK:
+                    lim, wait = pool.pick(model, est_tokens)
             except gh.NoKeysAvailable as exc:
                 print(f"  [exhausted] {exc}", flush=True)
                 last_exc = exc

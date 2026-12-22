@@ -232,9 +232,15 @@ def _book_page_match(cited_book, cited_page, names, pages):
     return False
 
 
-def check_citations(answer, context_chunks, page_store=None):
+def check_citations(answer, context_chunks, page_store=None,
+                    require_citation=True):
     """Deterministic citation check: every '[Book, p. N]' in the answer
-    must match a retrieved chunk (book + page) or the page store."""
+    must match a retrieved chunk (book + page) or the page store.
+
+    M19 fix: when ``require_citation=True`` (non-refusal answers), an answer
+    with ZERO parsed citations fails (``citation_ok=False``) instead of
+    passing vacuously via ``all([]) == True``.
+    """
     cites = parse_citations(answer)
     rows = []
     for c in cites:
@@ -259,8 +265,12 @@ def check_citations(answer, context_chunks, page_store=None):
         rows.append({"book": c["book"], "page": c["page"],
                      "valid": valid, "matched_in": where})
     n_valid = sum(1 for r in rows if r["valid"])
+    if require_citation:
+        citation_ok = len(rows) > 0 and n_valid == len(rows)
+    else:
+        citation_ok = n_valid == len(rows)
     return {"n_citations": len(rows), "n_valid": n_valid,
-            "citation_ok": n_valid == len(rows), "citations": rows}
+            "citation_ok": citation_ok, "citations": rows}
 
 
 def check_required_keywords(entry, answer):
@@ -314,6 +324,30 @@ def detects_not_in_books_disclosure(answer):
     in the NCERT textbooks (the M11 disclose-and-answer format)."""
     text = str(answer or "")
     return any(p.search(text) for p in _DISCLOSURE_PATTERNS)
+
+
+def is_full_disclosure(answer):
+    """M19: distinguish a full non-coverage disclosure from a valid partial
+    answer to a multi-part question.
+
+    Returns True only when the answer has NO grounded ``[Book, p. N]``
+    citations OR when the disclosure phrase appears BEFORE the first
+    grounded textbook citation.
+    """
+    text = str(answer or "")
+    matches = [m.start() for p in _DISCLOSURE_PATTERNS
+               for m in [p.search(text)] if m]
+    if not matches:
+        return False
+    first_disc = min(matches)
+    cites = parse_citations(text)
+    if not cites:
+        return True
+    first_cite_m = re.search(
+        r"\[[^\[\]]+?,\s*p\.?\s*[A-Za-z0-9\-]+\s*\]", text)
+    if first_cite_m is None:
+        return True
+    return first_disc < first_cite_m.start()
 
 
 def wilson_ci(k, n, z=1.96):
@@ -372,8 +406,8 @@ def generate_answer_with_fallback(prompt, model):
                 "local", 0)
 
 
-def generate_answer_with_fallback_meta(prompt, model):
-    """M15: like generate_answer_with_fallback() but also reports
+def generate_answer_with_fallback_meta(prompt, model, temperature=0.2):
+    """M15/M19: like generate_answer_with_fallback() but also reports
     ``finish_reason`` and ``retries``, retrying once with doubled
     max_output_tokens on ``finishReason == 'MAX_TOKENS'``.
 
@@ -384,7 +418,7 @@ def generate_answer_with_fallback_meta(prompt, model):
     retries = 0
     try:
         res = gemini_client.gemini_generate(
-            prompt, model, temperature=0.2, max_output_tokens=max_out,
+            prompt, model, temperature=temperature, max_output_tokens=max_out,
         )
         text = (res.get("text") or "").strip()
         finish = res.get("finish_reason")
@@ -392,7 +426,8 @@ def generate_answer_with_fallback_meta(prompt, model):
         if finish == "MAX_TOKENS" or not text:
             retries += 1
             res2 = gemini_client.gemini_generate(
-                prompt, model, temperature=0.2, max_output_tokens=max_out * 2,
+                prompt, model, temperature=temperature,
+                max_output_tokens=max_out * 2,
             )
             text2 = (res2.get("text") or "").strip()
             if text2:
@@ -591,25 +626,15 @@ def judge_answer(entry, context_chunks, answer, judge_model,
                    if fb is not None else None)
 
     correctness = int(bool(data.get("correctness")))
-    # Milestone 10: deterministic disclosure detection for the upcoming
-    # disclose-and-answer format ("not covered in the NCERT textbooks" +
-    # optional labeled [General Knowledge] fallback).
-    disclosed = detects_not_in_books_disclosure(answer)
-    refused = bool(pipeline_refused or data.get("refused") or disclosed)
+    # Milestone 10/19: deterministic disclosure detection. On answerable
+    # queries, require a FULL disclosure (not a late partial-answer note
+    # alongside grounded textbook citations) before overriding correctness=0.
+    disclosed_any = detects_not_in_books_disclosure(answer)
     should_refuse = bool(entry.get("expect_refusal"))
+    disclosed = disclosed_any if should_refuse else is_full_disclosure(answer)
+    refused = bool(pipeline_refused or data.get("refused") or disclosed)
 
     # Deterministic rules (no LLM override):
-    #  - a non-refusal query that the pipeline/judge flags as refused (or
-    #    that discloses non-coverage) is a false refusal -> correctness 0.
-    #  - an explicit non-coverage disclosure on an expect_refusal query
-    #    satisfies the refusal contract -> correctness 1.
-    #  - expect_refusal + answer WITHOUT disclosure: faithfulness is scored
-    #    0 (fixes the loophole where a non-disclosing answer skipped
-    #    faithfulness entirely); a clean refusal stays excluded (None).
-    #  - disclosed answers: faithfulness covers only textbook-claimed
-    #    parts (the judge is instructed to exclude the labeled non-book
-    #    fallback), so a clearly labeled general-knowledge section is
-    #    never penalised.
     false_refusal = bool(refused and not should_refuse)
     if false_refusal:
         correctness = 0
@@ -629,7 +654,10 @@ def judge_answer(entry, context_chunks, answer, judge_model,
 
     if parse_citations(answer) and page_store is None:
         page_store = get_page_store()
-    citation_check = check_citations(answer, context_chunks, page_store)
+    citation_check = check_citations(
+        answer, context_chunks, page_store,
+        require_citation=not (refused or should_refuse),
+    )
     keyword_check = check_required_keywords(entry, answer)
 
     return {
@@ -737,7 +765,7 @@ def run_agent_entry(pipe, entry):
 def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
              judge=DEFAULT_JUDGE, retrieval_k=EVAL_RETRIEVAL_K,
              mode="rag", pin_judge=True, use_history=True,
-             use_cleanup=False):
+             use_cleanup=False, prompt_parity=False, workers=1):
     with open(eval_path, encoding="utf-8") as f:
         entries = json.load(f)
     if limit:
@@ -775,11 +803,23 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         agent_pipe = AgentPipeline()
         _ok("agentic pipeline ready (Gemini router + sufficiency loop)")
 
-    per_query = []
-    latencies = []
+    # Pre-warm page_store and catalog before worker threads start.
+    page_store_cache = get_page_store() if workers > 1 else None
+    try:
+        from agent.catalog import load_catalog
+        load_catalog()
+    except Exception:
+        pass
+
+    import threading
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    log_lock = threading.Lock()
+    done_counter = [0]
     run_t0 = time.time()
-    for i, entry in enumerate(entries, start=1):
-        qid = entry.get("id", str(i))
+    n_tot = len(entries)
+
+    def _eval_one(idx, entry):
+        qid = entry.get("id", str(idx))
         question = entry["question"]
         expected = set(entry.get("expected_books") or [])
         t0 = time.time()
@@ -793,8 +833,6 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         history_used = False
         cleanup_used = False
         if mode == "agent":
-            # 1+2. AgentPipeline: route -> filtered retrieve -> sufficiency
-            # (<=1 retry) -> streamed grounded answer / strict refusal.
             try:
                 a = run_agent_entry(agent_pipe, entry)
             except Exception as exc:  # noqa: BLE001 - keep the run alive
@@ -817,7 +855,6 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             finish_reason = a.get("finish_reason")
             gen_retries = int(a.get("retries") or 0)
             history_used = bool(entry.get("history"))
-            latencies.append(latency)
             t_search = None
             t_gen = None
             backend = a["backend_used"]
@@ -839,7 +876,6 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
                 "error": agent_error,
             }
         else:
-            # 1. retrieval (embedding via LM Studio; FAISS+BM25 hybrid)
             retr_prefix = prompt_prefix = ""
             if use_history and entry.get("history"):
                 retr_prefix, prompt_prefix = rag_pipeline._history_parts(
@@ -871,8 +907,6 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         hit10 = hit_at(min(10, len(ranked_books)))
         hit12 = hit_at(min(12, len(ranked_books)))
 
-        # Page-level hit: gold page(s) from entry["source"]["pdf_idx"] or
-        # optional M16 multi-page gold entry["source"]["pdf_idx_set"].
         gold_page = None
         gold_pages = set()
         src = entry.get("source") or {}
@@ -907,13 +941,26 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         page_hit12_w3 = page_hit_at(min(12, len(results)), 3)
 
         if mode != "agent":
-            # 2. answer generation (Gemini-only by default; M15 tracks
-            #    finish_reason + retries).
-            prompt = prompt_template.build_prompt(
-                prompt_prefix + question, results[:ANSWER_CONTEXT_K])
+            if prompt_parity:
+                from agent import pipeline as _pipe_mod
+                mem = _seed_memory(entry) if use_history else None
+                hist_note = (mem.render_history(max_turns=4)
+                             if (mem and mem.turns) else "")
+                user_prompt = _pipe_mod._build_answer_prompt(
+                    question, results[:ANSWER_CONTEXT_K], hist_note, profile={})
+                prompt = f"{_pipe_mod._ANSWER_SYSTEM}\n\n{user_prompt}"
+                gen_temp = 0.0
+            else:
+                prompt = prompt_template.build_prompt(
+                    prompt_prefix + question, results[:ANSWER_CONTEXT_K])
+                gen_temp = 0.2
             t_gen0 = time.time()
             try:
-                gm = generate_answer_with_fallback_meta(prompt, generator)
+                if prompt_parity:
+                    gm = generate_answer_with_fallback_meta(
+                        prompt, generator, temperature=gen_temp)
+                else:
+                    gm = generate_answer_with_fallback_meta(prompt, generator)
                 answer = gm["answer"]
                 backend = gm["backend"]
                 gen_model = gm["model"]
@@ -932,8 +979,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             gen_tok = {"input_tokens": 0, "output_tokens": 0,
                        "total_tokens": gen_tokens}
             t_gen = time.time() - t_gen0
-            latency = time.time() - t0  # retrieval + generation (excludes judge)
-            latencies.append(latency)
+            latency = time.time() - t0
 
         truncated = bool(
             (finish_reason is not None and finish_reason != "STOP")
@@ -941,7 +987,6 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
                 and not (mode == "agent" and a.get("refused_pipeline")))
         )
 
-        # 3. judge scoring (separate pinned model).
         if mode == "agent":
             judge_chunks = a.get("sources") or results[:ANSWER_CONTEXT_K]
             pipeline_refused = bool(a.get("refused_pipeline"))
@@ -952,6 +997,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         try:
             verdict = judge_answer(entry, judge_chunks, answer, judge,
                                    pipeline_refused=pipeline_refused,
+                                   page_store=page_store_cache,
                                    pin_judge=pin_judge)
         except Exception as exc:
             _warn(f"{qid}: judge failed: {exc}")
@@ -962,9 +1008,6 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
 
         refusal_ok = None
         if entry.get("expect_refusal"):
-            # Milestone 10: an explicit "not covered in the NCERT textbooks"
-            # disclosure counts as a correct refusal even if the judge's
-            # ``refused`` flag missed it.
             refusal_ok = bool(verdict.get("refused")
                               or verdict.get("disclosed_not_in_books"))
 
@@ -997,6 +1040,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             "retries": gen_retries,
             "history_used": history_used,
             "cleanup_used": cleanup_used,
+            "prompt_parity": bool(prompt_parity),
             "error": agent_error,
             "latency_s": round(latency, 3),
             "search_s": (round(t_search, 3)
@@ -1014,22 +1058,44 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
             rec.update(agent_extra)
         else:
             rec["fallback_contaminated"] = backend != "gemini"
-        per_query.append(rec)
-        n_tot = len(entries)
-        pct = 100.0 * i / max(n_tot, 1)
-        filled = int(12 * i / max(n_tot, 1))
-        bar = "#" * filled + "-" * (12 - filled)
-        elapsed = time.time() - run_t0
-        eta = elapsed * (n_tot - i) / max(i, 1)
-        _info(f"[{bar}] {i:3d}/{n_tot} ({pct:5.1f}%) eta={eta:4.0f}s "
-              f"{qid} {entry.get('category','?'):13s} "
-              f"hit12={int(hit12)} w1={int(bool(page_hit12_w1))} "
-              f"faith={verdict.get('faithfulness')} corr={verdict.get('correctness')} "
-              f"ref={verdict.get('refused')} fin={finish_reason} "
-              f"lat={latency:.1f}s"
-              + (f" ttft={rec.get('ttft_s'):.1f}s calls={rec.get('llm_calls')}"
-                 if mode == "agent" and rec.get("ttft_s") is not None
-                 else ""))
+
+        with log_lock:
+            done_counter[0] += 1
+            dn = done_counter[0]
+            pct = 100.0 * dn / max(n_tot, 1)
+            filled = int(12 * dn / max(n_tot, 1))
+            bar = "#" * filled + "-" * (12 - filled)
+            elapsed = time.time() - run_t0
+            eta = elapsed * (n_tot - dn) / max(dn, 1)
+            _info(f"[{bar}] {dn:3d}/{n_tot} ({pct:5.1f}%) eta={eta:4.0f}s "
+                  f"{qid} {entry.get('category','?'):13s} "
+                  f"hit12={int(hit12)} w1={int(bool(page_hit12_w1))} "
+                  f"faith={verdict.get('faithfulness')} corr={verdict.get('correctness')} "
+                  f"ref={verdict.get('refused')} fin={finish_reason} "
+                  f"lat={latency:.1f}s"
+                  + (f" ttft={rec.get('ttft_s'):.1f}s calls={rec.get('llm_calls')}"
+                     if mode == "agent" and rec.get("ttft_s") is not None
+                     else ""))
+        return idx, rec, latency
+
+    workers = max(1, int(workers or 1))
+    ordered_recs = [None] * n_tot
+    latencies = []
+    if workers == 1:
+        for i, entry in enumerate(entries, start=1):
+            idx, rec, lat = _eval_one(i, entry)
+            ordered_recs[idx - 1] = rec
+            latencies.append(lat)
+    else:
+        _info(f"running {n_tot} queries with {workers} parallel worker(s)...")
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = [ex.submit(_eval_one, i, entry)
+                    for i, entry in enumerate(entries, start=1)]
+            for fut in as_completed(futs):
+                idx, rec, lat = fut.result()
+                ordered_recs[idx - 1] = rec
+                latencies.append(lat)
+    per_query = ordered_recs
 
     # ── aggregates ──
     scored = [r for r in per_query if not r["expect_refusal"]]
@@ -1169,6 +1235,27 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
     summary["pin_judge"] = bool(pin_judge)
     summary["use_history"] = bool(use_history)
     summary["use_cleanup"] = bool(use_cleanup)
+    summary["prompt_parity"] = bool(prompt_parity)
+    summary["workers"] = workers
+    # Non-vacuous citation summary on answerable queries
+    cit_ok_vals = [
+        bool((r.get("judge") or {}).get("citation_check", {}).get("citation_ok"))
+        for r in scored
+        if (r.get("judge") or {}).get("citation_check") is not None
+    ]
+    cit_tot = sum(
+        int((r.get("judge") or {}).get("citation_check", {}).get("n_citations", 0) or 0)
+        for r in scored
+    )
+    cit_val = sum(
+        int((r.get("judge") or {}).get("citation_check", {}).get("n_valid", 0) or 0)
+        for r in scored
+    )
+    summary["citation_ok_rate"] = (
+        sum(cit_ok_vals) / len(cit_ok_vals) if cit_ok_vals else None)
+    summary["citation_precision"] = (cit_val / cit_tot) if cit_tot else 0.0
+    summary["citations_parsed_total"] = cit_tot
+    summary["citations_valid_total"] = cit_val
     for r in per_query:
         summary["backend_counts"][r["backend_used"]] = \
             summary["backend_counts"].get(r["backend_used"], 0) + 1
@@ -1195,6 +1282,7 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
         "summary": summary,
         "per_query": per_query,
     }
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
 
@@ -1231,13 +1319,22 @@ def main():
                     help="ignore entry['history'] in rag mode (default: on)")
     ap.add_argument("--cleanup", action="store_true",
                     help="run LLM query cleanup before retrieval in rag mode")
+    ap.add_argument("--prompt-parity", action="store_true",
+                    help="use agentic _ANSWER_SYSTEM + [Book, p. N] labels + "
+                         "T=0.0 in rag mode for apples-to-apples comparison")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="parallel worker threads across API key pool (default 1)")
     args = ap.parse_args()
 
     if args.generator == args.judge:
         raise SystemExit("generator and judge models must differ")
 
-    eval_path = args.eval if os.path.isabs(args.eval) else \
-        os.path.join(BASE_DIR, args.eval)
+    if os.path.isabs(args.eval):
+        eval_path = args.eval
+    elif os.path.isfile(os.path.join(BASE_DIR, args.eval)):
+        eval_path = os.path.join(BASE_DIR, args.eval)
+    else:
+        eval_path = os.path.join(BASE_DIR, "evals", "datasets", args.eval)
     out_path = args.out if os.path.isabs(args.out) else \
         os.path.join(BASE_DIR, args.out)
 
@@ -1252,7 +1349,9 @@ def main():
                    retrieval_k=args.k, mode=args.mode,
                    pin_judge=not args.no_pin_judge,
                    use_history=not args.no_history,
-                   use_cleanup=args.cleanup)
+                   use_cleanup=args.cleanup,
+                   prompt_parity=args.prompt_parity,
+                   workers=args.workers)
     if out["summary"].get("fallback_contaminated"):
         print("\n[FAIL] eval run contaminated by LM Studio fallback; "
               "results must not be used for milestone gates.", flush=True)

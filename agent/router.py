@@ -46,6 +46,10 @@ ROUTER_SCHEMA = {
             "type": "array",
             "items": {"type": "string"},
         },
+        "target_books": {
+            "type": "array",
+            "items": {"type": "string"},
+        },
         "summary": {"type": "string"},
     },
     "required": ["needs_retrieval", "standalone_queries",
@@ -61,10 +65,13 @@ and the latest user message, output ONE JSON object deciding how to answer.
 Field rules:
 - needs_retrieval: false ONLY for pure conversational turns (greetings, \
 thanks, farewells, 'what can you do', questions about the assistant \
-itself). ANY question seeking factual information is true -- EVEN topics \
-unlikely to appear in NCERT textbooks (current events, sports scores, \
-medical procedures, homework help). Whether the textbooks cover it is \
-decided later by retrieval, never by you.
+itself). ANY question seeking factual, literary, historical, or textbook \
+information MUST be true -- EVEN for subjects, books, or topics NOT in the \
+76-book catalog (e.g. Sanskrit, Hindi Sparsh, current events, sports, \
+medical procedures). When a book is NOT in the catalog, set \
+needs_retrieval=true and target_books=[] so retrieval and the disclosure \
+layer handle it honestly. Never set needs_retrieval=false for an academic \
+or textbook question.
 - standalone_queries: rewrite the user's message into one or more \
 SELF-CONTAINED search queries that a textbook retriever can use. Resolve \
 pronouns and references ('it', 'that', 'the previous chapter', 'the same \
@@ -85,6 +92,12 @@ list when needs_retrieval is false.
 "Biotechnology", "Home Science", "Informatics Practices". Use [] when the \
 query is subject-agnostic or conversational. For cross-subject questions \
 list EVERY relevant subject.
+- target_books: list of 0 to 4 exact ``book_id`` values chosen ONLY from \
+the provided NCERT textbook catalog that are most likely to cover the \
+question (include BOTH books for cross-grade or cross-subject questions, \
+e.g. Computer Science + Informatics Practices, or Class 10 Science + \
+Class 12 Physics). Use [] if conversational or unsure. Never invent an ID \
+not in the catalog.
 - summary: a compact (<=60 words) rolling summary of the conversation so \
 far INCLUDING this turn, preserving key entities (topics, books, grades, \
 subjects, names) needed to resolve future follow-ups.
@@ -173,11 +186,27 @@ def _normalise_route(data: dict, query: str) -> dict:
         subjects = []
     subjects = [str(s).strip() for s in subjects if str(s).strip()]
 
+    raw_books = data.get("target_books")
+    if not isinstance(raw_books, list):
+        raw_books = []
+    target_books = [str(b).strip() for b in raw_books if str(b).strip()]
+    try:
+        from . import catalog as _catalog
+        valid = _catalog.filter_valid_books(target_books, max_books=4)
+        if valid:
+            target_books = valid
+        elif _catalog.valid_book_ids():
+            # Catalog loaded -> drop any hallucinated book_ids
+            target_books = []
+    except Exception:
+        target_books = target_books[:4]
+
     return {
         "needs_retrieval": needs,
         "standalone_queries": cleaned,
         "grade_scope": scope,
         "subjects": subjects,
+        "target_books": target_books,
         "summary": str(data.get("summary", "") or ""),
     }
 
@@ -237,13 +266,16 @@ def cleanup_search_query(query: str, *, llm=None) -> str:
 
 def route(query: str, *, memory: SessionMemory | None = None,
           profile: dict | None = None,
-          llm=None) -> dict:
+          llm=None,
+          include_catalog: bool = True) -> dict:
     """Route ``query`` via Gemini structured output.
 
     ``llm`` may be any object/module exposing ``generate_structured``
     (defaults to ``agent.llm_client``). ``memory`` supplies the rolling
     summary + recent turns so follow-up pronouns resolve BEFORE retrieval.
-    Returns the normalised route dict (see module docstring).
+    M19: passes the compact 76-book catalog from ``data/metadata.json`` so
+    the router can speculate exact ``target_books`` for additive targeted
+    retrieval.
     """
     if llm is None:
         from . import llm_client as llm
@@ -251,21 +283,65 @@ def route(query: str, *, memory: SessionMemory | None = None,
     profile = profile or {}
     memory = memory or SessionMemory()
 
+    catalog_block = ""
+    if include_catalog:
+        try:
+            from . import catalog as _catalog
+            catalog_block = _catalog.render_catalog_prompt()
+        except Exception:
+            catalog_block = ""
+
     profile_line = (
         f"Student profile: class={profile.get('grade')}, "
         f"subject={profile.get('subject')}, stream={profile.get('stream')}"
     )
     prompt = (
-        f"{profile_line}\n\n"
+        (f"{catalog_block}\n\n" if catalog_block else "")
+        + f"{profile_line}\n\n"
         f"Conversation summary so far:\n{memory.summary or '(none yet)'}\n\n"
         f"Recent turns:\n{memory.render_history()}\n\n"
         f"Latest user message:\n{query}\n\n"
         "Return the routing JSON object now."
     )
 
-    result = llm.generate_structured(
-        prompt, system=ROUTER_SYSTEM, schema=ROUTER_SCHEMA,
-        temperature=0.1, max_output_tokens=512)
+    last_exc = None
+    result = None
+    for attempt in range(2):
+        try:
+            result = llm.generate_structured(
+                prompt, system=ROUTER_SYSTEM, schema=ROUTER_SCHEMA,
+                temperature=0.1 if attempt == 0 else 0.0,
+                max_output_tokens=768)
+            break
+        except Exception as exc:
+            # Retry once on JSON parse / schema errors (e.g. transient
+            # truncated structured output); re-raise backend/auth failures.
+            if type(exc).__name__ == "StructuredParseError" or isinstance(exc, ValueError):
+                last_exc = exc
+                continue
+            raise
+
+    if result is None:
+        # Graceful fallback when structured JSON parse fails twice:
+        # preserve retrieval instead of crashing the query.
+        fallback_q = query
+        if memory is not None and memory.turns:
+            prev_u = memory.turns[-1][0]
+            fallback_q = f"{prev_u} {query}".strip()
+        route_dict = _normalise_route({
+            "needs_retrieval": True,
+            "standalone_queries": [fallback_q],
+            "grade_scope": "any",
+            "subjects": [],
+            "target_books": [],
+            "summary": memory.summary if memory is not None else "",
+        }, fallback_q)
+        route_dict["router_backend"] = "gemini"
+        route_dict["router_model"] = None
+        route_dict["router_tokens"] = {}
+        route_dict["router_parse_fallback"] = str(last_exc)[:160]
+        return route_dict
+
     route_dict = _normalise_route(result.get("data") or {}, query)
     route_dict["router_backend"] = result.get("backend_used", "gemini")
     route_dict["router_model"] = result.get("model")

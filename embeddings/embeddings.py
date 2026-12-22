@@ -44,8 +44,42 @@ def _recommended_workers(vram_free_mb: int, model_vram_mb: int = 500, max_worker
 
 # ── core API call ─────────────────────────────────────────────────────────────
 
+_HF_MODEL = None
+_HF_LOCK = threading.Lock()
+
+
+def _get_hf_embedder():
+    """Lazy-load a local sentence-transformers embedder for clone-and-run
+    portability when LM Studio is not running."""
+    global _HF_MODEL
+    if _HF_MODEL is None:
+        with _HF_LOCK:
+            if _HF_MODEL is None:
+                from sentence_transformers import SentenceTransformer
+                name = getattr(config, "HF_EMBEDDING_MODEL",
+                               "nomic-ai/nomic-embed-text-v1.5")
+                print(f"  [EMBED] Loading local SentenceTransformer '{name}'...",
+                      flush=True)
+                _HF_MODEL = SentenceTransformer(name, trust_remote_code=True)
+    return _HF_MODEL
+
+
+def _call_hf_embeddings_batch(texts: list[str]) -> list[list[float]]:
+    model = _get_hf_embedder()
+    arr = model.encode(texts, normalize_embeddings=bool(
+        getattr(config, "NORMALIZE_EMBEDDINGS", True)),
+        show_progress_bar=False)
+    return [row.tolist() for row in arr]
+
+
 def _call_embeddings_api_batch(texts: list[str], retries: int = 5) -> list[list[float]]:
-    """Call LM Studio embeddings endpoint for a batch of texts. Retries on failure."""
+    """Embed a batch of texts using LM Studio (default) or local
+    sentence-transformers fallback when EMBEDDING_PROVIDER is 'huggingface'
+    or 'auto' and LM Studio is unreachable."""
+    provider = str(getattr(config, "EMBEDDING_PROVIDER", "local")).lower()
+    if provider == "huggingface":
+        return _call_hf_embeddings_batch(texts)
+
     url = f"{config.LM_STUDIO_BASE_URL}/embeddings"
     payload = json.dumps({
         "model": config.EMBEDDING_MODEL_NAME,
@@ -55,14 +89,20 @@ def _call_embeddings_api_batch(texts: list[str], retries: int = 5) -> list[list[
         url, data=payload,
         headers={"Content-Type": "application/json"}
     )
-    for attempt in range(1, retries + 1):
+    max_attempts = 2 if provider == "auto" else retries
+    for attempt in range(1, max_attempts + 1):
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
                 data = json.load(resp)
             return [item["embedding"] for item in data["data"]]
         except (urllib.error.URLError, TimeoutError, Exception) as e:
-            if attempt == retries:
-                raise RuntimeError(f"Embedding batch failed after {retries} attempts: {e}") from e
+            if attempt == max_attempts:
+                if provider == "auto":
+                    print(f"  [EMBED] LM Studio unreachable ({e}); "
+                          "falling back to local SentenceTransformer",
+                          flush=True)
+                    return _call_hf_embeddings_batch(texts)
+                raise RuntimeError(f"Embedding batch failed after {max_attempts} attempts: {e}") from e
             time.sleep(1.5 * attempt)
     return []
 

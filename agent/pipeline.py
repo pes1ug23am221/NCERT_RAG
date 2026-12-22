@@ -534,6 +534,97 @@ non-textbook information as if it came from the books.
 _NO_RETRIEVAL_SYSTEM = """You are a friendly study assistant. The user's \
 message does not need textbook retrieval. Reply briefly and helpfully."""
 
+# ── Milestone 19: 2-pass Draft-and-Verify prompts (no low-friction bailout) ──
+
+_NOT_FOUND_SENTINEL = "NOT_FOUND_IN_EXCERPTS"
+
+_STRICT_TEXTBOOK_SYSTEM = """You are an expert NCERT study assistant \
+answering STRICTLY from the provided textbook excerpts.
+
+Rules:
+- Answer EVERY part of the student's question that is supported by the \
+excerpts.
+- PDF EXTRACTION AWARENESS: The excerpts come from PDF text extraction, \
+where fractions (e.g. 1/v + 1/u = 1/f), square roots (e.g. sqrt(2gR)), \
+subscripts/superscripts, and Greek symbols (Delta G, Delta S, lambda) may \
+be split across lines, missing radical symbols, or replaced with '?' or \
+letters. ALWAYS carefully decode garbled math and DERIVE equivalent forms \
+when constituent relations appear in the excerpts (for example, if an \
+excerpt gives 1/2 m v^2 = GmM/R and g = GM/R^2, derive v_e = sqrt(2gR) \
+and cite both equations).
+- FORMULAS AND NUMBERS: When the student gives numerical values, apply the \
+textbook formula step by step with unit conversions, show all working, \
+state the final numerical result clearly, and cite [Book Title, p. N].
+- SPECIFIC TERMINOLOGY & QUANTITATIVE DEFINITIONS: Always include exact \
+NCERT technical terms, named laws, ratios, equations, and definitions \
+present in the excerpts (for example, "drift velocity", "promoter", \
+"ratio of percentage change in quantity demanded to percentage change in \
+price", "Calvin cycle") rather than vague paraphrases.
+- PRECISE ATTRIBUTION: Attribute each definition, example, or fact ONLY \
+to the specific item, sector, or concept the excerpt attaches it to.
+- CROSS-GRADE / CROSS-SUBJECT: Present cited facts from each book clearly, \
+then add a brief [Synthesis / Connecting Note] explaining how they connect.
+- CITATIONS: Cite every factual claim as [Book Title, p. N] using the page \
+label given for each excerpt.
+- ABSENCE RULE: If the provided excerpts do NOT actually define, explain, \
+or answer the student's question -- including when the topic is only \
+mentioned briefly in passing without an explanation/definition, or when \
+the excerpts cover unrelated material (not merely messy PDF math) -- \
+output ONLY the exact token: NOT_FOUND_IN_EXCERPTS
+Do NOT give general-knowledge answers here."""
+
+_VERIFY_REFINE_SYSTEM = """You are a strict NCERT fact-checker and editor. \
+You are given a student's question, the retrieved NCERT textbook excerpts, \
+and a draft answer.
+
+Your job is to produce the SINGLE BEST final answer grounded strictly in \
+the excerpts:
+1. COMPLETENESS: Check every part of the student's question against ALL \
+excerpts. If the draft omitted a specific NCERT term, formula, ratio, \
+numerical value, or sub-part that IS in the excerpts, add it with \
+[Book Title, p. N].
+2. FAITHFULNESS & ATTRIBUTION: Verify every factual claim, number, and \
+[Book Title, p. N] citation against the actual excerpt text. Fix any \
+misattribution or wrong page number, and delete any claim not supported \
+by the excerpts.
+3. PARTIAL COVERAGE: If the excerpts cover only part of a multi-part \
+question, keep the well-cited supported parts and clearly state which \
+specific sub-part is not in the excerpts.
+4. GENUINE ABSENCE: If the draft is NOT_FOUND_IN_EXCERPTS, re-read every \
+excerpt carefully (including split equations and tables). If the answer IS \
+actually extractable or derivable from the excerpts, write the full cited \
+answer instead! Output ONLY NOT_FOUND_IN_EXCERPTS ONLY when NONE of the \
+excerpts explain, define, or provide formulas/facts relevant to any part \
+of the student's question. NEVER replace a cited partial, cross-grade, \
+cross-subject, or formula-application answer with NOT_FOUND_IN_EXCERPTS.
+5. OUTPUT FORMAT: Return ONLY the clean, final, student-friendly answer \
+with [Book Title, p. N] citations (or ONLY NOT_FOUND_IN_EXCERPTS). Do NOT \
+mention "the draft", "verification", or your editing process."""
+
+_GK_FALLBACK_SYSTEM = """The student asked a question that is not covered \
+in their NCERT textbook collection. Provide a clear, accurate, concise \
+explanation from general academic knowledge. Do NOT include any NCERT \
+[Book Title, p. N] citations."""
+
+_PAGE_SELECT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "selected_indices": {
+            "type": "array",
+            "items": {"type": "integer"},
+        },
+    },
+    "required": ["selected_indices"],
+}
+
+_PAGE_SELECT_SYSTEM = """You are a precision page selector for an NCERT \
+textbook RAG system. Given a student question and numbered candidate pages \
+(with book title, page number, and text excerpt), return a JSON object \
+{"selected_indices": [...]} listing the indices of the most relevant pages \
+in descending order of usefulness for answering EVERY part of the question. \
+For cross-grade, cross-subject, or multi-part questions, ensure pages \
+covering EACH part/book are included. Output ONLY the JSON object."""
+
 
 def _citation_label(res: dict) -> str:
     """'[Book Title, p. N]' style label for one retrieval result."""
@@ -665,13 +756,31 @@ class AgentPipeline:
                  retrieval_k: int | None = None,
                  context_k: int | None = None,
                  enable_fast_path: bool = True,
-                 enable_disclosure_guard: bool = True):
+                 enable_disclosure_guard: bool = True,
+                 enable_accuracy_first: bool | None = None,
+                 enable_llm_rerank: bool | None = None,
+                 enable_two_pass_verify: bool | None = None):
         if llm is None:
             from . import llm_client as llm
         self.llm = llm
         self.search_fn = search_fn
         self.enable_fast_path = bool(enable_fast_path)
         self.enable_disclosure_guard = bool(enable_disclosure_guard)
+        # M19 accuracy-first mode (Speculative Book Union + Reranked Union +
+        # 2-pass Draft-and-Verify): enabled by default in live runs
+        # (search_fn is None); off in legacy FakeSearch unit tests unless
+        # explicitly requested so all M4b/M7/M11/M14/M17 tests stay intact.
+        acc_default = (search_fn is None) and bool(
+            getattr(config, "AGENT_ACCURACY_FIRST", True))
+        self.enable_accuracy_first = (
+            acc_default if enable_accuracy_first is None
+            else bool(enable_accuracy_first))
+        self.enable_llm_rerank = (
+            self.enable_accuracy_first if enable_llm_rerank is None
+            else bool(enable_llm_rerank))
+        self.enable_two_pass_verify = (
+            self.enable_accuracy_first if enable_two_pass_verify is None
+            else bool(enable_two_pass_verify))
         # Deprecated M8 kwargs: accepted, ignored (TinyBERT veto removed).
         self.threshold = None
         self.accept_threshold = None
@@ -780,7 +889,7 @@ class AgentPipeline:
         trace["router_output"] = {
             k: route_output.get(k)
             for k in ("needs_retrieval", "standalone_queries",
-                      "grade_scope", "subjects")
+                      "grade_scope", "subjects", "target_books")
         }
         self._llm_call_meta(trace, {
             "backend_used": route_output.get("router_backend", "gemini"),
@@ -891,9 +1000,9 @@ class AgentPipeline:
     def _recover_answer(self, prompt: str, system: str, stream_kwargs: dict,
                         problem: str, finish, *, had_text: bool,
                         on_delta=None) -> tuple[str, dict]:
-        """M14: regenerate an interrupted/truncated answer ONCE with a
-        buffered (non-streamed) Gemini call. Raises RuntimeError when the
-        retry also fails -- a half answer is never returned as complete."""
+        """M14/M19: regenerate an interrupted/truncated answer up to TWICE
+        with buffered (non-streamed) Gemini calls. Raises RuntimeError when
+        all recovery attempts fail -- a half answer is never returned."""
         gen = getattr(self.llm, "generate", None)
         if gen is None:
             raise RuntimeError(f"answer generation failed ({problem}); "
@@ -902,29 +1011,38 @@ class AgentPipeline:
         if finish == "MAX_TOKENS":
             kwargs["max_output_tokens"] = int(
                 kwargs.get("max_output_tokens", 2048)) * 2
-        print(f"  [answer] {problem} -> regenerating (buffered)", flush=True)
-        try:
-            res = gen(prompt, system=system, **kwargs)
-        except Exception as exc:  # noqa: BLE001
-            raise RuntimeError(
-                f"answer generation failed ({problem}); retry failed: "
-                f"{exc}") from exc
-        text = (res.get("text") or "").strip()
-        if not text:
-            raise RuntimeError(
-                f"answer generation failed ({problem}); empty retry")
-        if on_delta:
-            if had_text:
-                on_delta("\n\n[connection interrupted - full answer below]\n\n")
-            on_delta(text)
-        done = {
-            "type": "done", "text": text,
-            "backend_used": res.get("backend_used"),
-            "model": res.get("model"),
-            "tokens": res.get("tokens", {}),
-            "finish_reason": res.get("finish_reason"),
-        }
-        return text, done
+        last_exc: Exception | None = None
+        for attempt in range(1, 3):
+            print(f"  [answer] {problem} -> regenerating buffered "
+                  f"(attempt {attempt}/2)", flush=True)
+            try:
+                res = gen(prompt, system=system, **kwargs)
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                continue
+            text = (res.get("text") or "").strip()
+            rf = res.get("finish_reason")
+            if text and (rf is None or rf == "STOP"):
+                if on_delta:
+                    if had_text:
+                        on_delta("\n\n[connection interrupted - full answer below]\n\n")
+                    on_delta(text)
+                done = {
+                    "type": "done", "text": text,
+                    "backend_used": res.get("backend_used"),
+                    "model": res.get("model"),
+                    "tokens": res.get("tokens", {}),
+                    "finish_reason": rf,
+                }
+                return text, done
+            if rf == "MAX_TOKENS":
+                kwargs["max_output_tokens"] = int(
+                    kwargs.get("max_output_tokens", 2048)) * 2
+            last_exc = RuntimeError(
+                f"incomplete retry (empty={not text}, finishReason={rf})")
+        raise RuntimeError(
+            f"answer generation failed ({problem}); retries failed: "
+            f"{last_exc}") from last_exc
 
     # -- public API ----------------------------------------------------------
 
@@ -969,6 +1087,328 @@ class AgentPipeline:
         trace["disclosure_guard"] = info
         return answer
 
+    # ── Milestone 19: accuracy-first retrieval union & 2-pass generation ─────
+
+    @staticmethod
+    def _page_dedup_key(res: dict) -> str:
+        bid = res.get("book_id") or res.get("source_filename") or ""
+        pg = res.get("pdf_idx")
+        if bid and pg is not None:
+            return f"{bid}::{pg}"
+        return _result_key(res)
+
+    def _retrieve_accuracy_union(
+        self, raw_query: str, clean_query: str,
+        standalone_queries: list[str], target_books: list[str],
+        profile: dict, trace: dict,
+        *, hist_note: str = "",
+    ) -> tuple[list[dict], list[dict]]:
+        """M19 Speculative Book Union + Reranked Union.
+
+        Runs additive retrieval channels (NEVER hard-filtering away unexpected
+        books):
+          1. Global unfiltered search on resolved/standalone queries (and on
+             raw_query + clean_query for single-turn queries so exact NCERT
+             terms are preserved without polluting multi-turn pronoun queries)
+          2. Targeted book_id search for each speculated target_book
+        Deduplicates by (book_id, pdf_idx), re-scores the pooled union against
+        the resolved self-contained query, guarantees the top global-search
+        anchor pages remain in the candidate pool, and applies optional LLM
+        listwise page selection to pick the optimal ``context_k`` pages.
+
+        Returns ``(merged_ranked, selected_context)``.
+        """
+        has_history = bool((hist_note or "").strip())
+        resolved_queries = [
+            str(q).strip() for q in (standalone_queries or [])
+            if str(q or "").strip()
+        ]
+        # For multi-turn follow-ups (e.g. "And what makes it stop?"), the raw
+        # query is an unresolved pronoun fragment that retrieves unrelated
+        # pages if searched/reranked standalone. Use the router's resolved
+        # standalone_queries for both search and reranking.
+        if has_history and resolved_queries:
+            seed_queries = list(resolved_queries)
+            rerank_query = " ; ".join(resolved_queries)
+        else:
+            seed_queries = [raw_query, clean_query] + list(resolved_queries)
+            rerank_query = (clean_query or raw_query or "").strip()
+
+        queries_global: list[str] = []
+        for q in seed_queries:
+            qs = _scope_stripped_query(str(q or "").strip())
+            if qs and qs.lower() not in {x.lower() for x in queries_global}:
+                queries_global.append(qs)
+
+        # Profile class/explicit class only as an extra targeted query, never
+        # blocking the global safety net.
+        channel_lists: list[tuple[str, list[dict]]] = []
+        for q in queries_global:
+            res = self._search(q, {})
+            channel_lists.append((f"global:{q[:40]}", res))
+
+        # Additive targeted search inside each speculated target_book
+        # (from data/metadata.json catalog).
+        primary_q = (resolved_queries[0] if resolved_queries
+                     else clean_query or raw_query)
+        primary_q_s = _scope_stripped_query(primary_q)
+        for bid in list(target_books or [])[:4]:
+            res_b = self._search(primary_q_s, {"book_id": bid})
+            if len(resolved_queries) > 1:
+                for sq in resolved_queries[1:]:
+                    res_b.extend(
+                        self._search(_scope_stripped_query(sq),
+                                     {"book_id": bid}))
+            channel_lists.append((f"book:{bid}", res_b))
+
+        # Deduplicate across all channels by (book_id, pdf_idx). Keep track
+        # of the top primary-global anchor keys so Strong Normal RAG's best
+        # pages are always present in the candidate pool fed to the selector.
+        by_page: dict[str, dict] = {}
+        channel_top_keys: list[str] = []
+        global_anchor_keys: list[str] = []
+        for ch_idx, (ch_name, items) in enumerate(channel_lists):
+            seen_ch: set[str] = set()
+            kept_ch = 0
+            for item in items:
+                key = self._page_dedup_key(item)
+                cur = by_page.get(key)
+                if cur is None or _result_score(item) > _result_score(cur):
+                    by_page[key] = item
+                if ch_idx == 0 and key not in global_anchor_keys and len(global_anchor_keys) < 6:
+                    global_anchor_keys.append(key)
+                if key not in seen_ch and kept_ch < 2:
+                    seen_ch.add(key)
+                    if key not in channel_top_keys:
+                        channel_top_keys.append(key)
+                    kept_ch += 1
+
+        # Re-score the pooled union against the RESOLVED self-contained query
+        # via TinyBERT cross-encoder so scores across sub-queries/books are
+        # directly comparable on one scale.
+        pooled = list(by_page.values())
+        if pooled and self.search_fn is None:
+            try:
+                import reranker
+                texts = [str(r.get("chunk_text", ""))[:6000] for r in pooled]
+                scores = reranker.score_pairs(rerank_query, texts)
+                for r, sc in zip(pooled, scores):
+                    r = dict(r)
+                    r["union_rerank_score"] = float(sc)
+                    by_page[self._page_dedup_key(r)] = r
+                pooled = list(by_page.values())
+                pooled.sort(
+                    key=lambda r: r.get("union_rerank_score", _result_score(r)),
+                    reverse=True)
+            except Exception:
+                pooled.sort(key=_result_score, reverse=True)
+        else:
+            pooled.sort(key=_result_score, reverse=True)
+
+        merged = pooled[: max(self.context_k * 3, 28)]
+        trace["union_retrieval"] = {
+            "n_channels": len(channel_lists),
+            "target_books": list(target_books or []),
+            "n_unique_pages": len(pooled),
+            "rerank_query": rerank_query[:160],
+        }
+
+        # Build the selector candidate slate (up to 28 pages): top TinyBERT
+        # union pages + guaranteed inclusion of primary-global anchors + top
+        # hits from each speculated book channel.
+        slate: list[dict] = []
+        slate_keys: set[str] = set()
+        for r in merged[:20]:
+            k = self._page_dedup_key(r)
+            if k not in slate_keys:
+                slate.append(r)
+                slate_keys.add(k)
+        for key in global_anchor_keys + channel_top_keys:
+            if len(slate) >= 28:
+                break
+            if key in by_page and key not in slate_keys:
+                slate.append(by_page[key])
+                slate_keys.add(key)
+
+        if self.enable_llm_rerank and len(slate) > self.context_k:
+            select_q = (
+                f"{raw_query}\nResolved search intent: {rerank_query}"
+                if has_history and rerank_query.lower() != raw_query.strip().lower()
+                else raw_query
+            )
+            selected = self._llm_select_pages(
+                select_q, slate, self.context_k, trace, hist_note=hist_note)
+            if selected:
+                sel_keys = {self._page_dedup_key(r) for r in selected}
+                ranked = list(selected) + [
+                    r for r in merged
+                    if self._page_dedup_key(r) not in sel_keys
+                ]
+                return ranked, selected
+
+        # Fallback: cross-encoder top pages with up to 2 reserved per target
+        # book channel so cross-book/cross-subject queries never starve.
+        chosen: list[dict] = []
+        chosen_keys: set[str] = set()
+        for key in channel_top_keys:
+            if key in by_page and key not in chosen_keys:
+                chosen.append(by_page[key])
+                chosen_keys.add(key)
+                if len(chosen) >= min(self.context_k // 2, 6):
+                    break
+        for r in merged:
+            k = self._page_dedup_key(r)
+            if k not in chosen_keys:
+                chosen.append(r)
+                chosen_keys.add(k)
+                if len(chosen) >= self.context_k:
+                    break
+        top_ctx = chosen[: self.context_k]
+        top_keys = {self._page_dedup_key(r) for r in top_ctx}
+        ranked = list(top_ctx) + [
+            r for r in merged if self._page_dedup_key(r) not in top_keys
+        ]
+        return ranked, top_ctx
+
+    def _llm_select_pages(self, query: str, candidates: list[dict],
+                          top_k: int, trace: dict,
+                          *, hist_note: str = "") -> list[dict]:
+        """Use Gemini structured output to pick the top ``top_k`` pages from
+        ``candidates`` for answering EVERY part of ``query``."""
+        lines = []
+        if hist_note:
+            lines.append(f"Prior conversation:\n{hist_note}\n")
+        lines.append(f"Student question:\n{query}\n\nCandidate textbook pages:")
+        for i, c in enumerate(candidates):
+            label = _citation_label(c)
+            snip = str(c.get("chunk_text", "")).replace("\n", " ")[:420]
+            lines.append(f"[{i}] {label}: {snip}")
+        lines.append(
+            f"\nSelect the {top_k} best page indices (0..{len(candidates)-1}) "
+            "ordered from most to least essential."
+        )
+        prompt = "\n".join(lines)
+        try:
+            res = self.llm.generate_structured(
+                prompt, system=_PAGE_SELECT_SYSTEM,
+                schema=_PAGE_SELECT_SCHEMA,
+                temperature=0.0, max_output_tokens=256,
+                token_budget=24000)
+            self._llm_call_meta(trace, res, "page_select")
+            raw_idxs = (res.get("data") or {}).get("selected_indices") or []
+            seen: set[int] = set()
+            out: list[dict] = []
+            for idx in raw_idxs:
+                if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in seen:
+                    seen.add(idx)
+                    out.append(candidates[idx])
+                    if len(out) >= top_k:
+                        break
+            # Fill any remaining slots with cross-encoder order
+            for i, c in enumerate(candidates):
+                if len(out) >= top_k:
+                    break
+                if i not in seen:
+                    out.append(c)
+                    seen.add(i)
+            return out[:top_k]
+        except Exception as exc:  # noqa: BLE001
+            _warn(f"LLM page selector failed (using cross-encoder order): {exc}")
+            return []
+
+    def _generate_two_pass(
+        self, query: str, context: list[dict], hist_note: str,
+        profile: dict, trace: dict, on_delta=None,
+    ) -> tuple[str, bool]:
+        """M19 2-pass Draft-and-Verify generation (no bailout in Pass 1).
+
+        Pass 1: Strict textbook synthesis (no General Knowledge bailout).
+        Pass 2: Critique, completeness & citation verification against all
+                retrieved pages.
+        Fallback: ONLY if Pass 1 + Pass 2 confirm genuine absence, emit
+                disclosure + separate [General Knowledge] call.
+
+        Returns ``(final_answer, is_refused)``.
+        """
+        prompt = _build_answer_prompt(query, context, hist_note, profile=profile)
+        budget = int(getattr(config, "ANSWER_TOKEN_BUDGET", 40000))
+        gen = getattr(self.llm, "generate", None)
+
+        # Pass 1: Strict textbook draft (buffered when Pass 2 is active so
+        # the user doesn't see an unverified draft before Pass 2 refines it).
+        draft = ""
+        if gen is not None:
+            try:
+                r1 = gen(prompt, system=_STRICT_TEXTBOOK_SYSTEM,
+                         temperature=0.0, max_output_tokens=2048,
+                         token_budget=budget)
+                if r1.get("finish_reason") == "MAX_TOKENS":
+                    r1 = gen(prompt, system=_STRICT_TEXTBOOK_SYSTEM,
+                             temperature=0.0, max_output_tokens=4096,
+                             token_budget=budget)
+                draft = (r1.get("text") or "").strip()
+                self._llm_call_meta(trace, r1, "draft", extra={
+                    "finish_reason": r1.get("finish_reason")})
+            except Exception:
+                draft, _ = self._collect_stream(
+                    prompt, _STRICT_TEXTBOOK_SYSTEM, trace, "draft",
+                    on_delta=None)
+        else:
+            draft, _ = self._collect_stream(
+                prompt, _STRICT_TEXTBOOK_SYSTEM, trace, "draft", on_delta=None)
+
+        # Pass 2: Verify & refine against all excerpts (streamed to caller!).
+        verify_prompt = (
+            f"{prompt}\n\n"
+            f"Draft answer to verify and refine:\n{draft}\n\n"
+            "Produce the verified final answer now (or ONLY "
+            "NOT_FOUND_IN_EXCERPTS if genuinely absent from all excerpts)."
+        )
+        final_ans, _done = self._collect_stream(
+            verify_prompt, _VERIFY_REFINE_SYSTEM, trace, "answer",
+            on_delta=None)
+        cleaned = (final_ans or "").strip()
+        # Guard against partial-answer regex collision: if Pass 2 produced a
+        # grounded answer with [Book, p. N] citations (e.g. cross-grade or
+        # multi-part answer that notes one sub-part isn't explicitly linked),
+        # NEVER discard the cited textbook answer as absent.
+        has_citation = bool(re.search(
+            r"\[[^\[\]]+?,\s*p\.?\s*[A-Za-z0-9\-]+\s*\]", cleaned))
+        is_absent = (
+            not cleaned
+            or (not has_citation and (
+                _NOT_FOUND_SENTINEL in cleaned.upper()
+                or _answer_discloses_not_covered(cleaned)
+            ))
+        )
+        if is_absent:
+            # Separate general-knowledge fallback call (decoupled from Pass 1!)
+            gk_text = ""
+            if gen is not None:
+                try:
+                    rgk = gen(
+                        f"Student question: {query}\n\n"
+                        "Provide a helpful, concise general-knowledge answer.",
+                        system=_GK_FALLBACK_SYSTEM,
+                        temperature=0.2, max_output_tokens=1024)
+                    gk_text = (rgk.get("text") or "").strip()
+                    self._llm_call_meta(trace, rgk, "gk_fallback", extra={
+                        "finish_reason": rgk.get("finish_reason")})
+                except Exception:
+                    gk_text = ""
+            full = (
+                f"{DISCLOSURE_ANSWER}\n\n"
+                f"[General Knowledge - Not from NCERT Textbooks]\n{gk_text}"
+                if gk_text else DISCLOSURE_ANSWER
+            )
+            if on_delta:
+                on_delta(full)
+            return full, True
+
+        if on_delta:
+            on_delta(cleaned)
+        return cleaned, False
+
     def ask(self, query: str, *, profile: dict | None = None,
             memory: router_mod.SessionMemory | None = None,
             on_delta=None) -> dict:
@@ -981,14 +1421,14 @@ class AgentPipeline:
         memory = memory if memory is not None else router_mod.SessionMemory()
 
         trace = {
-            "path": None,             # "fast" | "router"
+            "path": None,             # "fast" | "router" | "accuracy_union"
             "router_triggers": [],
             "speculative_reused": False,
             "query_cleanup": None,
             "router_output": None,
             "filters": [],
             "reranker_scores": [],
-            "retries": [],           # always empty in M11 (no retry loop)
+            "retries": [],
             "evidence": None,
             "backend_used": [],
             "tokens": {"input_tokens": 0, "output_tokens": 0,
@@ -996,7 +1436,6 @@ class AgentPipeline:
             "llm_calls": [],
         }
 
-        # ── Milestone 7/11: M3 fast path is the DEFAULT ───────────────────
         # Cheap conversational bypass: greetings never touch retrieval.
         triggers = _router_triggers(query, memory) \
             if self.enable_fast_path else []
@@ -1009,6 +1448,65 @@ class AgentPipeline:
             memory.add_turn(query, answer)
             return {"answer": answer, "sources": [], "refused": False,
                     "retrieved": [], "trace": trace}
+
+        # ── Milestone 19 accuracy-first path (Speculative Book Union +
+        #    LLM Reranked Union + 2-Pass Draft-and-Verify) ─────────────────
+        if self.enable_accuracy_first:
+            trace["path"] = "accuracy_union"
+            clean_query = self._cleanup_query(query, trace)
+            route_output = router_mod.route(
+                query, memory=memory, profile=profile, llm=self.llm,
+                include_catalog=True)
+            trace["router_output"] = {
+                k: route_output.get(k)
+                for k in ("needs_retrieval", "standalone_queries",
+                          "grade_scope", "subjects", "target_books")
+            }
+            self._llm_call_meta(trace, {
+                "backend_used": route_output.get("router_backend", "gemini"),
+                "model": route_output.get("router_model"),
+                "tokens": route_output.get("router_tokens", {}),
+            }, "route")
+            if not route_output.get("needs_retrieval") and _is_conversational(query):
+                answer, _done = self._collect_stream(
+                    query, _NO_RETRIEVAL_SYSTEM, trace, "answer", on_delta)
+                memory.add_turn(query, answer)
+                return {"answer": answer, "sources": [], "refused": False,
+                        "retrieved": [], "trace": trace}
+
+            standalone = list(route_output.get("standalone_queries") or [clean_query])
+            target_books = list(route_output.get("target_books") or [])
+            trace["filters"].append({"target_books_additive": target_books})
+            hist_note = memory.render_history(max_turns=4) \
+                if memory.turns else ""
+
+            merged, context = self._retrieve_accuracy_union(
+                query, clean_query, standalone, target_books, profile, trace,
+                hist_note=hist_note)
+            trace["reranker_scores"] = [
+                round(r.get("union_rerank_score", _result_score(r)), 4)
+                for r in merged[:10]
+            ]
+            skip, ev = _near_zero_evidence(merged)
+            trace["evidence"] = ev
+            if skip:
+                memory.add_turn(query, DISCLOSURE_ANSWER)
+                return {"answer": DISCLOSURE_ANSWER, "sources": merged,
+                        "refused": True, "retrieved": merged, "trace": trace}
+
+            if self.enable_two_pass_verify:
+                answer, is_refused = self._generate_two_pass(
+                    query, context, hist_note, profile, trace,
+                    on_delta=on_delta)
+            else:
+                prompt = _build_answer_prompt(
+                    query, context, hist_note, profile=profile)
+                answer, _done = self._collect_stream(
+                    prompt, _ANSWER_SYSTEM, trace, "answer", on_delta)
+                is_refused = False
+            memory.add_turn(query, answer)
+            return {"answer": answer, "sources": context,
+                    "refused": is_refused, "retrieved": merged, "trace": trace}
 
         # ── Milestone 11: LLM query cleanup for FAISS + BM25 retrieval ────
         # One lightweight structured call turns the raw message (profile
