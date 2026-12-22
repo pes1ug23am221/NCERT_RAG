@@ -134,7 +134,7 @@ Pure ROI and experimental discipline. `pypdf` definitely mangles some STEM fract
 Yes. Earlier milestones depended on my local `d:/abc/` key harness and a running LM Studio server. In Milestone 19 I removed those hard dependencies:
 - Put `GEMINI_API_KEY=...` (or comma-separated `GEMINI_API_KEYS`) in `.env` (see `.env.example`).
 - Embeddings default to `EMBEDDING_PROVIDER=auto`: if LM Studio is running at `http://127.0.0.1:1234/v1`, it uses it; otherwise it automatically falls back to local HuggingFace `nomic-ai/nomic-embed-text-v1.5` via `sentence-transformers`.
-- All **169 mocked unit tests** run offline in seconds with no API keys or PDFs required.
+- All **161 offline mocked unit tests** run in seconds with no API keys or PDFs required (plus 8 judge negative-control tests in `tests/test_judge_neg_controls.py`).
 
 ---
 
@@ -178,7 +178,7 @@ Interactive commands: `/help`, `/profile`, `/new`, `/trace`, `/quit`.
 ### 4. Run tests and benchmarks
 
 ```bash
-# Offline mocked unit tests (169 tests, no API keys or indices needed)
+# Offline mocked unit tests (161 tests across 12 modules; 169 total with judge negative controls)
 python -m unittest discover -s tests -p "test_*.py"
 
 # Parallel apples-to-apples M19 benchmark (Standard Normal vs Deep Agentic)
@@ -189,7 +189,7 @@ python scripts/make_eval_comparison_m19.py
 python eval.py --eval eval_test_v3.1.json --out out_norm.json --mode rag --prompt-parity --workers 4
 python eval.py --eval eval_test_v3.1.json --out out_ag.json --mode agent --workers 4
 
-# Milestone 19 verification gate (SHA-256 index integrity + 169 tests + artifacts)
+# Milestone 19 verification gate (SHA-256 index integrity + 161 offline tests + artifacts)
 python scripts/verify_m19.py
 ```
 
@@ -223,7 +223,7 @@ python scripts/verify_m19.py
 │   ├── results/                #   M18 & M19 JSON outputs
 │   └── archive/                #   Historical M1-M17 eval artifacts
 ├── scripts/                    # Milestone runners, gold audit, comparison builders, verify_m*.py
-├── tests/                      # 169 mocked unit tests + live judge negative controls
+├── tests/                      # 161 offline mocked unit tests + 8 judge negative controls
 ├── agent_cli.py                # Interactive & single-query CLI (--mode agentic | reranked)
 ├── config.py                   # Tunable settings & env overrides
 ├── eval.py                     # Parallel evaluation harness (prompt-parity, pinned judge, McNemar)
