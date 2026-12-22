@@ -389,6 +389,75 @@ class TestCatalogAndAccuracyFirstAgent(unittest.TestCase):
         self.assertIn("[Class 10 Science, p. 228]", out["answer"])
         self.assertEqual(len(gk_called), 0)
 
+    def test_citation_title_normalizer_handles_class_prefix_and_india_indian(self):
+        """[Indian Constitution at Work, p. 158] must validate against
+        Class 11 India Constitution at Work."""
+        import eval as eval_mod
+        chunks = [{
+            "title": "India Constitution at Work",
+            "class_label": "Class 11",
+            "printed_label": "158",
+            "pdf_idx": 162,
+            "source_filename": "pol.pdf",
+        }]
+        cc = eval_mod.check_citations(
+            "Parliament exercises control [Indian Constitution at Work, p. 158].",
+            chunks, require_citation=True,
+        )
+        self.assertTrue(cc["citation_ok"])
+        self.assertEqual(cc["n_valid"], 1)
+
+    def test_llm_page_selector_resorts_selected_set_by_rerank_score(self):
+        """_llm_select_pages picks the best set of pages, then re-sorts them
+        by relevance score so Page Hit@5 is preserved."""
+        llm = FakeLLM(
+            routes=[{
+                "needs_retrieval": True,
+                "standalone_queries": ["Ohm law"],
+                "grade_scope": "any",
+                "subjects": ["Physics"],
+                "target_books": [],
+                "summary": "Ohm law",
+            }],
+            cleanup_query="Ohm law",
+            answer="V = IR [Class 10 Science, p. 204].",
+        )
+        # Override generate_structured to return reversed indices for page_select
+        orig_gs = llm.generate_structured
+
+        def custom_gs(prompt, system=None, schema=None, **kw):
+            if "selected_indices" in ((schema or {}).get("properties") or {}):
+                return {"text": "{}", "data": {"selected_indices": [2, 0]},
+                        "backend_used": "gemini", "model": "m",
+                        "tokens": {"input_tokens": 5, "output_tokens": 5, "total_tokens": 10}}
+            return orig_gs(prompt, system=system, schema=schema, **kw)
+
+        llm.generate_structured = custom_gs
+        c_hi = _result(0.95, chunk_id="hi", title="Class 10 Science", page="204", text="V = IR")
+        c_hi["book_id"] = "b1"
+        c_hi["pdf_idx"] = 204
+        c_hi["semantic_score"] = 0.9
+        c_mid = _result(0.60, chunk_id="mid", title="Class 10 Science", page="205", text="Resistance")
+        c_mid["book_id"] = "b1"
+        c_mid["pdf_idx"] = 205
+        c_mid["semantic_score"] = 0.6
+        c_lo = _result(0.30, chunk_id="lo", title="Class 12 Physics", page="95", text="Drift velocity")
+        c_lo["book_id"] = "b2"
+        c_lo["pdf_idx"] = 95
+        c_lo["semantic_score"] = 0.4
+        search = FakeSearch([[c_hi, c_mid, c_lo]])
+        pipe = pipe_mod.AgentPipeline(
+            llm=llm, search_fn=search,
+            context_k=2,
+            enable_accuracy_first=True,
+            enable_llm_rerank=True,
+            enable_two_pass_verify=False,
+        )
+        out = pipe.ask("What is Ohm's law?", profile={}, memory=router_mod.SessionMemory())
+        # LLM returned [2, 0] (lo then hi), re-sort must put hi at rank 0
+        self.assertEqual(out["sources"][0]["chunk_id"], "hi")
+        self.assertEqual(out["sources"][1]["chunk_id"], "lo")
+
 
 if __name__ == "__main__":
     unittest.main()

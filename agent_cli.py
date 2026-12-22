@@ -256,8 +256,10 @@ def main():
                     help="buffer the answer instead of streaming tokens")
     ap.add_argument("--mode", choices=["agentic", "reranked"],
                     default="agentic",
-                    help="agentic (router+cleanup+agent loop) or reranked "
-                         "(hybrid+rerank, one Gemini call, with history)")
+                    help="agentic = Deep / High-Accuracy mode (Speculative "
+                         "Book Union + LLM page selector + 2-pass verify); "
+                         "reranked = Standard / Fast mode (1 Gemini call, "
+                         "hybrid + TinyBERT rerank + history)")
     args = ap.parse_args()
 
     overrides = {}

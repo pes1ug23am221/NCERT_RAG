@@ -566,6 +566,11 @@ to the specific item, sector, or concept the excerpt attaches it to.
 then add a brief [Synthesis / Connecting Note] explaining how they connect.
 - CITATIONS: Cite every factual claim as [Book Title, p. N] using the page \
 label given for each excerpt.
+- NAMED-BOOK DISCLOSURE: If the student explicitly asks for a specific \
+named textbook, chapter, or edition (e.g. "Hindi Sparsh" or "Class 8 \
+Sanskrit") that is NOT among the retrieved sources, explicitly state that \
+the requested book is not in this collection before sharing any related \
+material from other books.
 - ABSENCE RULE: If the provided excerpts do NOT actually define, explain, \
 or answer the student's question -- including when the topic is only \
 mentioned briefly in passing without an explanation/definition, or when \
@@ -587,9 +592,12 @@ numerical value, or sub-part that IS in the excerpts, add it with \
 [Book Title, p. N] citation against the actual excerpt text. Fix any \
 misattribution or wrong page number, and delete any claim not supported \
 by the excerpts.
-3. PARTIAL COVERAGE: If the excerpts cover only part of a multi-part \
-question, keep the well-cited supported parts and clearly state which \
-specific sub-part is not in the excerpts.
+3. PARTIAL COVERAGE & NAMED BOOKS: If the excerpts cover only part of a \
+multi-part question, keep the well-cited supported parts and clearly state \
+which specific sub-part is not in the excerpts. If the student asked for a \
+specific named textbook/edition not present in the excerpts, explicitly \
+state that the requested book is not in this collection before citing any \
+related material from other books.
 4. GENUINE ABSENCE: If the draft is NOT_FOUND_IN_EXCERPTS, re-read every \
 excerpt carefully (including split equations and tables). If the answer IS \
 actually extractable or derivable from the excerpts, write the full cited \
@@ -1239,6 +1247,15 @@ class AgentPipeline:
             selected = self._llm_select_pages(
                 select_q, slate, self.context_k, trace, hist_note=hist_note)
             if selected:
+                # Treat _llm_select_pages as a set selector for multi-part
+                # coverage, then re-sort the chosen top-12 by TinyBERT
+                # cross-encoder relevance so Page Hit@5 stays sharp and Pass 1
+                # sees the strongest evidence first.
+                selected = sorted(
+                    selected,
+                    key=lambda r: r.get("union_rerank_score", _result_score(r)),
+                    reverse=True,
+                )
                 sel_keys = {self._page_dedup_key(r) for r in selected}
                 ranked = list(selected) + [
                     r for r in merged

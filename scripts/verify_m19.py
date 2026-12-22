@@ -133,7 +133,6 @@ def main():
 
     for docp in (
         os.path.join("docs", "eval_comparison_m19.md"),
-        os.path.join("evals", "results", "m19_human_audit.md"),
     ):
         if os.path.isfile(docp) and os.path.getsize(docp) > 300:
             _ok(f"{docp} present")

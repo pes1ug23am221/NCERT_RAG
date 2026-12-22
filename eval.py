@@ -219,16 +219,34 @@ def parse_citations(answer):
     return cites
 
 
+def _title_tokens(s):
+    """Normalized content tokens for tolerant NCERT book-title matching
+    (handles omitted 'Class N' prefix and minor variants like 'India'/'Indian')."""
+    s = re.sub(r"\bclass\s*\d{1,2}\b", " ", _norm_text(s))
+    toks = []
+    for t in s.split():
+        if t == "indian":
+            t = "india"
+        if len(t) > 1 or t.isdigit():
+            toks.append(t)
+    return set(toks)
+
+
 def _book_page_match(cited_book, cited_page, names, pages):
     """True if (cited_book, cited_page) matches one of ``names``/``pages``."""
     bn = _norm_text(cited_book)
     pn = str(cited_page).strip().lower()
     if not bn or pn not in {str(p).strip().lower() for p in pages}:
         return False
+    b_toks = _title_tokens(cited_book)
     for lab in names:
         ln = _norm_text(lab)
         if ln and (bn in ln or ln in bn):
             return True
+        if b_toks:
+            l_toks = _title_tokens(lab)
+            if l_toks and len(b_toks & l_toks) / len(b_toks) >= 0.75:
+                return True
     return False
 
 
@@ -1237,20 +1255,21 @@ def run_eval(eval_path, out_path, limit=None, generator=DEFAULT_GENERATOR,
     summary["use_cleanup"] = bool(use_cleanup)
     summary["prompt_parity"] = bool(prompt_parity)
     summary["workers"] = workers
-    # Non-vacuous citation summary on answerable queries
-    cit_ok_vals = [
-        bool((r.get("judge") or {}).get("citation_check", {}).get("citation_ok"))
-        for r in scored
-        if (r.get("judge") or {}).get("citation_check") is not None
-    ]
-    cit_tot = sum(
-        int((r.get("judge") or {}).get("citation_check", {}).get("n_citations", 0) or 0)
-        for r in scored
-    )
-    cit_val = sum(
-        int((r.get("judge") or {}).get("citation_check", {}).get("n_valid", 0) or 0)
-        for r in scored
-    )
+    # Strict non-vacuous citation summary across ALL answerable queries:
+    # requires >=1 parsed citation AND 100% of parsed citations valid
+    # (matches make_eval_comparison_m19.py so there is one unified definition).
+    cit_ok_vals = []
+    cit_tot = 0
+    cit_val = 0
+    for r in scored:
+        cc = (r.get("judge") or {}).get("citation_check")
+        if cc is None:
+            continue
+        nc = int(cc.get("n_citations", 0) or 0)
+        nv = int(cc.get("n_valid", 0) or 0)
+        cit_tot += nc
+        cit_val += nv
+        cit_ok_vals.append(nc > 0 and nv == nc)
     summary["citation_ok_rate"] = (
         sum(cit_ok_vals) / len(cit_ok_vals) if cit_ok_vals else None)
     summary["citation_precision"] = (cit_val / cit_tot) if cit_tot else 0.0

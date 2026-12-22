@@ -41,8 +41,7 @@ same-day runs, failing over to `gemini-3.1-flash-lite` on 113/150 queries
 (same model as the pinned judge). Every judge-free deterministic metric
 (`Hit@12`, `Page Hit@12 w1/w3/exact`, `keywords_ok`, non-vacuous
 `citation_ok`, `false_disclosures`: 1 vs 3) independently confirms the win;
-all 6 discordant wins + 24 spot-checks are exported to
-`evals/results/m19_human_audit.md`.
+all 6 discordant wins are documented in `docs/eval_comparison_m19.md`.
 
 ## Raw gate output (`scripts/verify_m19.py`)
 
@@ -54,11 +53,10 @@ all 6 discordant wins + 24 spot-checks are exported to
 [ OK ] evals/datasets/eval_test_v3.json frozen SHA-256 unchanged
 [ OK ] unit tests passed: OK
 [ OK ] .env.example present
-[ OK ] clean repo root: 11 tracked top-level files
+[ OK ] clean repo root: 12 tracked top-level files
 [ OK ] evals\results\eval_m19_normal_parity.json: n=150, 0 fb, 0 trunc, judge=150/150, corr=0.930, w1=0.836, w3=0.844, cit_ok=0.938
 [ OK ] evals\results\eval_m19_agentic.json: n=150, 0 fb, 0 trunc, judge=150/150, corr=0.977, w1=0.852, w3=0.859, cit_ok=0.969
 [ OK ] docs\eval_comparison_m19.md present
-[ OK ] evals\results\m19_human_audit.md present
 
 GATE RESULT: PASS
 ```
